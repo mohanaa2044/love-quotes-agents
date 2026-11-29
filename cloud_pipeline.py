@@ -570,16 +570,27 @@ except Exception as e:
 
 try:
     ig_id, token = os.getenv("IG_USER_ID", "").strip(), os.getenv("META_ACCESS_TOKEN", "").strip()
-    if ig_id and token:
-        init = requests.post(f"{GRAPH}/{ig_id}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": caption, "access_token": token}).json()
-        cid, uri = init["id"], init["uri"]
-        raw = Path("final_short.mp4").read_bytes()
-        requests.post(uri, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(raw))}, data=raw).raise_for_status()
-        for _ in range(20):
-            if requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code", "access_token": token}).json().get("status_code") == "FINISHED":
-                break
-            time.sleep(4)
-        pub = requests.post(f"{GRAPH}/{ig_id}/media_publish", data={"creation_id": cid, "access_token": token}).json()
-        print("[Instagram] PUBLISHED:", pub)
+    assert ig_id and token, "IG_USER_ID or META_ACCESS_TOKEN secret is empty!"
+    init = requests.post(f"{GRAPH}/{ig_id}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": caption, "access_token": token}, timeout=30).json()
+    assert "id" in init and "uri" in init, f"Container init failed: {init}"
+    cid, uri = init["id"], init["uri"]
+    raw = Path("final_short.mp4").read_bytes()
+    requests.post(uri, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(raw))}, data=raw, timeout=60).raise_for_status()
+    status_code = ""
+    for _ in range(30):
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": token}, timeout=20).json()
+        status_code = st.get("status_code", "")
+        if status_code == "FINISHED":
+            break
+        if status_code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"IG container failed: {st}")
+        time.sleep(4)
+    assert status_code == "FINISHED", f"IG container timed out (status={status_code})"
+    pub = requests.post(f"{GRAPH}/{ig_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=30).json()
+    assert "id" in pub, f"IG publish failed: {pub}"
+    live = requests.get(f"{GRAPH}/{pub['id']}", params={"fields": "id,permalink,media_product_type,timestamp", "access_token": token}, timeout=20).json()
+    assert live.get("permalink"), f"IG live check failed (not visible on profile): {live}"
+    print(f"[Instagram Validator] LIVE CONFIRMED -> {live['permalink']} ({live.get('media_product_type')})")
 except Exception as e:
-    print("[Instagram] ERROR (skipped):", e)
+    print("[Instagram] ERROR:", e)
+    raise
