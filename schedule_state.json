@@ -7,9 +7,10 @@
     "I don't know what you did to me,\nI just feel at home whenever I'm with you",
     "You never realize how heavy silence is...",
     "You don't need a loud love,\njust someone who stays quiet with you at 2 AM",
-    "The scariest part about healing is realizing\njust how much disrespect you used to call love"
+    "The scariest part about healing is realizing\njust how much disrespect you used to call love",
+    "Read This When You Feel Hard To Love"
   ],
-  "last_emotion": "healing",
+  "last_emotion": "heartbreak",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -18,13 +19,14 @@
     "6646704",
     "4355349"
   ],
-  "last_format": "sunset_sky",
+  "last_format": "parchment_journal",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
     "Am-F-C-G_felt_piano_72_-2",
     "Em-C-G-D_felt_piano_72_-2",
-    "Em-C-G-D_rhodes_bell_84_-2"
+    "Em-C-G-D_rhodes_bell_84_-2",
+    "Dm-Bb-F-C_felt_piano_72_0"
   ],
   "vara_posted_date": "2026-11-30"
 }
