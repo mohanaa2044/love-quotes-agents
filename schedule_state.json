@@ -11,9 +11,10 @@
     "Read This When You Feel Hard To Love",
     "When it's real, you won't have to beg for replies,\ndecode mixed signals, or cry yourself to sleep.\nIt will just feel peaceful.",
     "Kabhi na pure hone wale,\nSapne :)",
-    "A relationship gets ten times stronger\nthe day both people realize\nlistening matters more than winning the argument."
+    "A relationship gets ten times stronger\nthe day both people realize\nlistening matters more than winning the argument.",
+    "Tumhare bina sab kuch hai,\nBas sukoon nahi hai :)"
   ],
-  "last_emotion": "trust",
+  "last_emotion": "missing",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -29,7 +30,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "sunset_sky",
+  "last_format": "collage_grid",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -44,7 +45,8 @@
     "Dm-Bb-F-C_warm_strings_78_-2",
     "Fmaj-G-Em-Am_felt_piano_78_2",
     "Em-C-G-D_rhodes_bell_78_2",
-    "Fmaj-G-Em-Am_warm_strings_72_-2"
+    "Fmaj-G-Em-Am_warm_strings_72_-2",
+    "Dm-Bb-F-C_felt_piano_78_2"
   ],
   "vara_posted_date": "2026-12-06"
 }
