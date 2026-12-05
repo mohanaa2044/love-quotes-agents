@@ -1,4 +1,4 @@
-import datetime, json, math, os, random, re, subprocess, sys, textwrap, time, wave
+﻿import datetime, json, math, os, random, re, subprocess, sys, textwrap, time, wave
 import numpy as np
 import requests
 from pathlib import Path
@@ -35,7 +35,7 @@ FESTIVALS = {
     "2026-12-01": ("Kaal Bhairav Jayanti (Kalabhairava Ashtami)", "temple diya night spiritual lamp",
                    "On this sacred Kaal Bhairav Ashtami,\nmay the Guardian of Time remove every hidden fear,\nprotect your peace, and give you courage to walk away from all negativity."),
     "2026-12-30": ("Masik Kalashtami", "evening diya lamp temple",
-                   "Time heals what ego cannot.\nRelease anger, attachment, and fear tonight—\nand trust divine protection over your path."),
+                   "Time heals what ego cannot.\nRelease anger, attachment, and fear tonightâ€”\nand trust divine protection over your path."),
     "12-25": ("Christmas", "christmas lights warm cozy couple",
               "This Christmas, may the warmth you give to others\nfind its way back to your own heart,\nwrapped in peace, love, and someone who truly stays."),
     "01-01": ("New Year", "fireworks night sky celebration",
@@ -43,7 +43,7 @@ FESTIVALS = {
     "2027-01-15": ("Makar Sankranti & Pongal", "kites colorful sky sunrise",
                    "Like kites rising against the winter sky,\nmay your heart let go of old heaviness\nand welcome brighter mornings with people who care."),
     "01-26": ("Republic Day", "india flag sunrise sky",
-              "Freedom is not just a word on a calendar—\nit is also choosing peace over toxic ties\nand respecting every heart you meet."),
+              "Freedom is not just a word on a calendarâ€”\nit is also choosing peace over toxic ties\nand respecting every heart you meet."),
     "02-14": ("Valentine's Day", "romantic couple sunset beach",
               "Real love is not loud gifts once a year.\nIt is the quiet effort on ordinary Tuesdays,\nthe patience in hard moments, and choosing each other daily."),
     "2027-03-06": ("Maha Shivaratri", "peaceful night moon mountains",
@@ -59,7 +59,7 @@ FESTIVALS = {
     "2027-08-17": ("Raksha Bandhan", "warm family celebration lamps",
                    "Some bonds don't need daily calls to stay unbreakable.\nSend this to the sibling who always had your back."),
     "2027-08-25": ("Krishna Janmashtami", "peacock feather flute aesthetic",
-                   "True love never demands control—\njust like devotion, it brings peace even in silence."),
+                   "True love never demands controlâ€”\njust like devotion, it brings peace even in silence."),
     "2027-09-04": ("Ganesh Chaturthi", "festive marigold flowers lamps",
                    "May Bappa remove every obstacle between your heart\nand the peace, love, and clarity you deserve."),
     "2027-10-09": ("Happy Dussehra", "golden sunset sky warm",
@@ -71,19 +71,19 @@ FESTIVALS = {
 }
 
 VARA_THEMES = {
-    0: ("Somavara — Lord Shiva & Chandra", "calm moonlit lake night",
+    0: ("Somavara â€” Lord Shiva & Chandra", "calm moonlit lake night",
         "On this Somavara, may Lord Shiva calm every restless thought\nand bless your heart with deep emotional peace."),
-    1: ("Mangalavara — Courage & Protection", "warm temple lamp glow",
-        "On this Mangalavara, remember:\nstrength is not shouting louder—it is staying fearless\nwhile protecting your peace."),
-    2: ("Budhavara — Lord Ganesha Wisdom", "peaceful morning sunlight nature",
+    1: ("Mangalavara â€” Courage & Protection", "warm temple lamp glow",
+        "On this Mangalavara, remember:\nstrength is not shouting louderâ€”it is staying fearless\nwhile protecting your peace."),
+    2: ("Budhavara â€” Lord Ganesha Wisdom", "peaceful morning sunlight nature",
         "May Lord Ganesha clear every unspoken misunderstanding today\nand guide your words with clarity and kindness."),
-    3: ("Guruvara — Trusting Divine Timing", "golden sunrise clouds sky",
+    3: ("Guruvara â€” Trusting Divine Timing", "golden sunrise clouds sky",
         "On this Guruvara, stop rushing what is meant for you.\nWhat is written for your heart will arrive at the right moment."),
-    4: ("Shukravara — Love & Grace", "warm flowers sunset aesthetic",
+    4: ("Shukravara â€” Love & Grace", "warm flowers sunset aesthetic",
         "On this Shukravara, cherish the souls who bring warmth,\nharmony, and quiet grace into your everyday life."),
-    5: ("Shanivara — Karma & Letting Go", "quiet twilight sky stars",
+    5: ("Shanivara â€” Karma & Letting Go", "quiet twilight sky stars",
         "On this Shanivara, leave karma to time.\nDo good, stay honest, and release anyone who mistreated your pure heart."),
-    6: ("Ravivara — Surya Dev Renewal", "bright sunrise ocean horizon",
+    6: ("Ravivara â€” Surya Dev Renewal", "bright sunrise ocean horizon",
         "As Surya rises this Ravivara,\nleave yesterday's heaviness behind and step into warmth and hope."),
 }
 
@@ -138,7 +138,7 @@ CONTENT = [
      "panel_queries": ["couple grocery walk art", "couple movie night cozy", "couple tying hair illustration", "couple sharing food art", "couple holding shoes cute", "couple matching bracelets art"],
      "cover": "Bare minimum? No,\nThis is how love should feel",
      "cta": "Send this without saying a word."},
-    # --- SUNSET SKY (Raw Emotional Confessions — High Saves & DM Sends) ---
+    # --- SUNSET SKY (Raw Emotional Confessions â€” High Saves & DM Sends) ---
     {"format": "sunset_sky", "emotion": "healing", "query": "woman sunset ocean beach back",
      "cover": "The scariest part about healing is realizing\njust how much disrespect you used to call love",
      "cta": "Read that twice. Send this to someone who needs this wake-up call today."},
@@ -152,13 +152,13 @@ CONTENT = [
      "cover": "A relationship gets ten times stronger\nthe day both people realize\nlistening matters more than winning the argument.",
      "cta": "Send this to someone you want to grow with forever."},
 
-    # --- PARCHMENT JOURNAL (Long-Form Watch-Time Letters — High Replays & Saves) ---
+    # --- PARCHMENT JOURNAL (Long-Form Watch-Time Letters â€” High Replays & Saves) ---
     {"format": "parchment_journal", "emotion": "heartbreak",
      "cover": "Read This When You Feel Hard To Love",
      "stanzas": [
          "Sometimes you look at everyone else's love stories and quietly wonder what is wrong with you.",
          "Why is it so effortless for others to be chosen, protected, and understood without having to beg?",
-         "Here is the truth nobody tells you: you were never hard to love—you were just giving your whole heart to people who only knew how to take.",
+         "Here is the truth nobody tells you: you were never hard to loveâ€”you were just giving your whole heart to people who only knew how to take.",
          "The right person will never make basic affection feel like a reward you have to earn."
      ],
      "cta": "Save this and send it to a friend who doubts their worth."},
@@ -167,7 +167,7 @@ CONTENT = [
      "stanzas": [
          "It is strange how you can go all day smiling, working, and acting completely fine.",
          "Then 2 AM hits, the room goes quiet, and one memory undoes weeks of pretending you moved on.",
-         "You don't even want the chaos back—you just wish things had ended with the same kindness they started with.",
+         "You don't even want the chaos backâ€”you just wish things had ended with the same kindness they started with.",
          "Take a deep breath. Healing is not linear, and missing someone does not mean going back."
      ],
      "cta": "Send this to someone awake overthinking tonight."},
@@ -177,20 +177,20 @@ CONTENT = [
          "Real love is not butterflies and dramatic promises that disappear in two weeks.",
          "It is someone checking if you reached home safely, remembering what makes you anxious, and staying calm when you shut down.",
          "It is feeling completely safe to be quiet, messy, and imperfect without fearing they will leave.",
-         "If you found someone like that, hold on tight—they are rare."
+         "If you found someone like that, hold on tightâ€”they are rare."
      ],
      "cta": "Send this to the person who does this for you without even trying."},
     {"format": "parchment_journal", "emotion": "healing",
      "cover": "The Day Everything Changed For Me",
      "stanzas": [
          "The moment I stopped chasing people who were unsure about me, my whole life became calmer.",
-         "I realized I didn't lose anyone—I just stopped abandoning myself to keep someone else comfortable.",
+         "I realized I didn't lose anyoneâ€”I just stopped abandoning myself to keep someone else comfortable.",
          "Silence used to terrify me. Now it feels like self-respect.",
          "Never shrink your heart just to fit inside someone else's convenience."
      ],
-     "cta": "Drop a heart in the comments if you are in your self-respect era—and share this."},
+     "cta": "Drop a heart in the comments if you are in your self-respect eraâ€”and share this."},
 
-    # --- DOODLE COUPLE (Warm Viral Confessions — Highest Couple DM Shares) ---
+    # --- DOODLE COUPLE (Warm Viral Confessions â€” Highest Couple DM Shares) ---
     {"format": "doodle", "emotion": "romantic", "query": "couple sunset anime illustration love",
      "cover": "Out of 8 billion people,\nmy favorite sound is still your laugh",
      "cta": "Send this to the person whose laugh fixes your whole day."},
@@ -204,14 +204,14 @@ CONTENT = [
      "cover": "Distance is hard, but losing you\nwould be a hundred times harder.",
      "cta": "Send this to someone you miss across the miles right now."},
 
-    # --- 4-SLIDE SERIES (Save-Bait Checklists — Pushes Non-Follower Reach) ---
+    # --- 4-SLIDE SERIES (Save-Bait Checklists â€” Pushes Non-Follower Reach) ---
     {"format": "series", "emotion": "trust", "c1": (18, 12, 28), "c2": (64, 34, 62), "accent": (253, 224, 171),
      "cover": "4 Silent Signs Someone Is Obsessed With You",
      "points": [("01", "They notice when your tone changes", "Even over text, they immediately ask if something is wrong."),
                 ("02", "They remember tiny details", "Your favorite snack, your stress triggers, and things you mentioned once."),
                 ("03", "They make time even when busy", "Nobody is ever too busy for someone they genuinely want."),
                 ("04", "They look at you when everyone laughs", "In a crowded room, their eyes still find yours first.")],
-     "cta": "Send this to the person who does #4—or comment which sign hit hardest (1-4)."},
+     "cta": "Send this to the person who does #4â€”or comment which sign hit hardest (1-4)."},
     {"format": "series", "emotion": "heartbreak", "c1": (10, 15, 35), "c2": (30, 48, 84), "accent": (186, 230, 253),
      "cover": "4 Brutal Truths You Learn After Heartbreak",
      "points": [("01", "If they wanted to, they would", "Mixed signals are just a polite way of saying no."),
@@ -225,7 +225,7 @@ CONTENT = [
                 ("02", "Match effort, not potential", "Date who they are today, not who they might become."),
                 ("03", "Walk away from hot-and-cold love", "Peaceful love never keeps you guessing."),
                 ("04", "Stop apologizing for having standards", "Asking for basic respect is never asking for too much.")],
-     "cta": "Save this before you forget—and send #2 to a friend who needs it."},
+     "cta": "Save this before you forgetâ€”and send #2 to a friend who needs it."},
     {"format": "series", "emotion": "romantic", "c1": (42, 10, 32), "c2": (110, 26, 68), "accent": (255, 182, 193),
      "cover": "4 Green Flags That Beat Looks Every Time",
      "points": [("01", "Emotional maturity during fights", "They talk it out instead of disappearing for days."),
@@ -234,7 +234,7 @@ CONTENT = [
                 ("04", "Clarity and honesty", "You never have to play detective with their intentions.")],
      "cta": "Send this to someone who has all 4 green flags. Which one is #1 for you?"},
 
-    # --- 2-BEAT POV HOOK (Looping Punchlines — High Completion Rate) ---
+    # --- 2-BEAT POV HOOK (Looping Punchlines â€” High Completion Rate) ---
     {"format": "pov", "emotion": "heartbreak", "c1": (16, 16, 28), "c2": (48, 42, 74), "accent": (199, 210, 254),
      "cover": "The saddest part of growing up is...",
      "payoff": "watching someone you promised forever to slowly turn into a stranger.",
@@ -242,7 +242,7 @@ CONTENT = [
     {"format": "pov", "emotion": "healing", "c1": (12, 28, 38), "c2": (36, 72, 92), "accent": (167, 243, 208),
      "cover": "One day it won't hurt anymore...",
      "payoff": "you'll just smile and feel grateful you survived what almost broke you.",
-     "cta": "Save this for better days—and send it to a friend healing right now."},
+     "cta": "Save this for better daysâ€”and send it to a friend healing right now."},
     {"format": "pov", "emotion": "missing", "c1": (22, 14, 38), "c2": (68, 42, 94), "accent": (233, 213, 255),
      "cover": "It's crazy how one person...",
      "payoff": "can be the reason you smile at your phone and also the reason you overthink at 3 AM.",
@@ -259,7 +259,7 @@ if fest and state.get("festival_posted_date") != ist_today:
     fname, fquery, fquote = fest
     post = {
         "format": "sunset_sky", "emotion": "healing", "query": fquery,
-        "cover": f"✨ {fname} ✨\n\n{fquote}",
+        "cover": f"âœ¨ {fname} âœ¨\n\n{fquote}",
         "cta": f"Wishing you and your loved ones a peaceful {fname}. Share this with someone special today!",
         "festival": fname,
     }
@@ -271,7 +271,7 @@ elif state.get("vara_posted_date") != ist_today:
         "format": "sunset_sky", "emotion": "healing", "query": vquery,
         "cover": f"{vname}\n\n{vquote}",
         "cta": "Type Amen / Om Namah Shivaya or send this blessing to someone you care about today.",
-        "festival": vname.split("—")[0].strip(),
+        "festival": vname.split("â€”")[0].strip(),
     }
     state["vara_posted_date"] = ist_today
     print(f"[Hindu Vara Special] {vname}")
@@ -388,7 +388,7 @@ def _grade_cozy_panel(im, w, h):
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w - 1, h - 1], outline=(78, 56, 44), width=5)
     hx, hy = w - 42, 28
-    d.text((hx, hy), "♡", fill=(78, 56, 44))
+    d.text((hx, hy), "â™¡", fill=(78, 56, 44))
     return im
 
 def _draw_heart(draw, cx, cy, size=18, color=(188, 72, 68)):
@@ -398,7 +398,7 @@ def _draw_heart(draw, cx, cy, size=18, color=(188, 72, 68)):
     draw.ellipse([cx, cy - r, cx + size, cy + r], fill=color)
     draw.polygon([(cx - size, cy + 2), (cx + size, cy + 2), (cx, cy + int(size * 1.45))], fill=color)
 
-def build_collage_grid_video(post, audio_path, out_path="output.mp4"):
+def build_collage_grid_video(post, audio_path, out_path="final_short.mp4"):
     import subprocess
     from PIL import Image, ImageDraw, ImageFont
 
@@ -494,7 +494,7 @@ def build_collage_grid_video(post, audio_path, out_path="output.mp4"):
     print(f"[OK] Built viral collage_grid video -> {out_path}")
     return str(out_path)
 
-def extract_thumbnail(video_path="output.mp4", thumb_path="thumbnail.jpg"):
+def extract_thumbnail(video_path="final_short.mp4", thumb_path="thumbnail.jpg"):
     import subprocess
     for ts in ("1.2", "0.2"):
         res = subprocess.run(
@@ -735,7 +735,7 @@ else:
 
 # 6. Render Format
 if post["format"] == "collage_grid":
-    build_collage_grid_video(post, audio_path if "audio_path" in locals() else "music.wav", out_path if "out_path" in locals() else "output.mp4")
+    build_collage_grid_video(post, audio_path if "audio_path" in locals() else "music.wav", out_path if "out_path" in locals() else "final_short.mp4")
 elif post["format"] == "parchment_journal":
     rng = np.random.default_rng(int(time.time()))
     grain = rng.normal(0, 6.5, (1920, 1080))
@@ -755,7 +755,7 @@ elif post["format"] == "parchment_journal":
             y += 52
         y += 48
     draw.line([(360, 1780), (720, 1780)], fill=(120, 102, 84), width=2)
-    draw.text((540, 1740), "—  Heartful Quotes  —", fill=(72, 58, 48), font=f_sig, anchor="mm")
+    draw.text((540, 1740), "â€”  Heartful Quotes  â€”", fill=(72, 58, 48), font=f_sig, anchor="mm")
     paper.save("journal_frame.png")
     frames = int(DUR * 30)
     subprocess.run([
@@ -795,7 +795,7 @@ elif post["format"] in ("doodle", "sunset_sky"):
         draw.line([(585, y + 20), (750, y + 20)], fill=(70, 58, 62), width=2)
         hx, hy = 540, y + 20
         draw.polygon([(hx, hy + 14), (hx - 15, hy - 2), (hx - 7, hy - 12), (hx, hy - 5), (hx + 7, hy - 12), (hx + 15, hy - 2)], fill=(214, 69, 80))
-    draw.text((540, 1740), "—  Heartful Quotes  —", fill=(255, 255, 255), font=f_sig, anchor="mm")
+    draw.text((540, 1740), "â€”  Heartful Quotes  â€”", fill=(255, 255, 255), font=f_sig, anchor="mm")
     bg.save("sky_frame.png")
     frames = int(DUR * 30)
     motion = random.choice([
@@ -844,7 +844,7 @@ else:
             for ln in textwrap.wrap(body, width=28):
                 cd.text((540, y), ln, fill=(230, 232, 240, 255), font=load_font(38, italic=True), anchor="mm")
                 y += 54
-        cd.text((540, 1835), "—  Heartful Quotes  —", fill=(255, 255, 255, 210), font=load_font(26, bold=False), anchor="mm")
+        cd.text((540, 1835), "â€”  Heartful Quotes  â€”", fill=(255, 255, 255, 210), font=load_font(26, bold=False), anchor="mm")
         base.save(path)
         return path
 
