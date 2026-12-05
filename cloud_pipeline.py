@@ -101,17 +101,17 @@ CONTENT = [
     {"format": "collage_grid", "emotion": "love",
      "query": "romantic couple illustration",
      "panel_queries": ["couple holding hands illustration", "cute couple anime cozy", "couple hug sunset art", "love letter aesthetic", "couple rain umbrella art", "couple stargazing illustration"],
-     "cover": "Kabhi na pure hone wale,\nSapne :)",
+     "cover": "Dreams that feel too good\nto ever come true :)",
      "cta": "Tag someone you wish this was with..."},
     {"format": "collage_grid", "emotion": "love",
      "query": "cute couple aesthetic art",
      "panel_queries": ["couple cooking together art", "holding hands close up", "couple forehead kiss art", "coffee date couple illustration", "couple walking sunset art", "cute love doodle"],
-     "cover": "Chhoti chhoti cheezein,\nJo sirf sahi insaan karta hai",
+     "cover": "The little things only\nthe right person notices",
      "cta": "Save this for your future person."},
     {"format": "collage_grid", "emotion": "missing",
      "query": "couple longing night illustration",
      "panel_queries": ["couple under moon art", "late night window rain art", "couple train station art", "empty bench sunset art", "hand holding rose illustration", "couple silhouette starry sky"],
-     "cover": "Tumhare bina sab kuch hai,\nBas sukoon nahi hai :)",
+     "cover": "I have everything now,\nexcept peace without you :)",
      "cta": "Send this to the one you miss at 2 AM."},
     {"format": "collage_grid", "emotion": "love",
      "query": "wholesome couple art",
@@ -121,17 +121,17 @@ CONTENT = [
     {"format": "collage_grid", "emotion": "healing",
      "query": "soft aesthetic couple art",
      "panel_queries": ["couple comforting hug art", "gentle hands holding art", "couple sitting rooftop night", "warm tea rainy window art", "couple walking beach art", "cute heart doodle art"],
-     "cover": "Ek aisa insaan chahiye,\nJiske saamne rona aasan ho",
+     "cover": "I just want someone\nI can break down in front of",
      "cta": "Save if you just want peace, not drama."},
     {"format": "collage_grid", "emotion": "loyalty",
      "query": "eternal love couple illustration",
      "panel_queries": ["old couple holding hands art", "couple wedding hands henna", "couple promise pinky art", "couple dancing warm light", "couple temple sunset art", "love notes notebook art"],
-     "cover": "Trend nahi,\nPoori zindagi saath chahiye",
+     "cover": "Not a temporary trend,\nI want a lifetime with you",
      "cta": "Share with the one you chose forever."},
     {"format": "collage_grid", "emotion": "missing",
      "query": "nostalgic couple illustration",
      "panel_queries": ["couple childhood friends art", "couple sharing umbrella rain", "polaroid memories aesthetic", "couple sunset balcony art", "couple writing letters art", "warm lamp night room art"],
-     "cover": "Kuch log sirf yaadon mein\nhi achhe lagte hain :)",
+     "cover": "Some people only stay\nbeautiful in memories :)",
      "cta": "Drop a heart if this hit too close."},
     {"format": "collage_grid", "emotion": "love",
      "query": "cozy couple illustration",
@@ -328,16 +328,22 @@ FALLBACK_HASHTAGS = {
 # --- VIRAL SCRAPBOOK COLLAGE GRID ENGINE (2x3 Cozy Illustrated Panels) ---
 def _fetch_collage_panels(queries, count=6):
     import io, os, random, requests
-    from PIL import Image, ImageEnhance, ImageOps
+    from PIL import Image, ImageStat
 
     api_key = os.environ.get("PIXABAY_API_KEY", "")
-    panels = []
-    seen = set()
+    banned = {"skull", "skeleton", "horror", "halloween", "zombie", "death", "scary", "blood", "goth", "creepy", "demon"}
+    safe_fallback_queries = [
+        "romantic couple sunset", "couple holding hands warm",
+        "couple hug cozy light", "couple walking beach sunset",
+        "couple coffee date warm", "romantic couple love aesthetic",
+    ]
+    all_q = list(queries) + safe_fallback_queries
+    panels, seen = [], set()
 
-    for q in queries:
+    for q in all_q:
         if len(panels) >= count:
             break
-        for img_type in ("illustration", "photo"):
+        for img_type in ("photo", "illustration"):
             if len(panels) >= count:
                 break
             try:
@@ -348,7 +354,7 @@ def _fetch_collage_panels(queries, count=6):
                         "q": q,
                         "image_type": img_type,
                         "safesearch": "true",
-                        "per_page": 10,
+                        "per_page": 15,
                     },
                     timeout=10,
                 )
@@ -356,21 +362,33 @@ def _fetch_collage_panels(queries, count=6):
                 random.shuffle(hits)
                 for h in hits:
                     hid = h.get("id")
+                    tags = set(re.split(r"[,\s]+", (h.get("tags") or "").lower()))
+                    if tags & banned:
+                        continue
                     url = h.get("largeImageURL") or h.get("webformatURL")
                     if not url or hid in seen:
                         continue
                     img_r = requests.get(url, timeout=10)
                     if img_r.status_code == 200:
-                        im = Image.open(io.BytesIO(img_r.content)).convert("RGB")
+                        raw_im = Image.open(io.BytesIO(img_r.content))
+                        # Composite transparent PNGs onto warm cream so they never turn black
+                        if raw_im.mode in ("RGBA", "LA") or "transparency" in raw_im.info:
+                            bg = Image.new("RGBA", raw_im.size, (242, 229, 215, 255))
+                            im = Image.alpha_composite(bg, raw_im.convert("RGBA")).convert("RGB")
+                        else:
+                            im = raw_im.convert("RGB")
+                        # Reject pitch-black or nearly blank images
+                        mean_luma = ImageStat.Stat(im.convert("L")).mean[0]
+                        if mean_luma < 45 or mean_luma > 248:
+                            continue
                         seen.add(hid)
                         panels.append(im)
                         break
             except Exception as e:
                 print(f"[WARN] Collage panel fetch ({q}): {e}")
-            if len(panels) > 0 and img_type == "illustration":
+            if len(panels) >= count:
                 break
 
-    # Fallback warm pastel fill if API returned fewer than 6
     while len(panels) < count:
         panels.append(Image.new("RGB", (500, 650), (225, 206, 188)))
     return panels[:count]
@@ -378,18 +396,16 @@ def _fetch_collage_panels(queries, count=6):
 def _grade_cozy_panel(im, w, h):
     from PIL import Image, ImageEnhance, ImageOps, ImageDraw
     im = ImageOps.fit(im, (w, h), method=Image.Resampling.LANCZOS)
-    # Warm muted storybook grade (matches viral @doodlemeloo aesthetic)
-    im = ImageEnhance.Color(im).enhance(0.78)
-    im = ImageEnhance.Contrast(im).enhance(0.95)
-    im = ImageEnhance.Brightness(im).enhance(0.92)
-    warm = Image.new("RGB", (w, h), (236, 212, 186))
-    im = Image.blend(im, warm, 0.16)
-    # Subtle dark hand-drawn border + tiny doodle heart in top-right
+    im = ImageEnhance.Color(im).enhance(0.84)
+    im = ImageEnhance.Contrast(im).enhance(0.98)
+    im = ImageEnhance.Brightness(im).enhance(0.95)
+    warm = Image.new("RGB", (w, h), (238, 216, 192))
+    im = Image.blend(im, warm, 0.14)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w - 1, h - 1], outline=(78, 56, 44), width=5)
-    hx, hy = w - 42, 28
-    d.text((hx, hy), "â™¡", fill=(78, 56, 44))
+    _draw_heart(d, w - 34, 30, size=9, color=(188, 72, 68))
     return im
+
 
 def _draw_heart(draw, cx, cy, size=18, color=(188, 72, 68)):
     # Simple clean vector heart
@@ -423,7 +439,7 @@ def build_collage_grid_video(post, audio_path, out_path="final_short.mp4"):
     sub_font = load_f(34)
 
     # Header text (auto-fit inside safe width)
-    title_lines = post.get("cover", "Kabhi na pure hone wale,\nSapne :)").split("\n")
+    title_lines = post.get("cover", "Dreams that feel too good\nto ever come true :)").split("\n")
     y_cursor = 145
     for line in title_lines:
         bbox = draw.textbbox((0, 0), line, font=title_font)
