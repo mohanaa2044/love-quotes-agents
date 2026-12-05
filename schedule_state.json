@@ -9,9 +9,10 @@
     "You don't need a loud love,\njust someone who stays quiet with you at 2 AM",
     "The scariest part about healing is realizing\njust how much disrespect you used to call love",
     "Read This When You Feel Hard To Love",
-    "When it's real, you won't have to beg for replies,\ndecode mixed signals, or cry yourself to sleep.\nIt will just feel peaceful."
+    "When it's real, you won't have to beg for replies,\ndecode mixed signals, or cry yourself to sleep.\nIt will just feel peaceful.",
+    "Kabhi na pure hone wale,\nSapne :)"
   ],
-  "last_emotion": "romantic",
+  "last_emotion": "love",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -26,7 +27,7 @@
     "10486998",
     "1751455"
   ],
-  "last_format": "sunset_sky",
+  "last_format": "collage_grid",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -39,7 +40,8 @@
     "Em-C-G-D_felt_piano_66_4",
     "Em-C-G-D_rhodes_bell_84_2",
     "Dm-Bb-F-C_warm_strings_78_-2",
-    "Fmaj-G-Em-Am_felt_piano_78_2"
+    "Fmaj-G-Em-Am_felt_piano_78_2",
+    "Em-C-G-D_rhodes_bell_78_2"
   ],
   "vara_posted_date": "2026-12-06"
 }
