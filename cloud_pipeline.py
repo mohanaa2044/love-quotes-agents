@@ -262,6 +262,117 @@ caption = f"{title_clean}\n\n{post['cta']}\n\n#lovequotes #relationships #{post[
 pixabay_key = os.getenv("PIXABAY_API_KEY", "").strip()
 query = post.get("query") or random.choice(QUERY_POOL[post["emotion"]])
 
+
+# --- DYNAMIC LIVE TRENDING HASHTAGS (REFRESHED EVERY RUN) ---
+TRENDING_SEEDS = {
+    "healing": ["healing quotes shorts", "heartbreak quotes", "self love quotes"],
+    "missing": ["missing someone quotes", "late night thoughts", "deep love quotes"],
+    "love": ["love quotes shorts", "romantic couple status", "true love quotes"],
+    "closure": ["letting go quotes", "moving on quotes", "relationship advice"],
+    "loyalty": ["loyalty quotes", "real love quotes", "couple goals quotes"],
+    "hindu": ["sanatan dharma status", "hindu mythology shorts", "vedic astrology today"],
+}
+
+FALLBACK_HASHTAGS = {
+    "healing": (get_trending_tags(post.get("emotion", "love") if isinstance(post, dict) else "love")[0], ["Shorts", "love quotes", "healing quotes", "viral shorts"]),
+    "missing": ("#lovequotes2026 #lovenotes #missingyou #deepquotes #viralreels", ["Shorts", "missing you", "love quotes", "viral shorts"]),
+    "love": ("#lovequotes2026 #heartfelt2026 #couplegoals #trueloveexists #viralreels", ["Shorts", "love quotes", "romantic quotes", "viral shorts"]),
+    "closure": ("#heartfelt2026 #lettinggo #selfworth #relationshipquotes #viralreels", ["Shorts", "letting go", "closure", "viral shorts"]),
+    "loyalty": ("#lovequotes2026 #lovenotes #reallove #relationshipgoals #viralreels", ["Shorts", "loyalty", "true love", "viral shorts"]),
+    "hindu": ("#sanatandharma #hinduism #vedicastrology #dailyrashifal #viralreels", ["Shorts", "Sanatan Dharma", "Hinduism", "Vedic astrology", "viral shorts"]),
+}
+
+
+def extract_thumbnail(video_path="output.mp4", thumb_path="thumbnail.jpg"):
+    import subprocess
+    for ts in ("1.2", "0.2"):
+        res = subprocess.run(
+            ["ffmpeg", "-y", "-ss", ts, "-i", str(video_path), "-vframes", "1", "-q:v", "2", str(thumb_path)],
+            capture_output=True, text=True
+        )
+        if res.returncode == 0 and Path(thumb_path).exists() and Path(thumb_path).stat().st_size > 1000:
+            print(f"[OK] Thumbnail extracted at {ts}s -> {thumb_path}")
+            return str(thumb_path)
+    print("[WARN] Could not extract thumbnail.jpg")
+    return None
+
+def _to_hashtag(phrase):
+    cleaned = re.sub(r"[^a-zA-Z0-9]", "", phrase.lower())
+    return f"#{cleaned}" if 3 <= len(cleaned) <= 28 else ""
+
+def fetch_live_trending_tags(emotion_or_cat="love"):
+    import json, random, xml.etree.ElementTree as ET
+    import requests
+
+    key = (emotion_or_cat or "love").lower()
+    if key not in TRENDING_SEEDS:
+        key = "hindu" if any(w in key for w in ("vara", "festival", "hindu", "jayanti")) else "love"
+
+    live_phrases = []
+    # 1. Live YouTube India autocomplete trends for this niche
+    seed = random.choice(TRENDING_SEEDS[key])
+    try:
+        r = requests.get(
+            "https://suggestqueries.google.com/complete/search",
+            params={"client": "firefox", "ds": "yt", "hl": "en", "gl": "IN", "q": seed},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=6,
+        )
+        if r.status_code == 200:
+            suggestions = json.loads(r.text)[1]
+            live_phrases.extend([s for s in suggestions if isinstance(s, str)][:6])
+    except Exception as e:
+        print(f"[WARN] YT Suggest fetch skipped: {e}")
+
+    # 2. Live Google Trends India RSS (for broader YouTube Shorts discovery tags)
+    rss_trends = []
+    try:
+        r = requests.get(
+            "https://trends.google.com/trending/rss?geo=IN",
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=6,
+        )
+        if r.status_code == 200:
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item/title")[:5]:
+                if item.text and item.text.isascii():
+                    rss_trends.append(item.text.strip())
+    except Exception as e:
+        print(f"[WARN] Google Trends RSS skipped: {e}")
+
+    # Build 5 focused Instagram hashtags (3 live niche + 2 evergreen viral)
+    ig_list = []
+    for ph in live_phrases:
+        ht = _to_hashtag(ph)
+        if ht and ht not in ig_list:
+            ig_list.append(ht)
+        if len(ig_list) >= 3:
+            break
+
+    base_ig, base_yt = FALLBACK_HASHTAGS[key]
+    for fallback_ht in base_ig.split():
+        if fallback_ht not in ig_list:
+            ig_list.append(fallback_ht)
+        if len(ig_list) >= 5:
+            break
+
+    ig_tags_str = " ".join(ig_list[:5])
+
+    # Build up to 12 YouTube tags (niche live + fallback + current India trends)
+    yt_tags = []
+    for t in base_yt + live_phrases + rss_trends:
+        t_clean = re.sub(r"\s+", " ", t).strip()
+        if t_clean and t_clean.lower() not in [x.lower() for x in yt_tags]:
+            yt_tags.append(t_clean[:40])
+        if len(yt_tags) >= 12:
+            break
+
+    print(f"[OK] Dynamic trending tags ({key}): {ig_tags_str}")
+    return ig_tags_str, yt_tags
+
+def get_trending_tags(emotion_or_cat="love"):
+    return fetch_live_trending_tags(emotion_or_cat)
+
 def load_font(size, italic=False, bold=True):
     if italic:
         paths = ["/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"]
@@ -571,7 +682,9 @@ except Exception as e:
 try:
     ig_id, token = os.getenv("IG_USER_ID", "").strip(), os.getenv("META_ACCESS_TOKEN", "").strip()
     assert ig_id and token, "IG_USER_ID or META_ACCESS_TOKEN secret is empty!"
-    init = requests.post(f"{GRAPH}/{ig_id}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": caption, "access_token": token}, timeout=30).json()
+    init = requests.post(f"{GRAPH}/{ig_id}/media", data={"media_type": "REELS",
+        "thumb_offset": "1200",
+        "share_to_feed": "true", "upload_type": "resumable", "caption": caption, "access_token": token}, timeout=30).json()
     assert "id" in init and "uri" in init, f"Container init failed: {init}"
     cid, uri = init["id"], init["uri"]
     raw = Path("final_short.mp4").read_bytes()
