@@ -274,7 +274,7 @@ TRENDING_SEEDS = {
 }
 
 FALLBACK_HASHTAGS = {
-    "healing": (get_trending_tags(post.get("emotion", "love") if isinstance(post, dict) else "love")[0], ["Shorts", "love quotes", "healing quotes", "viral shorts"]),
+    "healing": ("#lovequotes2026 #heartfelt2026 #healingjourney #emotionalquotes #viralreels", ["Shorts", "love quotes", "healing quotes", "viral shorts"]),
     "missing": ("#lovequotes2026 #lovenotes #missingyou #deepquotes #viralreels", ["Shorts", "missing you", "love quotes", "viral shorts"]),
     "love": ("#lovequotes2026 #heartfelt2026 #couplegoals #trueloveexists #viralreels", ["Shorts", "love quotes", "romantic quotes", "viral shorts"]),
     "closure": ("#heartfelt2026 #lettinggo #selfworth #relationshipquotes #viralreels", ["Shorts", "letting go", "closure", "viral shorts"]),
