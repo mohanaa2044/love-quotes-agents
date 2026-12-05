@@ -1,25 +1,32 @@
-name: Auto Publish YouTube & Instagram
+﻿name: Auto Publish Love Quotes (6x Daily IST)
 
 on:
   schedule:
-    - cron: '0 4,7,11,14 * * *'   # 9:30 AM, 12:30 PM, 4:30 PM, 8:00 PM IST
+    # 7:30 AM, 10:30 AM, 1:30 PM, 4:30 PM, 7:30 PM, 10:30 PM IST
+    - cron: '0 2,5,8,11,14,17 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  publish-yt-ig:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Install FFmpeg & Python packages
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg & Python dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-          pip install pillow numpy requests google-api-python-client google-auth-oauthlib
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          pip install pillow requests numpy google-api-python-client google-auth-oauthlib
 
-      - name: Generate & Publish Reel to YouTube + Instagram
+      - name: Run Cloud Pipeline
         env:
           YT_CLIENT_SECRETS: ${{ secrets.YT_CLIENT_SECRETS }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
@@ -28,10 +35,13 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python cloud_pipeline.py
 
-      - name: Save quote history so quotes never repeat
+      - name: Commit updated schedule_state.json
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add schedule_state.json
-          git diff --staged --quiet || git commit -m "Update posted quote history"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Update schedule_state.json"
+            git pull --rebase origin main
+            git push
+          fi
