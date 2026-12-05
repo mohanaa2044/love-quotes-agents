@@ -97,6 +97,47 @@ QUERY_POOL = {
 
 # 3. 20 Unique Relationship Posts Across All 5 Formats
 CONTENT = [
+    # --- VIRAL SCRAPBOOK COLLAGE GRID (8 posts) ---
+    {"format": "collage_grid", "emotion": "love",
+     "query": "romantic couple illustration",
+     "panel_queries": ["couple holding hands illustration", "cute couple anime cozy", "couple hug sunset art", "love letter aesthetic", "couple rain umbrella art", "couple stargazing illustration"],
+     "cover": "Kabhi na pure hone wale,\nSapne :)",
+     "cta": "Tag someone you wish this was with..."},
+    {"format": "collage_grid", "emotion": "love",
+     "query": "cute couple aesthetic art",
+     "panel_queries": ["couple cooking together art", "holding hands close up", "couple forehead kiss art", "coffee date couple illustration", "couple walking sunset art", "cute love doodle"],
+     "cover": "Chhoti chhoti cheezein,\nJo sirf sahi insaan karta hai",
+     "cta": "Save this for your future person."},
+    {"format": "collage_grid", "emotion": "missing",
+     "query": "couple longing night illustration",
+     "panel_queries": ["couple under moon art", "late night window rain art", "couple train station art", "empty bench sunset art", "hand holding rose illustration", "couple silhouette starry sky"],
+     "cover": "Tumhare bina sab kuch hai,\nBas sukoon nahi hai :)",
+     "cta": "Send this to the one you miss at 2 AM."},
+    {"format": "collage_grid", "emotion": "love",
+     "query": "wholesome couple art",
+     "panel_queries": ["couple laughing together art", "couple bike ride sunset", "couple sharing headphones art", "cute couple winter cozy art", "couple flower bouquet art", "couple hugging warm light"],
+     "cover": "POV: You finally found\nyour calm after the chaos",
+     "cta": "Manifesting this kind of soft love."},
+    {"format": "collage_grid", "emotion": "healing",
+     "query": "soft aesthetic couple art",
+     "panel_queries": ["couple comforting hug art", "gentle hands holding art", "couple sitting rooftop night", "warm tea rainy window art", "couple walking beach art", "cute heart doodle art"],
+     "cover": "Ek aisa insaan chahiye,\nJiske saamne rona aasan ho",
+     "cta": "Save if you just want peace, not drama."},
+    {"format": "collage_grid", "emotion": "loyalty",
+     "query": "eternal love couple illustration",
+     "panel_queries": ["old couple holding hands art", "couple wedding hands henna", "couple promise pinky art", "couple dancing warm light", "couple temple sunset art", "love notes notebook art"],
+     "cover": "Trend nahi,\nPoori zindagi saath chahiye",
+     "cta": "Share with the one you chose forever."},
+    {"format": "collage_grid", "emotion": "missing",
+     "query": "nostalgic couple illustration",
+     "panel_queries": ["couple childhood friends art", "couple sharing umbrella rain", "polaroid memories aesthetic", "couple sunset balcony art", "couple writing letters art", "warm lamp night room art"],
+     "cover": "Kuch log sirf yaadon mein\nhi achhe lagte hain :)",
+     "cta": "Drop a heart if this hit too close."},
+    {"format": "collage_grid", "emotion": "love",
+     "query": "cozy couple illustration",
+     "panel_queries": ["couple grocery walk art", "couple movie night cozy", "couple tying hair illustration", "couple sharing food art", "couple holding shoes cute", "couple matching bracelets art"],
+     "cover": "Bare minimum? No,\nThis is how love should feel",
+     "cta": "Send this without saying a word."},
     # --- SUNSET SKY (Raw Emotional Confessions — High Saves & DM Sends) ---
     {"format": "sunset_sky", "emotion": "healing", "query": "woman sunset ocean beach back",
      "cover": "The scariest part about healing is realizing\njust how much disrespect you used to call love",
@@ -282,6 +323,176 @@ FALLBACK_HASHTAGS = {
     "hindu": ("#sanatandharma #hinduism #vedicastrology #dailyrashifal #viralreels", ["Shorts", "Sanatan Dharma", "Hinduism", "Vedic astrology", "viral shorts"]),
 }
 
+
+
+# --- VIRAL SCRAPBOOK COLLAGE GRID ENGINE (2x3 Cozy Illustrated Panels) ---
+def _fetch_collage_panels(queries, count=6):
+    import io, os, random, requests
+    from PIL import Image, ImageEnhance, ImageOps
+
+    api_key = os.environ.get("PIXABAY_API_KEY", "")
+    panels = []
+    seen = set()
+
+    for q in queries:
+        if len(panels) >= count:
+            break
+        for img_type in ("illustration", "photo"):
+            if len(panels) >= count:
+                break
+            try:
+                r = requests.get(
+                    "https://pixabay.com/api/",
+                    params={
+                        "key": api_key,
+                        "q": q,
+                        "image_type": img_type,
+                        "safesearch": "true",
+                        "per_page": 10,
+                    },
+                    timeout=10,
+                )
+                hits = r.json().get("hits", []) if r.status_code == 200 else []
+                random.shuffle(hits)
+                for h in hits:
+                    hid = h.get("id")
+                    url = h.get("largeImageURL") or h.get("webformatURL")
+                    if not url or hid in seen:
+                        continue
+                    img_r = requests.get(url, timeout=10)
+                    if img_r.status_code == 200:
+                        im = Image.open(io.BytesIO(img_r.content)).convert("RGB")
+                        seen.add(hid)
+                        panels.append(im)
+                        break
+            except Exception as e:
+                print(f"[WARN] Collage panel fetch ({q}): {e}")
+            if len(panels) > 0 and img_type == "illustration":
+                break
+
+    # Fallback warm pastel fill if API returned fewer than 6
+    while len(panels) < count:
+        panels.append(Image.new("RGB", (500, 650), (225, 206, 188)))
+    return panels[:count]
+
+def _grade_cozy_panel(im, w, h):
+    from PIL import Image, ImageEnhance, ImageOps, ImageDraw
+    im = ImageOps.fit(im, (w, h), method=Image.Resampling.LANCZOS)
+    # Warm muted storybook grade (matches viral @doodlemeloo aesthetic)
+    im = ImageEnhance.Color(im).enhance(0.78)
+    im = ImageEnhance.Contrast(im).enhance(0.95)
+    im = ImageEnhance.Brightness(im).enhance(0.92)
+    warm = Image.new("RGB", (w, h), (236, 212, 186))
+    im = Image.blend(im, warm, 0.16)
+    # Subtle dark hand-drawn border + tiny doodle heart in top-right
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w - 1, h - 1], outline=(78, 56, 44), width=5)
+    hx, hy = w - 42, 28
+    d.text((hx, hy), "♡", fill=(78, 56, 44))
+    return im
+
+def _draw_heart(draw, cx, cy, size=18, color=(188, 72, 68)):
+    # Simple clean vector heart
+    r = size // 2
+    draw.ellipse([cx - size, cy - r, cx, cy + r], fill=color)
+    draw.ellipse([cx, cy - r, cx + size, cy + r], fill=color)
+    draw.polygon([(cx - size, cy + 2), (cx + size, cy + 2), (cx, cy + int(size * 1.45))], fill=color)
+
+def build_collage_grid_video(post, audio_path, out_path="output.mp4"):
+    import subprocess
+    from PIL import Image, ImageDraw, ImageFont
+
+    W, H = 1080, 1920
+    # Warm cream scrapbook paper background
+    canvas = Image.new("RGB", (W, H), (242, 229, 215))
+    draw = ImageDraw.Draw(canvas)
+
+    # Load clean warm serif/handwritten-style font available on Ubuntu/Windows
+    font_paths = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+        "C:/Windows/Fonts/georgia.ttf",
+    ]
+    def load_f(sz):
+        for fp in font_paths:
+            if Path(fp).exists():
+                return ImageFont.truetype(fp, sz)
+        return ImageFont.load_default()
+
+    title_font = load_f(58)
+    sub_font = load_f(34)
+
+    # Header text (auto-fit inside safe width)
+    title_lines = post.get("cover", "Kabhi na pure hone wale,\nSapne :)").split("\n")
+    y_cursor = 145
+    for line in title_lines:
+        bbox = draw.textbbox((0, 0), line, font=title_font)
+        tw = bbox[2] - bbox[0]
+        if tw > 820:
+            title_font = load_f(48)
+            bbox = draw.textbbox((0, 0), line, font=title_font)
+            tw = bbox[2] - bbox[0]
+        draw.text(((W - tw) // 2, y_cursor), line, fill=(58, 40, 32), font=title_font)
+        y_cursor += (bbox[3] - bbox[1]) + 22
+
+    # Flanking hearts around header
+    _draw_heart(draw, 115, 200, size=20, color=(188, 72, 68))
+    _draw_heart(draw, W - 115, 200, size=20, color=(188, 72, 68))
+
+    # Divider line with center heart
+    div_y = y_cursor + 24
+    draw.line([(210, div_y), (W // 2 - 36, div_y)], fill=(150, 112, 96), width=3)
+    draw.line([(W // 2 + 36, div_y), (W - 210, div_y)], fill=(150, 112, 96), width=3)
+    _draw_heart(draw, W // 2, div_y - 6, size=12, color=(188, 72, 68))
+
+    # 2 columns x 3 rows collage grid (6 tall panels, super readable on mobile)
+    queries = post.get("panel_queries") or [post.get("query", "romantic couple illustration")] * 6
+    raw_panels = _fetch_collage_panels(queries, count=6)
+
+    cols, rows = 2, 3
+    margin_x = 56
+    gap = 20
+    grid_top = div_y + 42
+    grid_bottom = 1715
+    pw = (W - 2 * margin_x - (cols - 1) * gap) // cols
+    ph = (grid_bottom - grid_top - (rows - 1) * gap) // rows
+
+    for idx, im in enumerate(raw_panels):
+        r, c = divmod(idx, cols)
+        px = margin_x + c * (pw + gap)
+        py = grid_top + r * (ph + gap)
+        styled = _grade_cozy_panel(im, pw, ph)
+        canvas.paste(styled, (px, py))
+
+    # Footer brand signature in safe zone
+    sig = "Heartful Quotes"
+    sb = draw.textbbox((0, 0), sig, font=sub_font)
+    sw = sb[2] - sb[0]
+    fy = 1765
+    draw.text(((W - sw) // 2, fy), sig, fill=(78, 56, 44), font=sub_font)
+    draw.line([(160, fy + 22), ((W - sw) // 2 - 55, fy + 22)], fill=(130, 98, 84), width=3)
+    draw.line([((W + sw) // 2 + 55, fy + 22), (W - 160, fy + 22)], fill=(130, 98, 84), width=3)
+    _draw_heart(draw, (W - sw) // 2 - 28, fy + 16, size=10, color=(188, 72, 68))
+    _draw_heart(draw, (W + sw) // 2 + 28, fy + 16, size=10, color=(188, 72, 68))
+
+    frame_path = "collage_frame.jpg"
+    canvas.save(frame_path, "JPEG", quality=95)
+    canvas.save("thumbnail.jpg", "JPEG", quality=95)
+
+    # Render 8.5s smooth slow-zoom Reel/Short with hooked audio (no black fade-in so thumbnail is crisp)
+    cmd = [
+        "ffmpeg", "-y",
+        "-loop", "1", "-i", frame_path,
+        "-i", str(audio_path),
+        "-t", "8.5",
+        "-vf", "scale=1080:1920,zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=255:s=1080x1920:fps=30,format=yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-c:a", "aac", "-b:a", "192k", "-shortest",
+        str(out_path),
+    ]
+    subprocess.run(cmd, check=True)
+    print(f"[OK] Built viral collage_grid video -> {out_path}")
+    return str(out_path)
 
 def extract_thumbnail(video_path="output.mp4", thumb_path="thumbnail.jpg"):
     import subprocess
@@ -523,7 +734,9 @@ else:
     print(f"[Audio] Synthesized unique hooked track: {sig}")
 
 # 6. Render Format
-if post["format"] == "parchment_journal":
+if post["format"] == "collage_grid":
+    build_collage_grid_video(post, audio_path if "audio_path" in locals() else "music.wav", out_path if "out_path" in locals() else "output.mp4")
+elif post["format"] == "parchment_journal":
     rng = np.random.default_rng(int(time.time()))
     grain = rng.normal(0, 6.5, (1920, 1080))
     base_rgb = np.zeros((1920, 1080, 3), dtype=np.float32)
