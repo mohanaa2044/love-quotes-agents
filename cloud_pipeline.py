@@ -512,15 +512,51 @@ def _to_hashtag(phrase):
     return f"#{cleaned}" if 3 <= len(cleaned) <= 28 else ""
 
 def fetch_live_trending_tags(emotion_or_cat="love"):
-    import json, random, xml.etree.ElementTree as ET
+    import json, os, random, xml.etree.ElementTree as ET
     import requests
 
     key = (emotion_or_cat or "love").lower()
     if key not in TRENDING_SEEDS:
         key = "hindu" if any(w in key for w in ("vara", "festival", "hindu", "jayanti")) else "love"
 
-    live_phrases = []
-    # 1. Live YouTube India autocomplete trends for this niche
+    # 1. LIVE INTERNET SEARCH via Gemini + Google Search Grounding (top trending right now)
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if gemini_key:
+        niche = "Hindu mythology, Sanatan Dharma & Vedic astrology" if key == "hindu" else f"viral {key}, love & relationship quotes"
+        prompt = (
+            f"Search the internet right now for the top trending Instagram Reels and YouTube Shorts hashtags today "
+            f"for {niche} in India and worldwide. "
+            f"Return ONLY valid JSON: "
+            f'{{"ig_hashtags": ["#tag1", "#tag2", "#tag3", "#tag4", "#tag5"], '
+            f'"yt_tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "tag9", "tag10"]}} '
+            f"(5 best high-reach + trending hashtags for Instagram Reels, 10 trending keywords for YouTube Shorts)."
+        )
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                },
+                timeout=15,
+            )
+            if r.status_code == 200:
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                txt = "\n".join(pt.get("text", "") for pt in parts)
+                m = re.search(r"\{.*\}", txt, re.DOTALL)
+                if m:
+                    data = json.loads(m.group(0))
+                    ig_list = [t if t.startswith("#") else f"#{t}" for t in data.get("ig_hashtags", []) if isinstance(t, str)][:5]
+                    yt_list = [str(t).lstrip("#").strip()[:40] for t in data.get("yt_tags", []) if isinstance(t, str)][:12]
+                    if len(ig_list) >= 3 and len(yt_list) >= 3:
+                        ig_str = " ".join(ig_list)
+                        print(f"[OK] LIVE Google-Search trending hashtags ({key}): {ig_str}")
+                        return ig_str, yt_list
+        except Exception as e:
+            print(f"[WARN] Live Google-Search hashtags fallback: {e}")
+
+    # 2. Fallback: Live YouTube Suggest + Google Trends India RSS
+    live_phrases, rss_trends = [], []
     seed = random.choice(TRENDING_SEEDS[key])
     try:
         r = requests.get(
@@ -530,28 +566,19 @@ def fetch_live_trending_tags(emotion_or_cat="love"):
             timeout=6,
         )
         if r.status_code == 200:
-            suggestions = json.loads(r.text)[1]
-            live_phrases.extend([s for s in suggestions if isinstance(s, str)][:6])
-    except Exception as e:
-        print(f"[WARN] YT Suggest fetch skipped: {e}")
-
-    # 2. Live Google Trends India RSS (for broader YouTube Shorts discovery tags)
-    rss_trends = []
+            live_phrases.extend([s for s in json.loads(r.text)[1] if isinstance(s, str)][:6])
+    except Exception:
+        pass
     try:
-        r = requests.get(
-            "https://trends.google.com/trending/rss?geo=IN",
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=6,
-        )
+        r = requests.get("https://trends.google.com/trending/rss?geo=IN", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
         if r.status_code == 200:
             root = ET.fromstring(r.text)
             for item in root.findall(".//item/title")[:5]:
                 if item.text and item.text.isascii():
                     rss_trends.append(item.text.strip())
-    except Exception as e:
-        print(f"[WARN] Google Trends RSS skipped: {e}")
+    except Exception:
+        pass
 
-    # Build 5 focused Instagram hashtags (3 live niche + 2 evergreen viral)
     ig_list = []
     for ph in live_phrases:
         ht = _to_hashtag(ph)
@@ -559,27 +586,17 @@ def fetch_live_trending_tags(emotion_or_cat="love"):
             ig_list.append(ht)
         if len(ig_list) >= 3:
             break
-
     base_ig, base_yt = FALLBACK_HASHTAGS[key]
-    for fallback_ht in base_ig.split():
-        if fallback_ht not in ig_list:
-            ig_list.append(fallback_ht)
+    for fb in base_ig.split():
+        if fb not in ig_list:
+            ig_list.append(fb)
         if len(ig_list) >= 5:
             break
+    ig_str = " ".join(ig_list[:5])
+    yt_tags = list(dict.fromkeys([t[:40] for t in (base_yt + live_phrases + rss_trends) if t]))[:12]
+    print(f"[OK] Dynamic trending hashtags ({key}): {ig_str}")
+    return ig_str, yt_tags
 
-    ig_tags_str = " ".join(ig_list[:5])
-
-    # Build up to 12 YouTube tags (niche live + fallback + current India trends)
-    yt_tags = []
-    for t in base_yt + live_phrases + rss_trends:
-        t_clean = re.sub(r"\s+", " ", t).strip()
-        if t_clean and t_clean.lower() not in [x.lower() for x in yt_tags]:
-            yt_tags.append(t_clean[:40])
-        if len(yt_tags) >= 12:
-            break
-
-    print(f"[OK] Dynamic trending tags ({key}): {ig_tags_str}")
-    return ig_tags_str, yt_tags
 
 def get_trending_tags(emotion_or_cat="love"):
     return fetch_live_trending_tags(emotion_or_cat)
@@ -880,6 +897,7 @@ try:
         creds = Credentials.from_authorized_user_file("token.json", YT_SCOPES)
         if creds.expired and creds.refresh_token:
             creds.refresh(Request())
+        live_ig_tags, live_yt_tags = get_trending_tags(post.get("emotion", "love") if isinstance(post, dict) else "love")
         yt = build("youtube", "v3", credentials=creds)
         req = yt.videos().insert(part="snippet,status",
             body={"snippet": {"title": f"{title_clean} #Shorts"[:95], "description": caption, "categoryId": "22"},
