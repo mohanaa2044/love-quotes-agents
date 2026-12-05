@@ -1,13 +1,6 @@
 ﻿name: Auto Publish Love Quotes (6x Daily IST)
 
 on:
-  schedule:
-    - cron: '17 2 * * *'   # 07:47 AM IST
-    - cron: '17 5 * * *'   # 10:47 AM IST
-    - cron: '17 8 * * *'   # 01:47 PM IST
-    - cron: '17 11 * * *'  # 04:47 PM IST
-    - cron: '17 14 * * *'  # 07:47 PM IST
-    - cron: '17 17 * * *'  # 10:47 PM IST
   workflow_dispatch:
 
 permissions:
