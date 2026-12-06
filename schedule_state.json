@@ -16,9 +16,10 @@
     "What Real Love Actually Looks Like",
     "Dreams that feel too good\nto ever come true :)",
     "You don't miss them.\nYou miss who you thought they were\nbefore they showed you who they actually are.",
-    "The little things only\nthe right person notices"
+    "The little things only\nthe right person notices",
+    "The 2 AM Honesty Nobody Admits"
   ],
-  "last_emotion": "love",
+  "last_emotion": "missing",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -34,7 +35,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "collage_grid",
+  "last_format": "parchment_journal",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -54,13 +55,15 @@
     "Fmaj-G-Em-Am_warm_strings_84_4",
     "Dm-Bb-F-C_warm_strings_66_2",
     "Fmaj-G-Em-Am_felt_piano_84_0",
-    "Am-F-C-G_felt_piano_84_4"
+    "Am-F-C-G_felt_piano_84_4",
+    "Em-C-G-D_felt_piano_84_4"
   ],
   "vara_posted_date": "2026-12-06",
   "emotion_history": [],
   "hook_variations_used": [
     "The hardest lesson I learned about love:",
-    "Save this before it disappears from your feed."
+    "Save this before it disappears from your feed.",
+    "The day I stopped chasing and started choosing myself."
   ],
   "recent_posts": [
     {
@@ -72,6 +75,11 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "The little things only\nthe right person notices"
+    },
+    {
+      "format": "parchment_journal",
+      "emotion": "missing",
+      "cover": "The 2 AM Honesty Nobody Admits"
     }
   ]
 }
