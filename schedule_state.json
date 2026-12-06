@@ -20,9 +20,10 @@
     "The 2 AM Honesty Nobody Admits",
     "Out of 8 billion people,\nmy favorite sound is still your laugh",
     "I have everything now,\nexcept peace without you :)",
-    "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway."
+    "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway.",
+    "I just want someone\nI can break down in front of"
   ],
-  "last_emotion": "heartbreak",
+  "last_emotion": "healing",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -38,7 +39,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "sunset_sky",
+  "last_format": "collage_grid",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -62,12 +63,14 @@
     "Em-C-G-D_felt_piano_84_4",
     "Em-C-G-D_rhodes_bell_72_4",
     "Dm-Bb-F-C_rhodes_bell_66_2",
-    "Dm-Bb-F-C_warm_strings_84_0"
+    "Dm-Bb-F-C_warm_strings_84_0",
+    "Am-F-C-G_rhodes_bell_72_2"
   ],
   "vara_posted_date": "2026-12-06",
   "emotion_history": [],
   "hook_variations_used": [
-    "The 6 moments that prove real love exists."
+    "The 6 moments that prove real love exists.",
+    "I wish someone showed me this 5 years ago."
   ],
   "recent_posts": [
     {
@@ -99,6 +102,11 @@
       "format": "sunset_sky",
       "emotion": "heartbreak",
       "cover": "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway."
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "healing",
+      "cover": "I just want someone\nI can break down in front of"
     }
   ]
 }
