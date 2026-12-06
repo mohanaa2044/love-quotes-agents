@@ -15,9 +15,10 @@
     "Tumhare bina sab kuch hai,\nBas sukoon nahi hai :)",
     "What Real Love Actually Looks Like",
     "Dreams that feel too good\nto ever come true :)",
-    "You don't miss them.\nYou miss who you thought they were\nbefore they showed you who they actually are."
+    "You don't miss them.\nYou miss who you thought they were\nbefore they showed you who they actually are.",
+    "The little things only\nthe right person notices"
   ],
-  "last_emotion": "missing",
+  "last_emotion": "love",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -33,7 +34,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "sunset_sky",
+  "last_format": "collage_grid",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -52,18 +53,25 @@
     "Dm-Bb-F-C_felt_piano_78_2",
     "Fmaj-G-Em-Am_warm_strings_84_4",
     "Dm-Bb-F-C_warm_strings_66_2",
-    "Fmaj-G-Em-Am_felt_piano_84_0"
+    "Fmaj-G-Em-Am_felt_piano_84_0",
+    "Am-F-C-G_felt_piano_84_4"
   ],
   "vara_posted_date": "2026-12-06",
   "emotion_history": [],
   "hook_variations_used": [
-    "The hardest lesson I learned about love:"
+    "The hardest lesson I learned about love:",
+    "Save this before it disappears from your feed."
   ],
   "recent_posts": [
     {
       "format": "sunset_sky",
       "emotion": "missing",
       "cover": "You don't miss them.\nYou miss who you thought they were\nbefore they showed you who they actually are."
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "The little things only\nthe right person notices"
     }
   ]
 }
