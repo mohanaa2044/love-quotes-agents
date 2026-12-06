@@ -19,9 +19,10 @@
     "The little things only\nthe right person notices",
     "The 2 AM Honesty Nobody Admits",
     "Out of 8 billion people,\nmy favorite sound is still your laugh",
-    "I have everything now,\nexcept peace without you :)"
+    "I have everything now,\nexcept peace without you :)",
+    "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway."
   ],
-  "last_emotion": "missing",
+  "last_emotion": "heartbreak",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -37,7 +38,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "collage_grid",
+  "last_format": "sunset_sky",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -60,16 +61,13 @@
     "Am-F-C-G_felt_piano_84_4",
     "Em-C-G-D_felt_piano_84_4",
     "Em-C-G-D_rhodes_bell_72_4",
-    "Dm-Bb-F-C_rhodes_bell_66_2"
+    "Dm-Bb-F-C_rhodes_bell_66_2",
+    "Dm-Bb-F-C_warm_strings_84_0"
   ],
   "vara_posted_date": "2026-12-06",
   "emotion_history": [],
   "hook_variations_used": [
-    "The hardest lesson I learned about love:",
-    "Save this before it disappears from your feed.",
-    "The day I stopped chasing and started choosing myself.",
-    "The green flag nobody talks about but everyone needs.",
-    "I wish someone showed me this 5 years ago."
+    "The 6 moments that prove real love exists."
   ],
   "recent_posts": [
     {
@@ -96,6 +94,11 @@
       "format": "collage_grid",
       "emotion": "missing",
       "cover": "I have everything now,\nexcept peace without you :)"
+    },
+    {
+      "format": "sunset_sky",
+      "emotion": "heartbreak",
+      "cover": "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway."
     }
   ]
 }
