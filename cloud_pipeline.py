@@ -799,37 +799,77 @@ def build_collage_grid_video(post, audio_path, out_path=None):
     title_font = load_f(58)
     sub_font = load_f(34)
 
-    # Hook text at very top (first 0.5s retention)
+    # Safe area for text: 90px margins left/right, y between 250 and 1500
+    SAFE_LEFT, SAFE_RIGHT = 90, W - 90          # 900px of safe width
+    SAFE_TOP, SAFE_BOTTOM = 250, 1500           # vertical safe band
+
+    def fit_text(text, font, max_width, min_size=36):
+        """Auto-shrink font size until text fits within max_width (min min_size)."""
+        f = font
+        size = getattr(f, "size", 58)
+        while size > min_size:
+            if draw.textlength(text, font=f) <= max_width:
+                return f
+            size -= 2
+            f = load_f(size)
+        return f
+
+    def draw_wrapped(text, font, y, max_width, line_gap=14, fill=(58, 40, 32)):
+        """Word-wrap text to fit max_width, draw centered, return next y cursor."""
+        words = text.split()
+        if not words:
+            return y
+        lines = []
+        cur = words[0]
+        for w in words[1:]:
+            trial = cur + " " + w
+            if draw.textlength(trial, font=font) <= max_width:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = w
+        lines.append(cur)
+        y_cursor = y
+        for line in lines:
+            bbox = draw.textbbox((0, 0), line, font=font)
+            tw = bbox[2] - bbox[0]
+            th = bbox[3] - bbox[1]
+            draw.text(((W - tw) // 2, y_cursor), line, fill=fill, font=font)
+            y_cursor += th + line_gap
+        return y_cursor
+
+    # Hook text at very top (first 0.5s retention) — starts below y=250 safe top
     hook_lines = selected_hook.split("\n")
-    y_cursor = 60
+    y_cursor = SAFE_TOP
     for line in hook_lines:
+        title_font = fit_text(line, title_font, SAFE_RIGHT - SAFE_LEFT, min_size=36)
         bbox = draw.textbbox((0, 0), line, font=title_font)
         tw = bbox[2] - bbox[0]
-        if tw > 820:
-            title_font = load_f(48)
-            bbox = draw.textbbox((0, 0), line, font=title_font)
-            tw = bbox[2] - bbox[0]
+        th = bbox[3] - bbox[1]
         draw.text(((W - tw) // 2, y_cursor), line, fill=(58, 40, 32), font=title_font)
-        y_cursor += (bbox[3] - bbox[1]) + 18
+        y_cursor += th + 18
 
     # Divider
-    div_y = y_cursor + 12
-    draw.line([(210, div_y), (W // 2 - 36, div_y)], fill=(150, 112, 96), width=3)
-    draw.line([(W // 2 + 36, div_y), (W - 210, div_y)], fill=(150, 112, 96), width=3)
+    div_y = min(y_cursor + 12, SAFE_BOTTOM - 40)
+    draw.line([(SAFE_LEFT, div_y), (W // 2 - 36, div_y)], fill=(150, 112, 96), width=3)
+    draw.line([(W // 2 + 36, div_y), (SAFE_RIGHT, div_y)], fill=(150, 112, 96), width=3)
     _draw_heart(draw, W // 2, div_y - 6, size=12, color=(188, 72, 68))
 
-    # Main content
+    # Main content — wrap to fit safe width, auto-shrink if needed, stay above y=1500
     title_lines = post.get("cover", "Dreams that feel too good\nto ever come true :)").split("\n")
     y_cursor = div_y + 30
     for line in title_lines:
-        bbox = draw.textbbox((0, 0), line, font=title_font)
-        tw = bbox[2] - bbox[0]
-        if tw > 820:
-            title_font = load_f(48)
+        if y_cursor > SAFE_BOTTOM - 60:
+            break
+        if draw.textlength(line, font=title_font) > SAFE_RIGHT - SAFE_LEFT:
+            y_cursor = draw_wrapped(line, title_font, y_cursor, SAFE_RIGHT - SAFE_LEFT, line_gap=22)
+        else:
+            title_font = fit_text(line, title_font, SAFE_RIGHT - SAFE_LEFT, min_size=36)
             bbox = draw.textbbox((0, 0), line, font=title_font)
             tw = bbox[2] - bbox[0]
-        draw.text(((W - tw) // 2, y_cursor), line, fill=(58, 40, 32), font=title_font)
-        y_cursor += (bbox[3] - bbox[1]) + 22
+            th = bbox[3] - bbox[1]
+            draw.text(((W - tw) // 2, y_cursor), line, fill=(58, 40, 32), font=title_font)
+            y_cursor += th + 22
 
     # 2x3 collage grid
     queries = post.get("panel_queries") or [post.get("query", "romantic couple illustration")] * 6
@@ -839,7 +879,7 @@ def build_collage_grid_video(post, audio_path, out_path=None):
     margin_x = 56
     gap = 20
     grid_top = y_cursor + 20
-    grid_bottom = 1715
+    grid_bottom = min(1715, SAFE_BOTTOM - 20)
     pw = (W - 2 * margin_x - (cols - 1) * gap) // cols
     ph = (grid_bottom - grid_top - (rows - 1) * gap) // rows
 
@@ -850,12 +890,13 @@ def build_collage_grid_video(post, audio_path, out_path=None):
         styled = _grade_cozy_panel(im, pw, ph)
         canvas.paste(styled, (px, py))
 
-    # Footer brand signature
+    # Footer brand signature — moved up above y=1500 so YouTube UI doesn't cover it
     sig = "Heartful Quotes"
-    sb = draw.textbbox((0, 0), sig, font=sub_font)
+    sig_font = fit_text(sig, sub_font, SAFE_RIGHT - SAFE_LEFT, min_size=28)
+    sb = draw.textbbox((0, 0), sig, font=sig_font)
     sw = sb[2] - sb[0]
-    fy = 1765
-    draw.text(((W - sw) // 2, fy), sig, fill=(78, 56, 44), font=sub_font)
+    fy = SAFE_BOTTOM - 40   # ~1460, safely above YouTube Shorts UI overlay
+    draw.text(((W - sw) // 2, fy), sig, fill=(78, 56, 44), font=sig_font)
     draw.line([(160, fy + 22), ((W - sw) // 2 - 55, fy + 22)], fill=(130, 98, 84), width=3)
     draw.line([((W + sw) // 2 + 55, fy + 22), (W - 160, fy + 22)], fill=(130, 98, 84), width=3)
     _draw_heart(draw, (W - sw) // 2 - 28, fy + 16, size=10, color=(188, 72, 68))
@@ -864,6 +905,7 @@ def build_collage_grid_video(post, audio_path, out_path=None):
     frame_path = FRAME_FILE
     canvas.save(frame_path, "JPEG", quality=95)
     canvas.save(THUMBNAIL_FILE, "JPEG", quality=95)
+    canvas.save(BASE_DIR / "preview.png", "PNG")
 
     if out_path is None:
         out_path = OUTPUT_FILE
