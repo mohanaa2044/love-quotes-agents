@@ -13,6 +13,9 @@ YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
 BASE_DIR = Path(__file__).resolve().parent
 
+# +++ Format guard: only these formats have fully implemented renderers
+ENABLED_FORMATS = {"collage_grid"}
+
 # 1. IST Time & Ramp Schedule Gate (Days 1-2 = 2x/day; Day 3+ = 6x/day)
 ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
 ist_today = ist_now.date().isoformat()
@@ -26,6 +29,9 @@ state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists(
 }
 for k in ("posted_titles", "used_bg_ids", "used_music_sigs", "emotion_history", "hook_variations_used"):
     state.setdefault(k, [])
+
+# +++ Print which formats are enabled at start of run
+print(f"[Format Guard] Enabled formats (have full renderers): {', '.join(sorted(ENABLED_FORMATS))}")
 
 day_num = (ist_now.date() - datetime.date.fromisoformat(state["start_date"])).days + 1
 utc_hour = datetime.datetime.now(datetime.timezone.utc).hour
@@ -379,6 +385,8 @@ else:
         recent_formats = [s.get("format", "") for s in state.get("recent_posts", [])[-5:]]
         if item["format"] not in recent_formats:
             score += 10
+        # Cap score at 100
+        score = min(score, 100)
         return score
 
     ranked = sorted(((viral_score(s), s) for s in CONTENT), key=lambda x: x[0], reverse=True)
@@ -394,6 +402,18 @@ else:
         state["posted_titles"].append(post["cover"])
     if len(state["posted_titles"]) >= len(CONTENT):
         state["posted_titles"] = [post["cover"]]
+
+    # +++ Only proceed with formats that have full renderers
+    if post["format"] not in ENABLED_FORMATS:
+        print(f"[SKIP] Format '{post['format']}' not in enabled formats list; selecting alternative.")
+        # Pick an alternative from enabled formats
+        enabled_content = [s for s in CONTENT if s["format"] in ENABLED_FORMATS]
+        if enabled_content:
+            best_score, post = max(((viral_score(s), s) for s in enabled_content), key=lambda x: x[0])
+            print(f"[Fallback] Selected enabled format: {post['format']}")
+        else:
+            print("[SKIP] No enabled formats available with content remaining.")
+            sys.exit(0)
 
 # 6. Hook Selection - pick unused hook for format
 hooks_for_format = HOOK_TEMPLATES.get(post["format"], [])
@@ -1071,16 +1091,45 @@ def ensure_rendered(video_path):
 # MAIN EXECUTION
 if __name__ == "__main__":
     video_path = None
+    render_format = None
 
-    # Render based on format
+    # Render based on format with retry for enabled formats
     if post["format"] == "collage_grid":
         video_path = build_collage_grid_video(post, audio_input if audio_input else str(MUSIC_FILE))
+        render_format = "collage_grid"
     elif post["format"] == "parchment_journal":
         print("[SKIP] parchment_journal render not yet implemented — no video file produced")
     elif post["format"] in ("doodle", "sunset_sky"):
         print("[SKIP] doodle/sunset_sky render not yet implemented — no video file produced")
     else:
         print(f"[SKIP] format '{post['format']}' render not yet implemented — no video file produced")
+
+    # +++ Retry: if render failed and format not enabled, try another enabled format
+    if not video_path and post["format"] not in ENABLED_FORMATS:
+        print(f"[Retry] Format '{post['format']}' not enabled; trying alternate enabled format.")
+        enabled_content = [s for s in CONTENT if s["format"] in ENABLED_FORMATS]
+        if enabled_content:
+            # Re-select from enabled formats
+            def retry_viral_score(item):
+                score = 30
+                if any(k in item["cta"].lower() for k in ("send", "tag", "share", "comment", "save")):
+                    score += 35
+                if item["cover"] not in state["posted_titles"]:
+                    score += 20
+                if item["format"] != state.get("last_format", ""):
+                    score += 15
+                if item["emotion"] not in state.get("emotion_history", [])[-3:]:
+                    score += 10
+                score = min(score, 100)
+                return score
+            ranked = sorted(((retry_viral_score(s), s) for s in enabled_content), key=lambda x: x[0], reverse=True)
+            best_score, post = ranked[0]
+            print(f"[Retry] Selected format: {post['format']} | emotion: {post['emotion']}")
+            video_path = build_collage_grid_video(post, audio_input if audio_input else str(MUSIC_FILE))
+            render_format = post["format"]
+        else:
+            print("[SKIP] No enabled formats available with content remaining.")
+            sys.exit(0)
 
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
