@@ -24,9 +24,10 @@
     "I just want someone\nI can break down in front of",
     "You're not behind in life.\nYou're exactly where you need to be\nto meet the people meant for you.",
     "Not a temporary trend,\nI want a lifetime with you",
-    "Bare minimum? No,\nThis is how love should feel"
+    "Bare minimum? No,\nThis is how love should feel",
+    "The Day Everything Changed For Me"
   ],
-  "last_emotion": "love",
+  "last_emotion": "healing",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -42,7 +43,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "collage_grid",
+  "last_format": "parchment_journal",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -72,20 +73,17 @@
     "Am-F-C-G_felt_piano_66_2",
     "Em-C-G-D_warm_strings_78_4",
     "Em-C-G-D_warm_strings_84_4",
-    "Am-F-C-G_felt_piano_66_0"
+    "Am-F-C-G_felt_piano_66_0",
+    "Dm-Bb-F-C_warm_strings_66_4"
   ],
   "vara_posted_date": "2026-12-07",
   "emotion_history": [],
   "hook_variations_used": [
     "Save this before it disappears from your feed.",
-    "POV: You finally found what you've been looking for."
+    "POV: You finally found what you've been looking for.",
+    "The 6 moments that prove real love exists."
   ],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "The little things only\nthe right person notices"
-    },
     {
       "format": "parchment_journal",
       "emotion": "missing",
@@ -130,6 +128,11 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "Bare minimum? No,\nThis is how love should feel"
+    },
+    {
+      "format": "parchment_journal",
+      "emotion": "healing",
+      "cover": "The Day Everything Changed For Me"
     }
   ]
 }
