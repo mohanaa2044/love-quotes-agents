@@ -25,7 +25,7 @@
     "You're not behind in life.\nYou're exactly where you need to be\nto meet the people meant for you.",
     "Not a temporary trend,\nI want a lifetime with you"
   ],
-  "last_emotion": "loyalty",
+  "last_emotion": "heartbreak",
   "used_bg_ids": [
     "10099776",
     "380728",
@@ -41,7 +41,7 @@
     "1751455",
     "6818253"
   ],
-  "last_format": "collage_grid",
+  "last_format": "parchment_journal",
   "used_music_sigs": [
     "Em-C-G-D_felt_piano_66_-2",
     "Am-F-C-G_warm_strings_66_-2",
@@ -69,16 +69,13 @@
     "Am-F-C-G_rhodes_bell_72_2",
     "Am-F-C-G_warm_strings_84_4",
     "Am-F-C-G_felt_piano_66_2",
-    "Em-C-G-D_warm_strings_78_4"
+    "Em-C-G-D_warm_strings_78_4",
+    "Em-C-G-D_warm_strings_84_4"
   ],
   "vara_posted_date": "2026-12-07",
   "emotion_history": [],
   "hook_variations_used": [
-    "The 6 moments that prove real love exists.",
-    "I wish someone showed me this 5 years ago.",
-    "Stop scrolling. This changed how I see love.",
-    "The truth nobody tells you about healing...",
-    "POV: You finally found what you've been looking for."
+    "Save this before it disappears from your feed."
   ],
   "recent_posts": [
     {
@@ -125,6 +122,11 @@
       "format": "collage_grid",
       "emotion": "loyalty",
       "cover": "Not a temporary trend,\nI want a lifetime with you"
+    },
+    {
+      "format": "parchment_journal",
+      "emotion": "heartbreak",
+      "cover": "Read This When You Feel Hard To Love"
     }
   ]
 }
