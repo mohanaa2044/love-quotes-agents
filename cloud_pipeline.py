@@ -1,4 +1,17 @@
-import datetime, json, math, os, random, re, subprocess, sys, textwrap, time, wave
+import argparse
+import datetime
+import json
+import math
+import os
+import random
+import re
+import subprocess
+import sys
+import textwrap
+import time
+import wave
+import csv
+
 import numpy as np
 import requests
 from pathlib import Path
@@ -8,13 +21,21 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+# Import modular format renderers and quote database
+import formats
+import quotes_db
+import hooks
+
 GRAPH = "https://graph.facebook.com/v21.0"
 YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# +++ Format guard: only these formats have fully implemented renderers
-ENABLED_FORMATS = {"collage_grid"}
+# +++ Format guard: only formats with fully implemented renderers (from formats.py)
+ENABLED_FORMATS = set(formats.get_enabled_formats())
+
+# +++ Print which formats are enabled at start of run
+print(f"[Format Guard] Enabled formats (have full renderers): {', '.join(sorted(ENABLED_FORMATS))}")
 
 # 1. IST Time & Ramp Schedule Gate (Days 1-2 = 2x/day; Day 3+ = 6x/day)
 ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
@@ -96,51 +117,9 @@ VARA_THEMES = {
         "As Surya rises this Ravivara,\nleave yesterday's heaviness behind and step into warmth and hope."),
 }
 
-# 3. Hook Templates - A/B tested opening frames for retention
-HOOK_TEMPLATES = {
-    "collage_grid": [
-        "Stop scrolling. This changed how I see love.",
-        "POV: You finally found what you've been looking for.",
-        "Save this before it disappears from your feed.",
-        "The 6 moments that prove real love exists.",
-        "I wish someone showed me this 5 years ago.",
-    ],
-    "sunset_sky": [
-        "Read this twice. It hits different the second time.",
-        "The truth nobody tells you about healing...",
-        "This is why you keep overthinking at 3 AM.",
-        "Stop waiting for closure. Do this instead.",
-        "The hardest lesson I learned about love:",
-    ],
-    "parchment_journal": [
-        "Read this when you feel hard to love.",
-        "A letter to my younger self about relationships.",
-        "The 2 AM thoughts nobody admits out loud.",
-        "What real love actually looks like (no filter).",
-        "The day I stopped chasing and started choosing myself.",
-    ],
-    "doodle": [
-        "Out of 8 billion people, my favorite sound is still...",
-        "Notice who stays gentle when you're hard to handle.",
-        "Distance is hard. Losing you would be harder.",
-        "I don't want perfect. I want us never giving up.",
-        "The green flag nobody talks about but everyone needs.",
-    ],
-    "series": [
-        "4 signs someone is secretly obsessed with you:",
-        "4 brutal truths heartbreak teaches you:",
-        "4 boundaries that protect your heart forever:",
-        "4 green flags that beat looks every time:",
-        "4 silent signs they're your person:",
-    ],
-    "pov": [
-        "The saddest part of growing up is...",
-        "One day it won't hurt anymore...",
-        "It's crazy how one person can...",
-        "Don't look for someone perfect...",
-        "The moment you realize they changed:",
-    ],
-}
+# 3. Hook Templates - imported from hooks.py for consistency
+import hooks
+HOOK_TEMPLATES = hooks.HOOK_TEMPLATES
 
 # Retention mechanics per format
 RETENTION_MECHANICS = {
