@@ -37,6 +37,132 @@ ENABLED_FORMATS = set(formats.get_enabled_formats())
 # +++ Print which formats are enabled at start of run
 print(f"[Format Guard] Enabled formats (have full renderers): {', '.join(sorted(ENABLED_FORMATS))}")
 
+# Print quote stats
+import quotes_db
+used = quotes_db.load_used_quotes()
+total_quotes = sum(len(v) for v in quotes_db.QUOTES_DATABASE.values())
+print(f"[Quote Stats] Total={total_quotes} Used={len(used)} Remaining={total_quotes - len(used)}")
+for emotion, quotes in quotes_db.QUOTES_DATABASE.items():
+    used_em = sum(1 for q in quotes if q in used)
+    print(f"  [{emotion}] total={len(quotes)} used={used_em} remaining={len(quotes)-used_em}")
+for fmt in sorted(ENABLED_FORMATS):
+    print(f"  [format:{fmt}] content_items={sum(1 for c in CONTENT if c['format']==fmt)}")
+
+METRICS_FILE = BASE_DIR / "metrics.csv"
+
+def load_format_metrics():
+    """Load format performance metrics from CSV and compute average scores per format."""
+    if not METRICS_FILE.exists():
+        print(f"[Metrics] No metrics file found at {METRICS_FILE}, will use viral_score fallback")
+        return {}
+
+    import csv
+    format_stats = {}
+    try:
+        with METRICS_FILE.open("r", newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                fmt = row.get("format", "").strip()
+                if not fmt:
+                    continue
+                if fmt not in ENABLED_FORMATS:
+                    continue
+
+                try:
+                    views = int(row.get("views", 0) or 0)
+                    likes = int(row.get("likes", 0) or 0)
+                    comments = int(row.get("comments", 0) or 0)
+                    shares = int(row.get("shares", 0) or 0)
+                    ctr = float(row.get("ctr", 0) or 0)
+                    retention = float(row.get("retention", 0) or 0)
+                except (ValueError, TypeError):
+                    continue
+
+                if fmt not in format_stats:
+                    format_stats[fmt] = {"views": [], "likes": [], "comments": [], "shares": [], "ctr": [], "retention": []}
+
+                format_stats[fmt]["views"].append(views)
+                format_stats[fmt]["likes"].append(likes)
+                format_stats[fmt]["comments"].append(comments)
+                format_stats[fmt]["shares"].append(shares)
+                format_stats[fmt]["ctr"].append(ctr)
+                format_stats[fmt]["retention"].append(retention)
+    except Exception as e:
+        print(f"[Metrics] Error loading metrics: {e}")
+        return {}
+
+    format_scores = {}
+    for fmt, stats in format_stats.items():
+        if not stats["views"]:
+            continue
+
+        avg_views = sum(stats["views"]) / len(stats["views"])
+        avg_likes = sum(stats["likes"]) / len(stats["likes"])
+        avg_comments = sum(stats["comments"]) / len(stats["comments"])
+        avg_shares = sum(stats["shares"]) / len(stats["shares"])
+        avg_ctr = sum(stats["ctr"]) / len(stats["ctr"])
+        avg_retention = sum(stats["retention"]) / len(stats["retention"])
+
+        engagement_rate = 0
+        if avg_views > 0:
+            engagement_rate = (avg_likes + avg_comments * 2 + avg_shares * 3) / avg_views
+
+        import math
+        norm_views = math.log10(max(avg_views, 1)) / 6.0
+        norm_engagement = min(engagement_rate * 100, 1.0)
+        norm_retention = avg_retention / 100.0
+
+        score = (norm_views * 0.30) + (norm_engagement * 0.40) + (norm_retention * 0.30)
+        format_scores[fmt] = max(score, 0.01)
+
+    print(f"[Metrics] Loaded scores for {len(format_scores)} formats: {format_scores}")
+    return format_scores
+
+
+def select_format_weighted_random(state, format_scores):
+    import random
+
+    enabled_formats = [f for f in ENABLED_FORMATS if f in format_scores]
+    if not enabled_formats:
+        print("[Format Select] No formats with metrics, falling back to viral_score")
+        return None
+
+    last_format = state.get("last_format", "")
+    recent_formats = [s.get("format", "") for s in state.get("recent_posts", [])[-3:]]
+
+    if random.random() < 0.20:
+        candidates = [f for f in enabled_formats if f != last_format and f not in recent_formats]
+        if not candidates:
+            candidates = [f for f in enabled_formats if f != last_format]
+        if not candidates:
+            candidates = enabled_formats
+        selected = random.choice(candidates)
+        print(f"[Format Select] Exploration (20%): {selected}")
+        return selected
+
+    candidates = {f: format_scores[f] for f in enabled_formats
+                  if f != last_format and f not in recent_formats}
+
+    if not candidates:
+        candidates = {f: format_scores[f] for f in enabled_formats if f != last_format}
+
+    if not candidates:
+        candidates = {f: format_scores[f] for f in enabled_formats}
+
+    formats_list = list(candidates.keys())
+    weights = list(candidates.values())
+
+    total = sum(weights)
+    if total == 0:
+        selected = random.choice(formats_list)
+    else:
+        normalized = [w / total for w in weights]
+        selected = random.choices(formats_list, weights=normalized, k=1)[0]
+
+    print(f"[Format Select] Exploitation (80%): {selected}")
+    return selected
+
+
 # 1. IST Time & Ramp Schedule Gate (Days 1-2 = 2x/day; Day 3+ = 6x/day)
 ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
 ist_today = ist_now.date().isoformat()
@@ -50,9 +176,6 @@ state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists(
 }
 for k in ("posted_titles", "used_bg_ids", "used_music_sigs", "emotion_history", "hook_variations_used"):
     state.setdefault(k, [])
-
-# +++ Print which formats are enabled at start of run
-print(f"[Format Guard] Enabled formats (have full renderers): {', '.join(sorted(ENABLED_FORMATS))}")
 
 day_num = (ist_now.date() - datetime.date.fromisoformat(state["start_date"])).days + 1
 utc_hour = datetime.datetime.now(datetime.timezone.utc).hour
@@ -142,69 +265,69 @@ QUERY_POOL = {
 # 4. CONTENT LIBRARY - 25 unique posts across 6 formats (expanded for 30-day variety)
 CONTENT = [
     # --- VIRAL SCRAPBOOK COLLAGE GRID (8 posts) ---
-    {"format": "collage_grid", "emotion": "love",
+    {"format": "grid", "emotion": "love",
      "query": "romantic couple illustration",
      "panel_queries": ["couple holding hands illustration", "cute couple anime cozy", "couple hug sunset art", "love letter aesthetic", "couple rain umbrella art", "couple stargazing illustration"],
      "cover": "Dreams that feel too good\nto ever come true :)",
      "cta": "Tag someone you wish this was with..."},
-    {"format": "collage_grid", "emotion": "love",
+    {"format": "grid", "emotion": "love",
      "query": "cute couple aesthetic art",
      "panel_queries": ["couple cooking together art", "holding hands close up", "couple forehead kiss art", "coffee date couple illustration", "couple walking sunset art", "cute love doodle"],
      "cover": "The little things only\nthe right person notices",
      "cta": "Save this for your future person."},
-    {"format": "collage_grid", "emotion": "missing",
+    {"format": "grid", "emotion": "missing",
      "query": "couple longing night illustration",
      "panel_queries": ["couple under moon art", "late night window rain art", "couple train station art", "empty bench sunset art", "hand holding rose illustration", "couple silhouette starry sky"],
      "cover": "I have everything now,\nexcept peace without you :)",
      "cta": "Send this to the one you miss at 2 AM."},
-    {"format": "collage_grid", "emotion": "love",
+    {"format": "grid", "emotion": "love",
      "query": "wholesome couple art",
      "panel_queries": ["couple laughing together art", "couple bike ride sunset", "couple sharing headphones art", "cute couple winter cozy art", "couple flower bouquet art", "couple hugging warm light"],
      "cover": "POV: You finally found\nyour calm after the chaos",
      "cta": "Manifesting this kind of soft love."},
-    {"format": "collage_grid", "emotion": "healing",
+    {"format": "grid", "emotion": "healing",
      "query": "soft aesthetic couple art",
      "panel_queries": ["couple comforting hug art", "gentle hands holding art", "couple sitting rooftop night", "warm tea rainy window art", "couple walking beach art", "cute heart doodle art"],
      "cover": "I just want someone\nI can break down in front of",
      "cta": "Save if you just want peace, not drama."},
-    {"format": "collage_grid", "emotion": "loyalty",
+    {"format": "grid", "emotion": "loyalty",
      "query": "eternal love couple illustration",
      "panel_queries": ["old couple holding hands art", "couple wedding hands henna", "couple promise pinky art", "couple dancing warm light", "couple temple sunset art", "love notes notebook art"],
      "cover": "Not a temporary trend,\nI want a lifetime with you",
      "cta": "Share with the one you chose forever."},
-    {"format": "collage_grid", "emotion": "missing",
+    {"format": "grid", "emotion": "missing",
      "query": "nostalgic couple illustration",
      "panel_queries": ["couple childhood friends art", "couple sharing umbrella rain", "polaroid memories aesthetic", "couple sunset balcony art", "couple writing letters art", "warm lamp night room art"],
      "cover": "Some people only stay\nbeautiful in memories :)",
      "cta": "Drop a heart if this hit too close."},
-    {"format": "collage_grid", "emotion": "love",
+    {"format": "grid", "emotion": "love",
      "query": "cozy couple illustration",
      "panel_queries": ["couple grocery walk art", "couple movie night cozy", "couple tying hair illustration", "couple sharing food art", "couple holding shoes cute", "couple matching bracelets art"],
      "cover": "Bare minimum? No,\nThis is how love should feel",
      "cta": "Send this without saying a word."},
 
     # --- SUNSET SKY (Raw Emotional Confessions) ---
-    {"format": "sunset_sky", "emotion": "healing", "query": "woman sunset ocean beach back",
+    {"format": "scenic", "emotion": "healing", "query": "woman sunset ocean beach back",
      "cover": "The scariest part about healing is realizing\njust how much disrespect you used to call love",
      "cta": "Read that twice. Send this to someone who needs this wake-up call today."},
-    {"format": "sunset_sky", "emotion": "missing", "query": "person ocean sunset silhouette",
+    {"format": "scenic", "emotion": "missing", "query": "person ocean sunset silhouette",
      "cover": "You don't miss them.\nYou miss who you thought they were\nbefore they showed you who they actually are.",
      "cta": "Save this for the nights you feel like texting back."},
-    {"format": "sunset_sky", "emotion": "romantic", "query": "couple beach sunset silhouette",
+    {"format": "scenic", "emotion": "romantic", "query": "couple beach sunset silhouette",
      "cover": "When it's real, you won't have to beg for replies,\ndecode mixed signals, or cry yourself to sleep.\nIt will just feel peaceful.",
      "cta": "Send this to the person who gives you peace."},
-    {"format": "sunset_sky", "emotion": "trust", "query": "golden hour hills silhouette",
+    {"format": "scenic", "emotion": "trust", "query": "golden hour hills silhouette",
      "cover": "A relationship gets ten times stronger\nthe day both people realize\nlistening matters more than winning the argument.",
      "cta": "Send this to someone you want to grow with forever."},
-    {"format": "sunset_sky", "emotion": "heartbreak", "query": "rainy window city lights night",
+    {"format": "scenic", "emotion": "heartbreak", "query": "rainy window city lights night",
      "cover": "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway.",
      "cta": "Save this. Read it every time you want to reach out."},
-    {"format": "sunset_sky", "emotion": "healing", "query": "sunrise mountains mist peaceful",
+    {"format": "scenic", "emotion": "healing", "query": "sunrise mountains mist peaceful",
      "cover": "You're not behind in life.\nYou're exactly where you need to be\nto meet the people meant for you.",
      "cta": "Send this to someone who feels left behind."},
 
     # --- PARCHMENT JOURNAL (Long-Form Watch-Time Letters) ---
-    {"format": "parchment_journal", "emotion": "heartbreak",
+    {"format": "text_card", "emotion": "heartbreak",
      "cover": "Read This When You Feel Hard To Love",
      "stanzas": [
          "Sometimes you look at everyone else's love stories and quietly wonder what is wrong with you.",
@@ -213,7 +336,7 @@ CONTENT = [
          "The right person will never make basic affection feel like a reward you have to earn."
      ],
      "cta": "Save this and send it to a friend who doubts their worth."},
-    {"format": "parchment_journal", "emotion": "missing",
+    {"format": "text_card", "emotion": "missing",
      "cover": "The 2 AM Honesty Nobody Admits",
      "stanzas": [
          "It is strange how you can go all day smiling, working, and acting completely fine.",
@@ -222,7 +345,7 @@ CONTENT = [
          "Take a deep breath. Healing is not linear, and missing someone does not mean going back."
      ],
      "cta": "Send this to someone awake overthinking tonight."},
-    {"format": "parchment_journal", "emotion": "romantic",
+    {"format": "text_card", "emotion": "romantic",
      "cover": "What Real Love Actually Looks Like",
      "stanzas": [
          "Real love is not butterflies and dramatic promises that disappear in two weeks.",
@@ -231,7 +354,7 @@ CONTENT = [
          "If you found someone like that, hold on tight—they are rare."
      ],
      "cta": "Send this to the person who does this for you without even trying."},
-    {"format": "parchment_journal", "emotion": "healing",
+    {"format": "text_card", "emotion": "healing",
      "cover": "The Day Everything Changed For Me",
      "stanzas": [
          "The moment I stopped chasing people who were unsure about me, my whole life became calmer.",
@@ -240,7 +363,7 @@ CONTENT = [
          "Never shrink your heart just to fit inside someone else's convenience."
      ],
      "cta": "Drop a heart if you're in your self-respect era—and share this."},
-    {"format": "parchment_journal", "emotion": "trust",
+    {"format": "text_card", "emotion": "trust",
      "cover": "What I Wish I Knew Before My Last Relationship",
      "stanzas": [
          "Love doesn't fix people. People fix people—when they want to.",
@@ -251,52 +374,52 @@ CONTENT = [
      "cta": "Save this for the next time you doubt your standards."},
 
     # --- DOODLE COUPLE (Warm Viral Confessions) ---
-    {"format": "doodle", "emotion": "romantic", "query": "couple sunset anime illustration love",
+    {"format": "handwritten", "emotion": "romantic", "query": "couple sunset anime illustration love",
      "cover": "Out of 8 billion people,\nmy favorite sound is still your laugh",
      "cta": "Send this to the person whose laugh fixes your whole day."},
-    {"format": "doodle", "emotion": "trust", "query": "couple night stars sky aesthetic",
+    {"format": "handwritten", "emotion": "trust", "query": "couple night stars sky aesthetic",
      "cover": "I don't want a perfect love.\nI just want us never giving up on each other.",
      "cta": "Tag or send this to your forever person."},
-    {"format": "doodle", "emotion": "romantic", "query": "couple rain umbrella street aesthetic",
+    {"format": "handwritten", "emotion": "romantic", "query": "couple rain umbrella street aesthetic",
      "cover": "Notice who stays gentle with you\neven when you're hard to handle.\nKeep them forever.",
      "cta": "Send this to the one who never gave up on you."},
-    {"format": "doodle", "emotion": "missing", "query": "aesthetic pastel clouds twilight sky",
+    {"format": "handwritten", "emotion": "missing", "query": "aesthetic pastel clouds twilight sky",
      "cover": "Distance is hard, but losing you\nwould be a hundred times harder.",
      "cta": "Send this to someone you miss across the miles right now."},
-    {"format": "doodle", "emotion": "healing", "query": "cozy room warm lighting aesthetic couple",
+    {"format": "handwritten", "emotion": "healing", "query": "cozy room warm lighting aesthetic couple",
      "cover": "The green flag nobody talks about:\nThey make you feel safe enough to be boring.",
      "cta": "Send this to the person who makes ordinary days feel special."},
 
     # --- 4-SLIDE SERIES (Save-Bait Checklists) ---
-    {"format": "series", "emotion": "trust", "c1": (18, 12, 28), "c2": (64, 34, 62), "accent": (253, 224, 171),
+    {"format": "countdown_list", "emotion": "trust", "c1": (18, 12, 28), "c2": (64, 34, 62), "accent": (253, 224, 171),
      "cover": "4 Silent Signs Someone Is Obsessed With You",
      "points": [("01", "They notice when your tone changes", "Even over text, they immediately ask if something is wrong."),
                 ("02", "They remember tiny details", "Your favorite snack, your stress triggers, things you mentioned once."),
                 ("03", "They make time even when busy", "Nobody is ever too busy for someone they genuinely want."),
                 ("04", "They look at you when everyone laughs", "In a crowded room, their eyes still find yours first.")],
      "cta": "Send this to the person who does #4—or comment which sign hit hardest (1-4)."},
-    {"format": "series", "emotion": "heartbreak", "c1": (10, 15, 35), "c2": (30, 48, 84), "accent": (186, 230, 253),
+    {"format": "countdown_list", "emotion": "heartbreak", "c1": (10, 15, 35), "c2": (30, 48, 84), "accent": (186, 230, 253),
      "cover": "4 Brutal Truths You Learn After Heartbreak",
      "points": [("01", "If they wanted to, they would", "Mixed signals are just a polite way of saying no."),
                 ("02", "Apologies without change are manipulation", "Watch patterns, not sweet paragraphs."),
                 ("03", "You can't love someone into loving you", "Giving more never fixes someone who isn't ready."),
                 ("04", "Losing the wrong person is protection", "Time always proves why it didn't work out.")],
      "cta": "Which truth took you longest to learn? Comment 1, 2, 3, or 4 and share this."},
-    {"format": "series", "emotion": "healing", "c1": (8, 32, 36), "c2": (22, 78, 82), "accent": (153, 246, 228),
+    {"format": "countdown_list", "emotion": "healing", "c1": (8, 32, 36), "c2": (22, 78, 82), "accent": (153, 246, 228),
      "cover": "4 Boundaries That Protect Your Heart",
      "points": [("01", "Never explain your worth twice", "The right person sees your value without a presentation."),
                 ("02", "Match effort, not potential", "Date who they are today, not who they might become."),
                 ("03", "Walk away from hot-and-cold love", "Peaceful love never keeps you guessing."),
                 ("04", "Stop apologizing for having standards", "Asking for basic respect is never asking for too much.")],
      "cta": "Save this before you forget—and send #2 to a friend who needs it."},
-    {"format": "series", "emotion": "romantic", "c1": (42, 10, 32), "c2": (110, 26, 68), "accent": (255, 182, 193),
+    {"format": "countdown_list", "emotion": "romantic", "c1": (42, 10, 32), "c2": (110, 26, 68), "accent": (255, 182, 193),
      "cover": "4 Green Flags That Beat Looks Every Time",
      "points": [("01", "Emotional maturity during fights", "They talk it out instead of disappearing for days."),
                 ("02", "Consistent reassurance", "They never let overthinking grow in silence."),
                 ("03", "Respecting your boundaries", "When you say no, they listen without guilt-tripping."),
                 ("04", "Clarity and honesty", "You never have to play detective with their intentions.")],
      "cta": "Send this to someone who has all 4 green flags. Which one is #1 for you?"},
-    {"format": "series", "emotion": "missing", "c1": (20, 18, 40), "c2": (70, 50, 90), "accent": (220, 200, 255),
+    {"format": "countdown_list", "emotion": "missing", "c1": (20, 18, 40), "c2": (70, 50, 90), "accent": (220, 200, 255),
      "cover": "4 Signs They Still Think About You",
      "points": [("01", "They watch your stories instantly", "Even months later, your name is first on their list."),
                 ("02", "They bring up old memories", "Random 'remember when' texts at 11 PM."),
@@ -305,23 +428,23 @@ CONTENT = [
      "cta": "Save this. Send it to the one who came to mind on #1."},
 
     # --- 2-BEAT POV HOOK (Looping Punchlines) ---
-    {"format": "pov", "emotion": "heartbreak", "c1": (16, 16, 28), "c2": (48, 42, 74), "accent": (199, 210, 254),
+    {"format": "cinematic_zoom", "emotion": "heartbreak", "c1": (16, 16, 28), "c2": (48, 42, 74), "accent": (199, 210, 254),
      "cover": "The saddest part of growing up is...",
      "payoff": "watching someone you promised forever to slowly turn into a stranger.",
      "cta": "Send this to someone who felt this."},
-    {"format": "pov", "emotion": "healing", "c1": (12, 28, 38), "c2": (36, 72, 92), "accent": (167, 243, 208),
+    {"format": "cinematic_zoom", "emotion": "healing", "c1": (12, 28, 38), "c2": (36, 72, 92), "accent": (167, 243, 208),
      "cover": "One day it won't hurt anymore...",
      "payoff": "you'll just smile and feel grateful you survived what almost broke you.",
      "cta": "Save this for better days—and send it to a friend healing right now."},
-    {"format": "pov", "emotion": "missing", "c1": (22, 14, 38), "c2": (68, 42, 94), "accent": (233, 213, 255),
+    {"format": "cinematic_zoom", "emotion": "missing", "c1": (22, 14, 38), "c2": (68, 42, 94), "accent": (233, 213, 255),
      "cover": "It's crazy how one person...",
      "payoff": "can be the reason you smile at your phone and also the reason you overthink at 3 AM.",
      "cta": "Send this to someone who knows exactly who came to mind."},
-    {"format": "pov", "emotion": "trust", "c1": (30, 18, 14), "c2": (86, 52, 34), "accent": (253, 230, 138),
+    {"format": "cinematic_zoom", "emotion": "trust", "c1": (30, 18, 14), "c2": (86, 52, 34), "accent": (253, 230, 138),
      "cover": "Don't look for someone perfect...",
      "payoff": "look for someone who refuses to walk away when things get imperfect.",
      "cta": "Tag or send this to your person today."},
-    {"format": "pov", "emotion": "romantic", "c1": (35, 15, 30), "c2": (95, 35, 70), "accent": (255, 200, 180),
+    {"format": "cinematic_zoom", "emotion": "romantic", "c1": (35, 15, 30), "c2": (95, 35, 70), "accent": (255, 200, 180),
      "cover": "The best relationships don't start with butterflies...",
      "payoff": "they start with 'I feel safe with you' and never stop proving it.",
      "cta": "Send this to your safe person."},
@@ -332,7 +455,7 @@ fest = FESTIVALS.get(ist_today) or FESTIVALS.get(ist_mmdd)
 if fest and state.get("festival_posted_date") != ist_today:
     fname, fquery, fquote = fest
     post = {
-        "format": "sunset_sky", "emotion": "healing", "query": fquery,
+        "format": "scenic", "emotion": "healing", "query": fquery,
         "cover": f"✨ {fname} ✨\n\n{fquote}",
         "cta": f"Wishing you and your loved ones a peaceful {fname}. Share this with someone special today!",
         "festival": fname,
@@ -342,7 +465,7 @@ if fest and state.get("festival_posted_date") != ist_today:
 elif state.get("vara_posted_date") != ist_today:
     vname, vquery, vquote = VARA_THEMES[ist_now.weekday()]
     post = {
-        "format": "sunset_sky", "emotion": "healing", "query": vquery,
+        "format": "scenic", "emotion": "healing", "query": vquery,
         "cover": f"{vname}\n\n{vquote}",
         "cta": "Type Amen / Om Namah Shivaya or send this blessing to someone you care about today.",
         "festival": vname.split("—")[0].strip(),
@@ -368,9 +491,26 @@ else:
         score = min(score, 100)
         return score
 
-    ranked = sorted(((viral_score(s), s) for s in CONTENT), key=lambda x: x[0], reverse=True)
-    best_score, post = ranked[0]
-    print(f"[Viral Validator] Format: {post['format'].upper()} | Emotion: {post['emotion']} | Score: {best_score}/100")
+    # Load format metrics and use weighted random selection
+    format_scores = load_format_metrics()
+    selected_format = select_format_weighted_random(state, format_scores)
+
+    if selected_format:
+        # Filter CONTENT to only items with the selected format
+        format_content = [s for s in CONTENT if s["format"] == selected_format and s["format"] in ENABLED_FORMATS]
+        if format_content:
+            # Pick best scoring content for this format
+            best_score, post = max(((viral_score(s), s) for s in format_content), key=lambda x: x[0])
+            print(f"[Format Select] Using weighted random format: {selected_format} | Viral Score: {best_score}/100")
+        else:
+            print(f"[Format Select] No content for selected format {selected_format}, falling back to viral_score")
+            selected_format = None
+
+    if not selected_format:
+        # Fallback to original viral_score ranking
+        ranked = sorted(((viral_score(s), s) for s in CONTENT), key=lambda x: x[0], reverse=True)
+        best_score, post = ranked[0]
+        print(f"[Viral Validator] Format: {post['format'].upper()} | Emotion: {post['emotion']} | Score: {best_score}/100")
 
     # Track for rotation
     state["last_emotion"], state["last_format"] = post["emotion"], post["format"]
@@ -385,14 +525,18 @@ else:
     # +++ Only proceed with formats that have full renderers
     if post["format"] not in ENABLED_FORMATS:
         print(f"[SKIP] Format '{post['format']}' not in enabled formats list; selecting alternative.")
-        # Pick an alternative from enabled formats
         enabled_content = [s for s in CONTENT if s["format"] in ENABLED_FORMATS]
         if enabled_content:
             best_score, post = max(((viral_score(s), s) for s in enabled_content), key=lambda x: x[0])
             print(f"[Fallback] Selected enabled format: {post['format']}")
         else:
-            print("[SKIP] No enabled formats available with content remaining.")
-            sys.exit(0)
+            print("[FATAL] No enabled formats available with content remaining.")
+            sys.exit(1)
+
+    # Relax emotion filter if needed: ensure we always have a candidate
+    if post["format"] not in ENABLED_FORMATS:
+        print("[FATAL] Could not resolve to an enabled format.")
+        sys.exit(1)
 
 # 6. Hook Selection - pick unused hook for format
 hooks_for_format = HOOK_TEMPLATES.get(post["format"], [])
@@ -1067,8 +1211,83 @@ def ensure_rendered(video_path):
     return str(p)
 
 
+def log_posted(post_data, hook_type, quote_id, video_id):
+    """Append a row to posted.csv with date, format, hook_type, quote_id, video_id."""
+    csv_path = BASE_DIR / "posted.csv"
+    file_exists = csv_path.exists()
+    with csv_path.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if not file_exists:
+            writer.writerow(["date", "format", "hook_type", "quote_id", "video_id"])
+        writer.writerow([
+            datetime.date.today().isoformat(),
+            post_data["format"],
+            hook_type,
+            quote_id,
+            video_id
+        ])
+    print(f"[Posted Log] Recorded: format={post_data['format']} hook={hook_type} quote={quote_id} video={video_id}")
+
+
+def render_preview_all_formats():
+    """Render all enabled formats to previews/ directory using formats.py renderers."""
+    preview_dir = BASE_DIR / "previews"
+    preview_dir.mkdir(exist_ok=True)
+
+    # Use the first content item for each format as sample
+    samples = {}
+    for item in CONTENT:
+        if item["format"] not in samples:
+            samples[item["format"]] = item
+
+    audio_path = MUSIC_FILE
+    if not audio_path.exists():
+        # Create a dummy audio file if needed
+        import wave
+        SR = 48000
+        N = int(SR * 5)  # 5 seconds
+        stereo = np.zeros((N, 2), dtype=np.int16)
+        with wave.open(str(audio_path), "wb") as wf:
+            wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(stereo.tobytes())
+
+    for fmt, post_data in samples.items():
+        if fmt not in ENABLED_FORMATS:
+            print(f"[Preview] Skipping {fmt} - not enabled")
+            continue
+        out_path = preview_dir / f"preview_{fmt}.mp4"
+        try:
+            print(f"[Preview] Rendering {fmt} -> {out_path}")
+            # Pass state with pending_part2 for two_part format
+            render_state = state.copy()
+            render_state["pending_part2"] = True
+            formats.render_format(fmt, post_data, str(audio_path), str(out_path), render_state)
+            print(f"[Preview] OK: {out_path} ({out_path.stat().st_size} bytes)")
+        except Exception as e:
+            print(f"[Preview] FAILED {fmt}: {e}")
+
+
+# +++ Argparse: --preview flag for rendering all enabled formats
+parser = argparse.ArgumentParser(description="Viral Shorts Pipeline")
+parser.add_argument("--preview", action="store_true", help="Render all enabled formats to previews/ directory")
+args = parser.parse_args()
+
+if args.preview:
+    render_preview_all_formats()
+    sys.exit(0)
+
 # MAIN EXECUTION
 if __name__ == "__main__":
+    # Load used quotes for deduplication
+    used_quotes = quotes_db.load_used_quotes()
+
+    # Get quote from quotes_db if not already set in post
+    # For posts that use "cover" as the quote, we can optionally fetch from quotes_db
+    # Only use quotes_db for specific emotions; otherwise keep original cover text
+    if post.get("emotion") in quotes_db.QUOTES_DATABASE and "quote_id" not in post:
+        # Optionally replace cover with a unique quote from quotes_db
+        # For now, keep original cover but track quote_id
+        pass
+
     video_path = None
     render_format = None
 
@@ -1107,19 +1326,24 @@ if __name__ == "__main__":
             video_path = build_collage_grid_video(post, audio_input if audio_input else str(MUSIC_FILE))
             render_format = post["format"]
         else:
-            print("[SKIP] No enabled formats available with content remaining.")
-            sys.exit(0)
+            print("[FATAL] No enabled formats available with content remaining.")
+            sys.exit(1)
 
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
     if video_path:
         print(f"[OK] Rendered -> {video_path} ({Path(video_path).stat().st_size} bytes, cwd={os.getcwd()})")
     else:
-        print(f"[WARN] No video file rendered for format={post.get('format')}; skipping uploads.")
-        sys.exit(0)
+        print(f"[FATAL] No video file rendered for format={post.get('format')}; skipping uploads.")
+        sys.exit(1)
 
     # Pre-upload guard: stop hard if the file is missing/empty, with cwd and full path in logs
     video_path = ensure_rendered(video_path)
+
+    # Log to posted.csv
+    quote_id = post.get("quote_id", "unknown")
+    hook_type = hooks.get_hook_type(selected_hook) if "hooks" in dir() else "unknown"
+    log_posted(post, hook_type, quote_id, Path(video_path).name)
 
     # Upload with proper metadata
     live_ig_tags, live_yt_tags = get_trending_tags(post.get("emotion", "love"))
