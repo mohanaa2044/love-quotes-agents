@@ -1295,16 +1295,13 @@ if __name__ == "__main__":
     video_path = None
     render_format = None
 
-    # Render based on format with retry for enabled formats
-    if post["format"] == "collage_grid":
-        video_path = build_collage_grid_video(post, audio_input if audio_input else str(MUSIC_FILE))
-        render_format = "collage_grid"
-    elif post["format"] == "parchment_journal":
-        print("[SKIP] parchment_journal render not yet implemented — no video file produced")
-    elif post["format"] in ("doodle", "sunset_sky"):
-        print("[SKIP] doodle/sunset_sky render not yet implemented — no video file produced")
-    else:
-        print(f"[SKIP] format '{post['format']}' render not yet implemented — no video file produced")
+    # Render using the FORMATS registry from formats.py
+    # This dispatches to the appropriate renderer (text_card, scenic, handwritten, etc.)
+    # Raises ValueError if format is not in the registry
+    try:
+        video_path = formats.render_format(post["format"], post, audio_input if audio_input else str(MUSIC_FILE), str(OUTPUT_FILE), state)
+    except ValueError:
+        video_path = None
 
     # +++ Retry: if render failed and format not enabled, try another enabled format
     if not video_path and post["format"] not in ENABLED_FORMATS:
@@ -1328,7 +1325,6 @@ if __name__ == "__main__":
             best_score, post = ranked[0]
             print(f"[Retry] Selected format: {post['format']} | emotion: {post['emotion']}")
             video_path = build_collage_grid_video(post, audio_input if audio_input else str(MUSIC_FILE))
-            render_format = post["format"]
         else:
             print("[FATAL] No enabled formats available with content remaining.")
             sys.exit(1)

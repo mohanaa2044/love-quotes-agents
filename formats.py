@@ -14,12 +14,17 @@ from pathlib import Path
 import numpy as np
 import subprocess
 import tempfile
+from PIL import Image, ImageDraw, ImageFont
 
 
-def frames_to_mp4(frames_dir_or_png, audio_path, out_path, duration=8, fps=30):
+def frames_to_mp4(frames_dir_or_png, audio_path, out_path, duration=30, fps=30):
     """Convert a PNG or a directory of PNG frames into a real .mp4 (H.264, yuv420p, 1080x1920) with audio.
 
     frames_dir_or_png: a Path/str to a single PNG file (still video with slow zoom) or a directory of PNG frames.
+    audio_path: path to audio file to mix in
+    out_path: output .mp4 path
+    duration: target duration in seconds (default 30)
+    fps: frames per second (default 30)
     """
     out_path = Path(out_path)
     frames_dir_or_png = Path(frames_dir_or_png)
@@ -28,41 +33,85 @@ def frames_to_mp4(frames_dir_or_png, audio_path, out_path, duration=8, fps=30):
     if frames_dir_or_png.is_file():
         # Single PNG -> still video with slow zoom via ffmpeg zoompan
         input_png = frames_dir_or_png
-        cmd = [
-            "ffmpeg", "-y",
-            "-loop", "1", "-i", str(input_png),
-        ]
-        if audio_path and audio_path.exists():
-            cmd += ["-i", str(audio_path)]
-        cmd += [
-            "-vf", f"zoompan=z='1.0+0.0015*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={duration*fps}:s=1080x1920:fps={fps},format=yuv420p",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "23",
-        ]
-        if audio_path and audio_path.exists():
-            cmd += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
-        cmd += ["-t", str(duration), str(out_path)]
-    else:
-        # Directory of frames
-        cmd = [
-            "ffmpeg", "-y",
-            "-framerate", str(fps),
-            "-pattern_type", "glob", "-i", str(frames_dir_or_png / "*.png"),
-        ]
-        if audio_path and audio_path.exists():
-            cmd += ["-i", str(audio_path)]
-        cmd += [
-            "-c:v", "libx264", "-preset", "fast", "-crf", "23",
-            "-pix_fmt", "yuv420p", "-vf", "scale=1080:1920,format=yuv420p",
-        ]
-        if audio_path and audio_path.exists():
-            cmd += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
-        cmd += ["-t", str(duration), str(out_path)]
 
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(f"ffmpeg failed: {result.stderr[:500]}")
-    if not out_path.exists() or out_path.stat().st_size == 0:
-        raise RuntimeError("ffmpeg produced no output file")
+        # Scale up first (2x) before zoompan so the zoom doesn't jitter
+        with Image.open(input_png) as img:
+            base_w, base_h = img.size
+            scale_factor = 2
+            new_w = int(base_w * scale_factor)
+            new_h = int(base_h * scale_factor)
+            img_resized = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+        # Keep temp dir alive until ffmpeg finishes
+        with tempfile.TemporaryDirectory() as td:
+            resized_png = Path(td) / "frame_2x.png"
+            img_resized.save(resized_png, "PNG")
+
+            # Build zoompan filter with explicit 1080x1920 output size and scaled source
+            # The 2x pre-scaling means zoom pan operates on the larger image for smoothness
+            zoompan_filter = (
+                f"zoompan=z='1.0+0.0015*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"d={duration*fps}:s=1080x1920:fps={fps},format=yuv420p"
+            )
+
+            cmd = [
+                "ffmpeg", "-y",
+                "-loop", "1", "-i", str(resized_png),
+            ]
+            if audio_path and audio_path.exists():
+                cmd += ["-stream_loop", "-1", "-i", str(audio_path)]
+            else:
+                if audio_path and audio_path.exists():
+                    cmd += ["-i", str(audio_path)]
+            cmd += [
+                "-vf", zoompan_filter,
+                "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+                "-pix_fmt", "yuv420p",
+                "-movflags", "+faststart",
+            ]
+            # Audio handling: loop/truncate, with 1-second fade-out
+            if audio_path and audio_path.exists():
+                cmd += [
+                    "-c:a", "aac", "-b:a", "128k",
+                    "-shortest",
+                    "-af", "afade=out:st=29:d=1",
+                ]
+            cmd += ["-t", str(duration), str(out_path)]
+
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            if result.returncode != 0:
+                stderr_last_20 = "\n".join(result.stderr.strip().split("\n")[-20:])
+                raise RuntimeError(f"ffmpeg failed: {stderr_last_20}")
+            if not out_path.exists() or out_path.stat().st_size < 100 * 1024:
+                raise RuntimeError(f"ffmpeg produced no output file or file too small (<100 KB): {out_path}")
+    else:
+        # Directory of frames - temp dir must also stay alive
+        with tempfile.TemporaryDirectory() as td:
+            cmd = [
+                "ffmpeg", "-y",
+                "-framerate", str(fps),
+                "-pattern_type", "glob", "-i", str(frames_dir_or_png / "*.png"),
+            ]
+            if audio_path and audio_path.exists():
+                cmd += ["-stream_loop", "-1", "-i", str(audio_path)]
+            cmd += [
+                "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+                "-pix_fmt", "yuv420p", "-vf", "scale=1080:1920,format=yuv420p",
+            ]
+            if audio_path and audio_path.exists():
+                cmd += [
+                    "-c:a", "aac", "-b:a", "128k",
+                    "-shortest",
+                    "-af", "afade=out:st=29:d=1",
+                ]
+            cmd += ["-t", str(duration), str(out_path)]
+
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            if result.returncode != 0:
+                stderr_last_20 = "\n".join(result.stderr.strip().split("\n")[-20:])
+                raise RuntimeError(f"ffmpeg failed: {stderr_last_20}")
+            if not out_path.exists() or out_path.stat().st_size < 100 * 1024:
+                raise RuntimeError(f"ffmpeg produced no output file or file too small (<100 KB): {out_path}")
     return out_path
 
 
@@ -218,8 +267,7 @@ def render_text_card(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 100, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=30.0)
 
 
 def render_photo_person(post, audio_path, out_path):
@@ -254,8 +302,7 @@ def render_photo_person(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 80, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=10.0)
 
 
 def render_scenic(post, audio_path, out_path):
@@ -287,8 +334,7 @@ def render_scenic(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 80, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=30.0)
 
 
 def render_typewriter(post, audio_path, out_path):
@@ -424,8 +470,7 @@ def render_text_message(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 60, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=10.5)
 
 
 def render_send_this_card(post, audio_path, out_path):
@@ -456,8 +501,7 @@ def render_send_this_card(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 60, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=9.0)
 
 
 def render_two_part(post, audio_path, out_path, state):
@@ -502,8 +546,7 @@ def render_two_part(post, audio_path, out_path, state):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 80, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=11.0)
 
 
 def render_poll(post, audio_path, out_path):
@@ -555,8 +598,7 @@ def render_poll(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 40, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=11.0)
 
 
 def render_handwritten(post, audio_path, out_path):
@@ -753,8 +795,7 @@ def render_countdown_list(post, audio_path, out_path):
     draw_wrapped(draw, cta, W // 2, SAFE_BOTTOM - 80, cta_font, SAFE_WIDTH, fill=MUTED)
 
     draw_footer(canvas, draw)
-    canvas.save(out_path)
-    return out_path
+    return _save_png_and_encode(canvas, audio_path, out_path, duration=12.0)
 
 
 def render_grid(post, audio_path, out_path):
