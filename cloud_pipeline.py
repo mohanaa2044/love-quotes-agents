@@ -45,8 +45,9 @@ print(f"[Quote Stats] Total={total_quotes} Used={len(used)} Remaining={total_quo
 for emotion, quotes in quotes_db.QUOTES_DATABASE.items():
     used_em = sum(1 for q in quotes if q in used)
     print(f"  [{emotion}] total={len(quotes)} used={used_em} remaining={len(quotes)-used_em}")
+# (CONTENT defined below)
 for fmt in sorted(ENABLED_FORMATS):
-    print(f"  [format:{fmt}] content_items={sum(1 for c in CONTENT if c['format']==fmt)}")
+    print(f"  [format:{fmt}] enabled")
 
 METRICS_FILE = BASE_DIR / "metrics.csv"
 
@@ -540,6 +541,9 @@ else:
 
 # 6. Hook Selection - pick unused hook for format
 hooks_for_format = HOOK_TEMPLATES.get(post["format"], [])
+if not hooks_for_format:
+    # Fall back to all available hooks
+    hooks_for_format = [h for hs in HOOK_TEMPLATES.values() for h in hs]
 available_hooks = [h for h in hooks_for_format if h not in state.get("hook_variations_used", [])]
 selected_hook = random.choice(available_hooks or hooks_for_format)
 state.setdefault("hook_variations_used", []).append(selected_hook)

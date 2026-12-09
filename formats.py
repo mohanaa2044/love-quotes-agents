@@ -12,7 +12,66 @@ import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import subprocess
+import tempfile
+
+
+def frames_to_mp4(frames_dir_or_png, audio_path, out_path, duration=8, fps=30):
+    """Convert a PNG or a directory of PNG frames into a real .mp4 (H.264, yuv420p, 1080x1920) with audio.
+
+    frames_dir_or_png: a Path/str to a single PNG file (still video with slow zoom) or a directory of PNG frames.
+    """
+    out_path = Path(out_path)
+    frames_dir_or_png = Path(frames_dir_or_png)
+    audio_path = Path(audio_path) if audio_path else None
+
+    if frames_dir_or_png.is_file():
+        # Single PNG -> still video with slow zoom via ffmpeg zoompan
+        input_png = frames_dir_or_png
+        cmd = [
+            "ffmpeg", "-y",
+            "-loop", "1", "-i", str(input_png),
+        ]
+        if audio_path and audio_path.exists():
+            cmd += ["-i", str(audio_path)]
+        cmd += [
+            "-vf", f"zoompan=z='1.0+0.0015*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={duration*fps}:s=1080x1920:fps={fps},format=yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+        ]
+        if audio_path and audio_path.exists():
+            cmd += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
+        cmd += ["-t", str(duration), str(out_path)]
+    else:
+        # Directory of frames
+        cmd = [
+            "ffmpeg", "-y",
+            "-framerate", str(fps),
+            "-pattern_type", "glob", "-i", str(frames_dir_or_png / "*.png"),
+        ]
+        if audio_path and audio_path.exists():
+            cmd += ["-i", str(audio_path)]
+        cmd += [
+            "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+            "-pix_fmt", "yuv420p", "-vf", "scale=1080:1920,format=yuv420p",
+        ]
+        if audio_path and audio_path.exists():
+            cmd += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
+        cmd += ["-t", str(duration), str(out_path)]
+
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed: {result.stderr[:500]}")
+    if not out_path.exists() or out_path.stat().st_size == 0:
+        raise RuntimeError("ffmpeg produced no output file")
+    return out_path
+
+
+def _save_png_and_encode(canvas, audio_path, out_path, duration=8):
+    """Save a PIL canvas as PNG then encode to mp4 via frames_to_mp4."""
+    with tempfile.TemporaryDirectory() as td:
+        png = Path(td) / "frame.png"
+        canvas.save(png, "PNG")
+        return frames_to_mp4(png, audio_path, out_path, duration=duration)
 
 # ---------------------------------------------------------------------------
 # Shared constants & paths
