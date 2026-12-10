@@ -2,11 +2,13 @@
   "start_date": "2027-03-06",
   "festival_posted_date": "",
   "posted_titles": [
-    "Dreams that feel too good\nto ever come true :)"
+    "Dreams that feel too good\nto ever come true :)",
+    "The little things only\nthe right person notices"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_66_-2"
+    "Dm-Bb-F-C_rhodes_bell_66_-2",
+    "Dm-Bb-F-C_rhodes_bell_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -14,11 +16,26 @@
       "format": "grid",
       "emotion": "love",
       "cover": "Dreams that feel too good\nto ever come true :)"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "The little things only\nthe right person notices"
     }
   ],
   "hook_variations_used": [
-    "One day this won't hurt anymore."
+    "One day this won't hurt anymore.",
+    "Send this without saying a word."
   ],
   "last_emotion": "love",
-  "last_format": "grid"
+  "last_format": "collage_grid",
+  "template_bag": [
+    "handwritten_note",
+    "cinematic_split_pov",
+    "storybook_duet",
+    "imessage_confession",
+    "polaroid_velvet",
+    "notes_app_confession",
+    "spotify_lyric_card"
+  ]
 }
