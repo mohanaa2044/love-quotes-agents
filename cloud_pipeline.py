@@ -172,7 +172,7 @@ ist_mmdd = ist_now.strftime("%m-%d")
 STATE_FILE = BASE_DIR / "schedule_state.json"
 state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {
     "start_date": ist_today, "posted_titles": [], "used_bg_ids": [], "used_music_sigs": [],
-    "last_emotion": "", "last_format": "", "festival_posted_date": "", "vara_posted_date": "",
+    "last_emotion": "", "last_format": "", "festival_posted_date": "",
     "format_rotation": 0, "emotion_history": [], "hook_variations_used": []
 }
 for k in ("posted_titles", "used_bg_ids", "used_music_sigs", "emotion_history", "hook_variations_used"):
@@ -222,23 +222,6 @@ FESTIVALS = {
                    "Under tonight's moonlight,\nmay the person you pray for always be the one\nwho protects your smile every day."),
     "2027-10-29": ("Happy Diwali", "diwali diyas warm bokeh lights",
                    "May this Diwali light up every quiet corner of your heart\nand keep you surrounded by people\nwho never dim your glow."),
-}
-
-VARA_THEMES = {
-    0: ("Somavara — Lord Shiva & Chandra", "calm moonlit lake night",
-        "On this Somavara, may Lord Shiva calm every restless thought\nand bless your heart with deep emotional peace."),
-    1: ("Mangalavara — Courage & Protection", "warm temple lamp glow",
-        "On this Mangalavara, remember:\nstrength is not shouting louder—it is staying fearless\nwhile protecting your peace."),
-    2: ("Budhavara — Lord Ganesha Wisdom", "peaceful morning sunlight nature",
-        "May Lord Ganesha clear every unspoken misunderstanding today\nand guide your words with clarity and kindness."),
-    3: ("Guruvara — Trusting Divine Timing", "golden sunrise clouds sky",
-        "On this Guruvara, stop rushing what is meant for you.\nWhat is written for your heart will arrive at the right moment."),
-    4: ("Shukravara — Love & Grace", "warm flowers sunset aesthetic",
-        "On this Shukravara, cherish the souls who bring warmth,\nharmony, and quiet grace into your everyday life."),
-    5: ("Shanivara — Karma & Letting Go", "quiet twilight sky stars",
-        "On this Shanivara, leave karma to time.\nDo good, stay honest, and release anyone who mistreated your pure heart."),
-    6: ("Ravivara — Surya Dev Renewal", "bright sunrise ocean horizon",
-        "As Surya rises this Ravivara,\nleave yesterday's heaviness behind and step into warmth and hope."),
 }
 
 # 3. Hook Templates - imported from hooks.py for consistency
@@ -463,16 +446,6 @@ if fest and state.get("festival_posted_date") != ist_today:
     }
     state["festival_posted_date"] = ist_today
     print(f"[Festival Special] {fname}")
-elif state.get("vara_posted_date") != ist_today:
-    vname, vquery, vquote = VARA_THEMES[ist_now.weekday()]
-    post = {
-        "format": "scenic", "emotion": "healing", "query": vquery,
-        "cover": f"{vname}\n\n{vquote}",
-        "cta": "Type Amen / Om Namah Shivaya or send this blessing to someone you care about today.",
-        "festival": vname.split("—")[0].strip(),
-    }
-    state["vara_posted_date"] = ist_today
-    print(f"[Hindu Vara Special] {vname}")
 else:
     def viral_score(item):
         score = 30
@@ -598,7 +571,7 @@ def fetch_live_trending_tags(emotion_or_cat="love"):
 
     key = (emotion_or_cat or "love").lower()
     if key not in TRENDING_SEEDS:
-        key = "hindu" if any(w in key for w in ("vara", "festival", "hindu", "jayanti")) else "love"
+        key = "hindu" if any(w in key for w in ("festival", "hindu", "jayanti")) else "love"
 
     cache_key = f"{key}_{ist_today}"
     if cache_key in hashtag_cache:

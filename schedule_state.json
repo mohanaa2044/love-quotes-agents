@@ -1,140 +1,24 @@
 {
-  "start_date": "2026-11-26",
+  "start_date": "2027-03-06",
+  "festival_posted_date": "",
   "posted_titles": [
-    "4 Quiet Signs Someone Truly Loves You",
-    "4 Hard Truths About Letting Go",
-    "4 Things Never To Beg For In Love",
-    "I don't know what you did to me,\nI just feel at home whenever I'm with you",
-    "You never realize how heavy silence is...",
-    "You don't need a loud love,\njust someone who stays quiet with you at 2 AM",
-    "The scariest part about healing is realizing\njust how much disrespect you used to call love",
-    "Read This When You Feel Hard To Love",
-    "When it's real, you won't have to beg for replies,\ndecode mixed signals, or cry yourself to sleep.\nIt will just feel peaceful.",
-    "Kabhi na pure hone wale,\nSapne :)",
-    "A relationship gets ten times stronger\nthe day both people realize\nlistening matters more than winning the argument.",
-    "Tumhare bina sab kuch hai,\nBas sukoon nahi hai :)",
-    "What Real Love Actually Looks Like",
-    "Dreams that feel too good\nto ever come true :)",
-    "You don't miss them.\nYou miss who you thought they were\nbefore they showed you who they actually are.",
-    "The little things only\nthe right person notices",
-    "The 2 AM Honesty Nobody Admits",
-    "Out of 8 billion people,\nmy favorite sound is still your laugh",
-    "I have everything now,\nexcept peace without you :)",
-    "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway.",
-    "I just want someone\nI can break down in front of",
-    "You're not behind in life.\nYou're exactly where you need to be\nto meet the people meant for you.",
-    "Not a temporary trend,\nI want a lifetime with you",
-    "Bare minimum? No,\nThis is how love should feel",
-    "The Day Everything Changed For Me"
+    "Dreams that feel too good\nto ever come true :)"
   ],
-  "last_emotion": "romantic",
-  "used_bg_ids": [
-    "10099776",
-    "380728",
-    "8599321",
-    "1236581",
-    "6646704",
-    "4355349",
-    "3189265",
-    "7525091",
-    "8483401",
-    "3960623",
-    "10486998",
-    "1751455",
-    "6818253"
-  ],
-  "last_format": "doodle",
+  "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_72_-2",
-    "Em-C-G-D_felt_piano_72_-2",
-    "Em-C-G-D_rhodes_bell_84_-2",
-    "Dm-Bb-F-C_felt_piano_72_0",
-    "Fmaj-G-Em-Am_rhodes_bell_78_2",
-    "Am-F-C-G_rhodes_bell_66_0",
-    "Em-C-G-D_felt_piano_66_4",
-    "Em-C-G-D_rhodes_bell_84_2",
-    "Dm-Bb-F-C_warm_strings_78_-2",
-    "Fmaj-G-Em-Am_felt_piano_78_2",
-    "Em-C-G-D_rhodes_bell_78_2",
-    "Fmaj-G-Em-Am_warm_strings_72_-2",
-    "Dm-Bb-F-C_felt_piano_78_2",
-    "Fmaj-G-Em-Am_warm_strings_84_4",
-    "Dm-Bb-F-C_warm_strings_66_2",
-    "Fmaj-G-Em-Am_felt_piano_84_0",
-    "Am-F-C-G_felt_piano_84_4",
-    "Em-C-G-D_felt_piano_84_4",
-    "Em-C-G-D_rhodes_bell_72_4",
-    "Dm-Bb-F-C_rhodes_bell_66_2",
-    "Dm-Bb-F-C_warm_strings_84_0",
-    "Am-F-C-G_rhodes_bell_72_2",
-    "Am-F-C-G_warm_strings_84_4",
-    "Am-F-C-G_felt_piano_66_2",
-    "Em-C-G-D_warm_strings_78_4",
-    "Em-C-G-D_warm_strings_84_4",
-    "Am-F-C-G_felt_piano_66_0",
-    "Dm-Bb-F-C_warm_strings_66_4",
-    "Em-C-G-D_rhodes_bell_78_-2",
-    "Em-C-G-D_felt_piano_78_-2"
+    "Dm-Bb-F-C_rhodes_bell_66_-2"
   ],
-  "vara_posted_date": "2026-12-08",
   "emotion_history": [],
-  "hook_variations_used": [
-    "Save this before it disappears from your feed.",
-    "POV: You finally found what you've been looking for.",
-    "The 6 moments that prove real love exists.",
-    "Stop scrolling. This changed how I see love.",
-    "Stop waiting for closure. Do this instead."
-  ],
   "recent_posts": [
     {
-      "format": "doodle",
-      "emotion": "romantic",
-      "cover": "Out of 8 billion people,\nmy favorite sound is still your laugh"
-    },
-    {
-      "format": "collage_grid",
-      "emotion": "missing",
-      "cover": "I have everything now,\nexcept peace without you :)"
-    },
-    {
-      "format": "sunset_sky",
-      "emotion": "heartbreak",
-      "cover": "Closure isn't them apologizing.\nIt's you accepting they never will\nand choosing peace anyway."
-    },
-    {
-      "format": "collage_grid",
-      "emotion": "healing",
-      "cover": "I just want someone\nI can break down in front of"
-    },
-    {
-      "format": "sunset_sky",
-      "emotion": "healing",
-      "cover": "You're not behind in life.\nYou're exactly where you need to be\nto meet the people meant for you."
-    },
-    {
-      "format": "collage_grid",
-      "emotion": "loyalty",
-      "cover": "Not a temporary trend,\nI want a lifetime with you"
-    },
-    {
-      "format": "parchment_journal",
-      "emotion": "heartbreak",
-      "cover": "Read This When You Feel Hard To Love"
-    },
-    {
-      "format": "collage_grid",
+      "format": "grid",
       "emotion": "love",
-      "cover": "Bare minimum? No,\nThis is how love should feel"
-    },
-    {
-      "format": "parchment_journal",
-      "emotion": "healing",
-      "cover": "The Day Everything Changed For Me"
-    },
-    {
-      "format": "doodle",
-      "emotion": "romantic",
-      "cover": "Out of 8 billion people,\nmy favorite sound is still your laugh"
+      "cover": "Dreams that feel too good\nto ever come true :)"
     }
-  ]
+  ],
+  "hook_variations_used": [
+    "One day this won't hurt anymore."
+  ],
+  "last_emotion": "love",
+  "last_format": "grid"
 }
