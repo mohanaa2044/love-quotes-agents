@@ -4,13 +4,15 @@
   "posted_titles": [
     "Dreams that feel too good\nto ever come true :)",
     "The little things only\nthe right person notices",
-    "Hey you"
+    "Hey you",
+    "Real love doesn't feel like a rollercoaster..."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
     "Dm-Bb-F-C_rhodes_bell_66_-2",
     "Dm-Bb-F-C_rhodes_bell_84_0",
-    "Am-F-C-G_rhodes_bell_84_-2"
+    "Am-F-C-G_rhodes_bell_84_-2",
+    "Em-C-G-D_felt_piano_78_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -28,17 +30,22 @@
       "format": "handwritten_note",
       "emotion": "healing",
       "cover": "Hey you"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "romantic",
+      "cover": "Real love doesn't feel like a rollercoaster..."
     }
   ],
   "hook_variations_used": [
     "One day this won't hurt anymore.",
     "Send this without saying a word.",
-    "Some goodnights deserve a second try."
+    "Some goodnights deserve a second try.",
+    "Read this slowly."
   ],
-  "last_emotion": "healing",
-  "last_format": "handwritten_note",
+  "last_emotion": "romantic",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "storybook_duet",
     "imessage_confession",
     "polaroid_velvet",
