@@ -5,14 +5,16 @@
     "Dreams that feel too good\nto ever come true :)",
     "The little things only\nthe right person notices",
     "Hey you",
-    "Real love doesn't feel like a rollercoaster..."
+    "Real love doesn't feel like a rollercoaster...",
+    "Two hearts, one sky"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
     "Dm-Bb-F-C_rhodes_bell_66_-2",
     "Dm-Bb-F-C_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_84_-2",
-    "Em-C-G-D_felt_piano_78_-2"
+    "Em-C-G-D_felt_piano_78_-2",
+    "Em-C-G-D_warm_strings_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -35,18 +37,23 @@
       "format": "cinematic_split_pov",
       "emotion": "romantic",
       "cover": "Real love doesn't feel like a rollercoaster..."
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "romantic",
+      "cover": "Two hearts, one sky"
     }
   ],
   "hook_variations_used": [
     "One day this won't hurt anymore.",
     "Send this without saying a word.",
     "Some goodnights deserve a second try.",
-    "Read this slowly."
+    "Read this slowly.",
+    "For every couple separated by distance."
   ],
   "last_emotion": "romantic",
-  "last_format": "cinematic_split_pov",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "imessage_confession",
     "polaroid_velvet",
     "notes_app_confession",
