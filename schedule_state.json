@@ -3,12 +3,14 @@
   "festival_posted_date": "",
   "posted_titles": [
     "Dreams that feel too good\nto ever come true :)",
-    "The little things only\nthe right person notices"
+    "The little things only\nthe right person notices",
+    "Hey you"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
     "Dm-Bb-F-C_rhodes_bell_66_-2",
-    "Dm-Bb-F-C_rhodes_bell_84_0"
+    "Dm-Bb-F-C_rhodes_bell_84_0",
+    "Am-F-C-G_rhodes_bell_84_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -21,16 +23,21 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "The little things only\nthe right person notices"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "healing",
+      "cover": "Hey you"
     }
   ],
   "hook_variations_used": [
     "One day this won't hurt anymore.",
-    "Send this without saying a word."
+    "Send this without saying a word.",
+    "Some goodnights deserve a second try."
   ],
-  "last_emotion": "love",
-  "last_format": "collage_grid",
+  "last_emotion": "healing",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "cinematic_split_pov",
     "storybook_duet",
     "imessage_confession",
