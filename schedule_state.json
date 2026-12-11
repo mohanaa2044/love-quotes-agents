@@ -7,7 +7,8 @@
     "Hey you",
     "Real love doesn't feel like a rollercoaster...",
     "Two hearts, one sky",
-    "Unsent Draft"
+    "Unsent Draft",
+    "My forever love"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -16,7 +17,8 @@
     "Am-F-C-G_rhodes_bell_84_-2",
     "Em-C-G-D_felt_piano_78_-2",
     "Em-C-G-D_warm_strings_66_2",
-    "Dm-Bb-F-C_rhodes_bell_72_4"
+    "Dm-Bb-F-C_rhodes_bell_72_4",
+    "Em-C-G-D_rhodes_bell_66_4"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -49,6 +51,11 @@
       "format": "imessage_confession",
       "emotion": "healing",
       "cover": "Unsent Draft"
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "romantic",
+      "cover": "My forever love"
     }
   ],
   "hook_variations_used": [
@@ -57,12 +64,12 @@
     "Some goodnights deserve a second try.",
     "Read this slowly.",
     "For every couple separated by distance.",
-    "Send this instead of staying silent."
+    "Send this instead of staying silent.",
+    "Send this to your forever person."
   ],
-  "last_emotion": "healing",
-  "last_format": "imessage_confession",
+  "last_emotion": "romantic",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "notes_app_confession",
     "spotify_lyric_card"
   ]
