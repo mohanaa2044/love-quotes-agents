@@ -8,7 +8,8 @@
     "Real love doesn't feel like a rollercoaster...",
     "Two hearts, one sky",
     "Unsent Draft",
-    "My forever love"
+    "My forever love",
+    "Little signs they're actually your person"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -18,7 +19,8 @@
     "Em-C-G-D_felt_piano_78_-2",
     "Em-C-G-D_warm_strings_66_2",
     "Dm-Bb-F-C_rhodes_bell_72_4",
-    "Em-C-G-D_rhodes_bell_66_4"
+    "Em-C-G-D_rhodes_bell_66_4",
+    "Dm-Bb-F-C_felt_piano_66_0"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -56,6 +58,11 @@
       "format": "polaroid_velvet",
       "emotion": "romantic",
       "cover": "My forever love"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "romantic",
+      "cover": "Little signs they're actually your person"
     }
   ],
   "hook_variations_used": [
@@ -65,12 +72,12 @@
     "Read this slowly.",
     "For every couple separated by distance.",
     "Send this instead of staying silent.",
-    "Send this to your forever person."
+    "Send this to your forever person.",
+    "3 AM Notes app honesty."
   ],
   "last_emotion": "romantic",
-  "last_format": "polaroid_velvet",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "spotify_lyric_card"
   ]
 }
