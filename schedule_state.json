@@ -6,7 +6,8 @@
     "The little things only\nthe right person notices",
     "Hey you",
     "Real love doesn't feel like a rollercoaster...",
-    "Two hearts, one sky"
+    "Two hearts, one sky",
+    "Unsent Draft"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -14,7 +15,8 @@
     "Dm-Bb-F-C_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_84_-2",
     "Em-C-G-D_felt_piano_78_-2",
-    "Em-C-G-D_warm_strings_66_2"
+    "Em-C-G-D_warm_strings_66_2",
+    "Dm-Bb-F-C_rhodes_bell_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -42,6 +44,11 @@
       "format": "storybook_duet",
       "emotion": "romantic",
       "cover": "Two hearts, one sky"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "healing",
+      "cover": "Unsent Draft"
     }
   ],
   "hook_variations_used": [
@@ -49,12 +56,12 @@
     "Send this without saying a word.",
     "Some goodnights deserve a second try.",
     "Read this slowly.",
-    "For every couple separated by distance."
+    "For every couple separated by distance.",
+    "Send this instead of staying silent."
   ],
-  "last_emotion": "romantic",
-  "last_format": "storybook_duet",
+  "last_emotion": "healing",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "polaroid_velvet",
     "notes_app_confession",
     "spotify_lyric_card"
