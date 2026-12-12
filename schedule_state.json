@@ -13,7 +13,8 @@
     "Still Choosing You",
     "To my safe place",
     "To my love far away",
-    "Things I finally stopped begging for"
+    "Things I finally stopped begging for",
+    "My love"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -28,15 +29,11 @@
     "Em-C-G-D_felt_piano_84_0",
     "Em-C-G-D_felt_piano_72_4",
     "Am-F-C-G_rhodes_bell_84_2",
-    "Em-C-G-D_warm_strings_66_-2"
+    "Em-C-G-D_warm_strings_66_-2",
+    "Dm-Bb-F-C_warm_strings_66_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "grid",
-      "emotion": "love",
-      "cover": "Dreams that feel too good\nto ever come true :)"
-    },
     {
       "format": "collage_grid",
       "emotion": "love",
@@ -91,10 +88,14 @@
       "format": "notes_app_confession",
       "emotion": "healing",
       "cover": "Things I finally stopped begging for"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "missing",
+      "cover": "My love"
     }
   ],
   "hook_variations_used": [
-    "One day this won't hurt anymore.",
     "Send this without saying a word.",
     "Some goodnights deserve a second try.",
     "Read this slowly.",
@@ -105,12 +106,12 @@
     "The song playing in my head when I think of you.",
     "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
-    "Read this twice before you sleep."
+    "Read this twice before you sleep.",
+    "Read this if you're overthinking tonight."
   ],
-  "last_emotion": "healing",
-  "last_format": "notes_app_confession",
+  "last_emotion": "missing",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "collage_grid",
     "spotify_lyric_card",
     "cinematic_split_pov",
