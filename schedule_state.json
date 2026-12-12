@@ -10,7 +10,8 @@
     "Unsent Draft",
     "My forever love",
     "Little signs they're actually your person",
-    "Still Choosing You"
+    "Still Choosing You",
+    "To my safe place"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -22,7 +23,8 @@
     "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_4",
     "Dm-Bb-F-C_felt_piano_66_0",
-    "Em-C-G-D_felt_piano_84_0"
+    "Em-C-G-D_felt_piano_84_0",
+    "Em-C-G-D_felt_piano_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -70,6 +72,11 @@
       "format": "spotify_lyric_card",
       "emotion": "romantic",
       "cover": "Still Choosing You"
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "loyalty",
+      "cover": "To my safe place"
     }
   ],
   "hook_variations_used": [
@@ -81,9 +88,18 @@
     "Send this instead of staying silent.",
     "Send this to your forever person.",
     "3 AM Notes app honesty.",
-    "The song playing in my head when I think of you."
+    "The song playing in my head when I think of you.",
+    "Wait until you read the P.S. at the end."
   ],
-  "last_emotion": "romantic",
-  "last_format": "spotify_lyric_card",
-  "template_bag": []
+  "last_emotion": "loyalty",
+  "last_format": "polaroid_velvet",
+  "template_bag": [
+    "storybook_duet",
+    "notes_app_confession",
+    "handwritten_note",
+    "collage_grid",
+    "spotify_lyric_card",
+    "cinematic_split_pov",
+    "imessage_confession"
+  ]
 }
