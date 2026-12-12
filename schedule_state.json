@@ -9,7 +9,8 @@
     "Two hearts, one sky",
     "Unsent Draft",
     "My forever love",
-    "Little signs they're actually your person"
+    "Little signs they're actually your person",
+    "Still Choosing You"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -20,7 +21,8 @@
     "Em-C-G-D_warm_strings_66_2",
     "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_4",
-    "Dm-Bb-F-C_felt_piano_66_0"
+    "Dm-Bb-F-C_felt_piano_66_0",
+    "Em-C-G-D_felt_piano_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -63,6 +65,11 @@
       "format": "notes_app_confession",
       "emotion": "romantic",
       "cover": "Little signs they're actually your person"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "romantic",
+      "cover": "Still Choosing You"
     }
   ],
   "hook_variations_used": [
@@ -73,11 +80,10 @@
     "For every couple separated by distance.",
     "Send this instead of staying silent.",
     "Send this to your forever person.",
-    "3 AM Notes app honesty."
+    "3 AM Notes app honesty.",
+    "The song playing in my head when I think of you."
   ],
   "last_emotion": "romantic",
-  "last_format": "notes_app_confession",
-  "template_bag": [
-    "spotify_lyric_card"
-  ]
+  "last_format": "spotify_lyric_card",
+  "template_bag": []
 }
