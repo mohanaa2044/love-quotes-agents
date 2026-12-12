@@ -12,7 +12,8 @@
     "Little signs they're actually your person",
     "Still Choosing You",
     "To my safe place",
-    "To my love far away"
+    "To my love far away",
+    "Things I finally stopped begging for"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -26,7 +27,8 @@
     "Dm-Bb-F-C_felt_piano_66_0",
     "Em-C-G-D_felt_piano_84_0",
     "Em-C-G-D_felt_piano_72_4",
-    "Am-F-C-G_rhodes_bell_84_2"
+    "Am-F-C-G_rhodes_bell_84_2",
+    "Em-C-G-D_warm_strings_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -84,6 +86,11 @@
       "format": "storybook_duet",
       "emotion": "missing",
       "cover": "To my love far away"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "healing",
+      "cover": "Things I finally stopped begging for"
     }
   ],
   "hook_variations_used": [
@@ -97,12 +104,12 @@
     "3 AM Notes app honesty.",
     "The song playing in my head when I think of you.",
     "Wait until you read the P.S. at the end.",
-    "Send this to the person you're thinking of."
+    "Send this to the person you're thinking of.",
+    "Read this twice before you sleep."
   ],
-  "last_emotion": "missing",
-  "last_format": "storybook_duet",
+  "last_emotion": "healing",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "handwritten_note",
     "collage_grid",
     "spotify_lyric_card",
