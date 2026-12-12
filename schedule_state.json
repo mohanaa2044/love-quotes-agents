@@ -30,15 +30,11 @@
     "Em-C-G-D_felt_piano_72_4",
     "Am-F-C-G_rhodes_bell_84_2",
     "Em-C-G-D_warm_strings_66_-2",
-    "Dm-Bb-F-C_warm_strings_66_4"
+    "Dm-Bb-F-C_warm_strings_66_4",
+    "Em-C-G-D_warm_strings_72_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "The little things only\nthe right person notices"
-    },
     {
       "format": "handwritten_note",
       "emotion": "healing",
@@ -93,10 +89,14 @@
       "format": "handwritten_note",
       "emotion": "missing",
       "cover": "My love"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "Dreams that feel too good\nto ever come true :)"
     }
   ],
   "hook_variations_used": [
-    "Send this without saying a word.",
     "Some goodnights deserve a second try.",
     "Read this slowly.",
     "For every couple separated by distance.",
@@ -107,12 +107,12 @@
     "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
     "Read this twice before you sleep.",
-    "Read this if you're overthinking tonight."
+    "Read this if you're overthinking tonight.",
+    "Save this for the right person."
   ],
-  "last_emotion": "missing",
-  "last_format": "handwritten_note",
+  "last_emotion": "love",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "spotify_lyric_card",
     "cinematic_split_pov",
     "imessage_confession"
