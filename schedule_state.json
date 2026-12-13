@@ -16,7 +16,8 @@
     "Things I finally stopped begging for",
     "My love",
     "2 AM Thoughts",
-    "The scariest part about healing is realizing..."
+    "The scariest part about healing is realizing...",
+    "You \u2661"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -35,15 +36,11 @@
     "Dm-Bb-F-C_warm_strings_66_4",
     "Em-C-G-D_warm_strings_72_2",
     "Em-C-G-D_rhodes_bell_66_2",
-    "Dm-Bb-F-C_warm_strings_72_0"
+    "Dm-Bb-F-C_warm_strings_72_0",
+    "Em-C-G-D_felt_piano_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "romantic",
-      "cover": "Two hearts, one sky"
-    },
     {
       "format": "imessage_confession",
       "emotion": "healing",
@@ -98,10 +95,14 @@
       "format": "cinematic_split_pov",
       "emotion": "healing",
       "cover": "The scariest part about healing is realizing..."
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "missing",
+      "cover": "You \u2661"
     }
   ],
   "hook_variations_used": [
-    "For every couple separated by distance.",
     "Send this instead of staying silent.",
     "Send this to your forever person.",
     "3 AM Notes app honesty.",
@@ -112,11 +113,10 @@
     "Read this if you're overthinking tonight.",
     "Save this for the right person.",
     "Send this to your favorite person.",
-    "Send this to the person who came to mind."
+    "Send this to the person who came to mind.",
+    "Wait until the last message."
   ],
-  "last_emotion": "healing",
-  "last_format": "cinematic_split_pov",
-  "template_bag": [
-    "imessage_confession"
-  ]
+  "last_emotion": "missing",
+  "last_format": "imessage_confession",
+  "template_bag": []
 }
