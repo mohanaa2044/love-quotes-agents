@@ -14,7 +14,8 @@
     "To my safe place",
     "To my love far away",
     "Things I finally stopped begging for",
-    "My love"
+    "My love",
+    "2 AM Thoughts"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -31,15 +32,11 @@
     "Am-F-C-G_rhodes_bell_84_2",
     "Em-C-G-D_warm_strings_66_-2",
     "Dm-Bb-F-C_warm_strings_66_4",
-    "Em-C-G-D_warm_strings_72_2"
+    "Em-C-G-D_warm_strings_72_2",
+    "Em-C-G-D_rhodes_bell_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "healing",
-      "cover": "Hey you"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "romantic",
@@ -94,10 +91,14 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "Dreams that feel too good\nto ever come true :)"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "missing",
+      "cover": "2 AM Thoughts"
     }
   ],
   "hook_variations_used": [
-    "Some goodnights deserve a second try.",
     "Read this slowly.",
     "For every couple separated by distance.",
     "Send this instead of staying silent.",
@@ -108,12 +109,12 @@
     "Send this to the person you're thinking of.",
     "Read this twice before you sleep.",
     "Read this if you're overthinking tonight.",
-    "Save this for the right person."
+    "Save this for the right person.",
+    "Send this to your favorite person."
   ],
-  "last_emotion": "love",
-  "last_format": "collage_grid",
+  "last_emotion": "missing",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "cinematic_split_pov",
     "imessage_confession"
   ]
