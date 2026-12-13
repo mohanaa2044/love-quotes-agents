@@ -38,15 +38,11 @@
     "Em-C-G-D_rhodes_bell_66_2",
     "Dm-Bb-F-C_warm_strings_72_0",
     "Em-C-G-D_felt_piano_72_0",
-    "Dm-Bb-F-C_felt_piano_84_-2"
+    "Dm-Bb-F-C_felt_piano_84_-2",
+    "Fmaj-G-Em-Am_felt_piano_84_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "romantic",
-      "cover": "My forever love"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "romantic",
@@ -101,10 +97,14 @@
       "format": "cinematic_split_pov",
       "emotion": "romantic",
       "cover": "Real love doesn't feel like a rollercoaster..."
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "missing",
+      "cover": "My love"
     }
   ],
   "hook_variations_used": [
-    "Send this to your forever person.",
     "3 AM Notes app honesty.",
     "The song playing in my head when I think of you.",
     "Wait until you read the P.S. at the end.",
@@ -115,12 +115,12 @@
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
     "Wait until the last message.",
-    "Read this slowly."
+    "Read this slowly.",
+    "Send this when words feel too heavy."
   ],
-  "last_emotion": "romantic",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "missing",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "notes_app_confession",
     "spotify_lyric_card",
     "polaroid_velvet",
