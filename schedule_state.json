@@ -39,15 +39,11 @@
     "Dm-Bb-F-C_warm_strings_72_0",
     "Em-C-G-D_felt_piano_72_0",
     "Dm-Bb-F-C_felt_piano_84_-2",
-    "Fmaj-G-Em-Am_felt_piano_84_2"
+    "Fmaj-G-Em-Am_felt_piano_84_2",
+    "Em-C-G-D_warm_strings_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "romantic",
-      "cover": "Little signs they're actually your person"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "romantic",
@@ -102,10 +98,14 @@
       "format": "handwritten_note",
       "emotion": "missing",
       "cover": "My love"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "romantic",
+      "cover": "Little signs they're actually your person"
     }
   ],
   "hook_variations_used": [
-    "3 AM Notes app honesty.",
     "The song playing in my head when I think of you.",
     "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
@@ -116,12 +116,12 @@
     "Send this to the person who came to mind.",
     "Wait until the last message.",
     "Read this slowly.",
-    "Send this when words feel too heavy."
+    "Send this when words feel too heavy.",
+    "Save this for the nights your mind gets loud."
   ],
-  "last_emotion": "missing",
-  "last_format": "handwritten_note",
+  "last_emotion": "romantic",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "spotify_lyric_card",
     "polaroid_velvet",
     "imessage_confession",
