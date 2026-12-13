@@ -37,15 +37,11 @@
     "Em-C-G-D_warm_strings_72_2",
     "Em-C-G-D_rhodes_bell_66_2",
     "Dm-Bb-F-C_warm_strings_72_0",
-    "Em-C-G-D_felt_piano_72_0"
+    "Em-C-G-D_felt_piano_72_0",
+    "Dm-Bb-F-C_felt_piano_84_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "healing",
-      "cover": "Unsent Draft"
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "romantic",
@@ -100,10 +96,14 @@
       "format": "imessage_confession",
       "emotion": "missing",
       "cover": "You \u2661"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "romantic",
+      "cover": "Real love doesn't feel like a rollercoaster..."
     }
   ],
   "hook_variations_used": [
-    "Send this instead of staying silent.",
     "Send this to your forever person.",
     "3 AM Notes app honesty.",
     "The song playing in my head when I think of you.",
@@ -114,9 +114,18 @@
     "Save this for the right person.",
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
-    "Wait until the last message."
+    "Wait until the last message.",
+    "Read this slowly."
   ],
-  "last_emotion": "missing",
-  "last_format": "imessage_confession",
-  "template_bag": []
+  "last_emotion": "romantic",
+  "last_format": "cinematic_split_pov",
+  "template_bag": [
+    "handwritten_note",
+    "notes_app_confession",
+    "spotify_lyric_card",
+    "polaroid_velvet",
+    "imessage_confession",
+    "collage_grid",
+    "storybook_duet"
+  ]
 }
