@@ -45,15 +45,11 @@
     "Dm-Bb-F-C_rhodes_bell_84_2",
     "Am-F-C-G_felt_piano_78_0",
     "Em-C-G-D_warm_strings_72_-2",
-    "Em-C-G-D_felt_piano_78_2"
+    "Em-C-G-D_felt_piano_78_2",
+    "Em-C-G-D_felt_piano_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "Dreams that feel too good\nto ever come true :)"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "missing",
@@ -108,10 +104,14 @@
       "format": "storybook_duet",
       "emotion": "romantic",
       "cover": "Two hearts, one sky"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "healing",
+      "cover": "Things I finally stopped begging for"
     }
   ],
   "hook_variations_used": [
-    "Save this for the right person.",
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
     "Wait until the last message.",
@@ -122,9 +122,18 @@
     "Send this to your forever person.",
     "The 2 AM text you never sent...",
     "Send this without saying a word.",
-    "Send this to the person you're thinking of."
+    "Send this to the person you're thinking of.",
+    "3 AM Notes app honesty."
   ],
-  "last_emotion": "romantic",
-  "last_format": "storybook_duet",
-  "template_bag": []
+  "last_emotion": "healing",
+  "last_format": "notes_app_confession",
+  "template_bag": [
+    "spotify_lyric_card",
+    "cinematic_split_pov",
+    "polaroid_velvet",
+    "imessage_confession",
+    "storybook_duet",
+    "collage_grid",
+    "handwritten_note"
+  ]
 }
