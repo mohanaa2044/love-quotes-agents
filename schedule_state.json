@@ -42,15 +42,11 @@
     "Fmaj-G-Em-Am_felt_piano_84_2",
     "Em-C-G-D_warm_strings_84_0",
     "Fmaj-G-Em-Am_felt_piano_84_-2",
-    "Dm-Bb-F-C_rhodes_bell_84_2"
+    "Dm-Bb-F-C_rhodes_bell_84_2",
+    "Am-F-C-G_felt_piano_78_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "missing",
-      "cover": "To my love far away"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "healing",
@@ -105,10 +101,14 @@
       "format": "polaroid_velvet",
       "emotion": "romantic",
       "cover": "My forever love"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "healing",
+      "cover": "Unsent Draft"
     }
   ],
   "hook_variations_used": [
-    "Send this to the person you're thinking of.",
     "Read this twice before you sleep.",
     "Read this if you're overthinking tonight.",
     "Save this for the right person.",
@@ -119,12 +119,12 @@
     "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
     "Play this when you miss me.",
-    "Send this to your forever person."
+    "Send this to your forever person.",
+    "The 2 AM text you never sent..."
   ],
-  "last_emotion": "romantic",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "healing",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "collage_grid",
     "storybook_duet"
   ]
