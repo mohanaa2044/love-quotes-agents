@@ -40,15 +40,11 @@
     "Em-C-G-D_felt_piano_72_0",
     "Dm-Bb-F-C_felt_piano_84_-2",
     "Fmaj-G-Em-Am_felt_piano_84_2",
-    "Em-C-G-D_warm_strings_84_0"
+    "Em-C-G-D_warm_strings_84_0",
+    "Fmaj-G-Em-Am_felt_piano_84_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "romantic",
-      "cover": "Still Choosing You"
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "loyalty",
@@ -103,10 +99,14 @@
       "format": "notes_app_confession",
       "emotion": "romantic",
       "cover": "Little signs they're actually your person"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "romantic",
+      "cover": "Still Choosing You"
     }
   ],
   "hook_variations_used": [
-    "The song playing in my head when I think of you.",
     "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
     "Read this twice before you sleep.",
@@ -117,12 +117,12 @@
     "Wait until the last message.",
     "Read this slowly.",
     "Send this when words feel too heavy.",
-    "Save this for the nights your mind gets loud."
+    "Save this for the nights your mind gets loud.",
+    "Play this when you miss me."
   ],
   "last_emotion": "romantic",
-  "last_format": "notes_app_confession",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "polaroid_velvet",
     "imessage_confession",
     "collage_grid",
