@@ -43,15 +43,11 @@
     "Em-C-G-D_warm_strings_84_0",
     "Fmaj-G-Em-Am_felt_piano_84_-2",
     "Dm-Bb-F-C_rhodes_bell_84_2",
-    "Am-F-C-G_felt_piano_78_0"
+    "Am-F-C-G_felt_piano_78_0",
+    "Em-C-G-D_warm_strings_72_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "healing",
-      "cover": "Things I finally stopped begging for"
-    },
     {
       "format": "handwritten_note",
       "emotion": "missing",
@@ -106,10 +102,14 @@
       "format": "imessage_confession",
       "emotion": "healing",
       "cover": "Unsent Draft"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "Dreams that feel too good\nto ever come true :)"
     }
   ],
   "hook_variations_used": [
-    "Read this twice before you sleep.",
     "Read this if you're overthinking tonight.",
     "Save this for the right person.",
     "Send this to your favorite person.",
@@ -120,12 +120,12 @@
     "Save this for the nights your mind gets loud.",
     "Play this when you miss me.",
     "Send this to your forever person.",
-    "The 2 AM text you never sent..."
+    "The 2 AM text you never sent...",
+    "Send this without saying a word."
   ],
-  "last_emotion": "healing",
-  "last_format": "imessage_confession",
+  "last_emotion": "love",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "storybook_duet"
   ]
 }
