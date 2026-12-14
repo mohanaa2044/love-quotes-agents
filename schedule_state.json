@@ -44,15 +44,11 @@
     "Fmaj-G-Em-Am_felt_piano_84_-2",
     "Dm-Bb-F-C_rhodes_bell_84_2",
     "Am-F-C-G_felt_piano_78_0",
-    "Em-C-G-D_warm_strings_72_-2"
+    "Em-C-G-D_warm_strings_72_-2",
+    "Em-C-G-D_felt_piano_78_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "missing",
-      "cover": "My love"
-    },
     {
       "format": "collage_grid",
       "emotion": "love",
@@ -107,10 +103,14 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "Dreams that feel too good\nto ever come true :)"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "romantic",
+      "cover": "Two hearts, one sky"
     }
   ],
   "hook_variations_used": [
-    "Read this if you're overthinking tonight.",
     "Save this for the right person.",
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
@@ -121,11 +121,10 @@
     "Play this when you miss me.",
     "Send this to your forever person.",
     "The 2 AM text you never sent...",
-    "Send this without saying a word."
+    "Send this without saying a word.",
+    "Send this to the person you're thinking of."
   ],
-  "last_emotion": "love",
-  "last_format": "collage_grid",
-  "template_bag": [
-    "storybook_duet"
-  ]
+  "last_emotion": "romantic",
+  "last_format": "storybook_duet",
+  "template_bag": []
 }
