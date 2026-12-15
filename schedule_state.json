@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_84_-2",
     "Em-C-G-D_felt_piano_78_-2",
     "Em-C-G-D_warm_strings_66_2",
@@ -50,15 +49,11 @@
     "Fmaj-G-Em-Am_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_84_0",
     "Am-F-C-G_felt_piano_84_-2",
-    "Em-C-G-D_felt_piano_66_-2"
+    "Em-C-G-D_felt_piano_66_-2",
+    "Dm-Bb-F-C_felt_piano_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "romantic",
-      "cover": "Little signs they're actually your person"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "storybook_duet",
       "emotion": "romantic",
       "cover": "Two hearts, one sky"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "Dreams that feel too good\nto ever come true :)"
     }
   ],
   "hook_variations_used": [
-    "Save this for the nights your mind gets loud.",
     "Play this when you miss me.",
     "Send this to your forever person.",
     "The 2 AM text you never sent...",
@@ -127,12 +126,12 @@
     "Wait for the second half.",
     "Wait until you read the P.S. at the end.",
     "Send this instead of staying silent.",
-    "Distance means nothing when someone means everything."
+    "Distance means nothing when someone means everything.",
+    "Save this for the right person."
   ],
-  "last_emotion": "romantic",
-  "last_format": "storybook_duet",
+  "last_emotion": "love",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "handwritten_note"
   ]
 }
