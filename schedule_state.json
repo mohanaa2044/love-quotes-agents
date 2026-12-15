@@ -49,15 +49,11 @@
     "Em-C-G-D_felt_piano_66_2",
     "Em-C-G-D_warm_strings_66_4",
     "Fmaj-G-Em-Am_warm_strings_66_4",
-    "Fmaj-G-Em-Am_rhodes_bell_84_0"
+    "Fmaj-G-Em-Am_rhodes_bell_84_0",
+    "Am-F-C-G_felt_piano_84_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "romantic",
-      "cover": "Real love doesn't feel like a rollercoaster..."
-    },
     {
       "format": "handwritten_note",
       "emotion": "missing",
@@ -112,10 +108,14 @@
       "format": "polaroid_velvet",
       "emotion": "romantic",
       "cover": "My forever love"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "healing",
+      "cover": "Unsent Draft"
     }
   ],
   "hook_variations_used": [
-    "Read this slowly.",
     "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
     "Play this when you miss me.",
@@ -126,12 +126,12 @@
     "3 AM Notes app honesty.",
     "The song playing in my head when I think of you.",
     "Wait for the second half.",
-    "Wait until you read the P.S. at the end."
+    "Wait until you read the P.S. at the end.",
+    "Send this instead of staying silent."
   ],
-  "last_emotion": "romantic",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "healing",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "storybook_duet",
     "collage_grid",
     "handwritten_note"
