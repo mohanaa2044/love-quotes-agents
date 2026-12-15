@@ -47,15 +47,11 @@
     "Em-C-G-D_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_2",
     "Em-C-G-D_felt_piano_66_2",
-    "Em-C-G-D_warm_strings_66_4"
+    "Em-C-G-D_warm_strings_66_4",
+    "Fmaj-G-Em-Am_warm_strings_66_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "healing",
-      "cover": "The scariest part about healing is realizing..."
-    },
     {
       "format": "imessage_confession",
       "emotion": "missing",
@@ -110,10 +106,14 @@
       "format": "spotify_lyric_card",
       "emotion": "missing",
       "cover": "2 AM Thoughts"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "healing",
+      "cover": "The scariest part about healing is realizing..."
     }
   ],
   "hook_variations_used": [
-    "Send this to the person who came to mind.",
     "Wait until the last message.",
     "Read this slowly.",
     "Send this when words feel too heavy.",
@@ -124,12 +124,12 @@
     "Send this without saying a word.",
     "Send this to the person you're thinking of.",
     "3 AM Notes app honesty.",
-    "The song playing in my head when I think of you."
+    "The song playing in my head when I think of you.",
+    "Wait for the second half."
   ],
-  "last_emotion": "missing",
-  "last_format": "spotify_lyric_card",
+  "last_emotion": "healing",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "polaroid_velvet",
     "imessage_confession",
     "storybook_duet",
