@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_66_-2",
     "Dm-Bb-F-C_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_84_-2",
     "Em-C-G-D_felt_piano_78_-2",
@@ -50,15 +49,11 @@
     "Em-C-G-D_warm_strings_66_4",
     "Fmaj-G-Em-Am_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_84_0",
-    "Am-F-C-G_felt_piano_84_-2"
+    "Am-F-C-G_felt_piano_84_-2",
+    "Em-C-G-D_felt_piano_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "missing",
-      "cover": "My love"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "imessage_confession",
       "emotion": "healing",
       "cover": "Unsent Draft"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "romantic",
+      "cover": "Two hearts, one sky"
     }
   ],
   "hook_variations_used": [
-    "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
     "Play this when you miss me.",
     "Send this to your forever person.",
@@ -127,12 +126,12 @@
     "The song playing in my head when I think of you.",
     "Wait for the second half.",
     "Wait until you read the P.S. at the end.",
-    "Send this instead of staying silent."
+    "Send this instead of staying silent.",
+    "Distance means nothing when someone means everything."
   ],
-  "last_emotion": "healing",
-  "last_format": "imessage_confession",
+  "last_emotion": "romantic",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "collage_grid",
     "handwritten_note"
   ]
