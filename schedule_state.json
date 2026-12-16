@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_felt_piano_78_-2",
     "Em-C-G-D_warm_strings_66_2",
     "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_4",
@@ -50,15 +49,11 @@
     "Am-F-C-G_felt_piano_84_-2",
     "Em-C-G-D_felt_piano_66_-2",
     "Dm-Bb-F-C_felt_piano_66_2",
-    "Dm-Bb-F-C_felt_piano_66_-2"
+    "Dm-Bb-F-C_felt_piano_66_-2",
+    "Dm-Bb-F-C_felt_piano_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "romantic",
-      "cover": "My forever love"
-    },
     {
       "format": "imessage_confession",
       "emotion": "healing",
@@ -113,10 +108,14 @@
       "format": "handwritten_note",
       "emotion": "healing",
       "cover": "Hey you"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "Dreams that feel too good\nto ever come true :)"
     }
   ],
   "hook_variations_used": [
-    "Send this to your forever person.",
     "The 2 AM text you never sent...",
     "Send this without saying a word.",
     "Send this to the person you're thinking of.",
@@ -127,9 +126,18 @@
     "Send this instead of staying silent.",
     "Distance means nothing when someone means everything.",
     "Save this for the right person.",
-    "Send this when words feel too heavy."
+    "Send this when words feel too heavy.",
+    "This is how love should actually feel."
   ],
-  "last_emotion": "healing",
-  "last_format": "handwritten_note",
-  "template_bag": []
+  "last_emotion": "love",
+  "last_format": "collage_grid",
+  "template_bag": [
+    "storybook_duet",
+    "handwritten_note",
+    "polaroid_velvet",
+    "imessage_confession",
+    "notes_app_confession",
+    "cinematic_split_pov",
+    "spotify_lyric_card"
+  ]
 }
