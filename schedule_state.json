@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_84_-2",
     "Em-C-G-D_felt_piano_78_-2",
     "Em-C-G-D_warm_strings_66_2",
     "Dm-Bb-F-C_rhodes_bell_72_4",
@@ -50,15 +49,11 @@
     "Fmaj-G-Em-Am_rhodes_bell_84_0",
     "Am-F-C-G_felt_piano_84_-2",
     "Em-C-G-D_felt_piano_66_-2",
-    "Dm-Bb-F-C_felt_piano_66_2"
+    "Dm-Bb-F-C_felt_piano_66_2",
+    "Dm-Bb-F-C_felt_piano_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "romantic",
-      "cover": "Still Choosing You"
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "Dreams that feel too good\nto ever come true :)"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "healing",
+      "cover": "Hey you"
     }
   ],
   "hook_variations_used": [
-    "Play this when you miss me.",
     "Send this to your forever person.",
     "The 2 AM text you never sent...",
     "Send this without saying a word.",
@@ -127,11 +126,10 @@
     "Wait until you read the P.S. at the end.",
     "Send this instead of staying silent.",
     "Distance means nothing when someone means everything.",
-    "Save this for the right person."
+    "Save this for the right person.",
+    "Send this when words feel too heavy."
   ],
-  "last_emotion": "love",
-  "last_format": "collage_grid",
-  "template_bag": [
-    "handwritten_note"
-  ]
+  "last_emotion": "healing",
+  "last_format": "handwritten_note",
+  "template_bag": []
 }
