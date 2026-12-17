@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_felt_piano_72_4",
     "Am-F-C-G_rhodes_bell_84_2",
     "Em-C-G-D_warm_strings_66_-2",
     "Dm-Bb-F-C_warm_strings_66_4",
@@ -50,15 +49,11 @@
     "Fmaj-G-Em-Am_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_2",
     "Am-F-C-G_warm_strings_72_-2",
-    "Em-C-G-D_felt_piano_78_0"
+    "Em-C-G-D_felt_piano_78_0",
+    "Dm-Bb-F-C_felt_piano_84_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "healing",
-      "cover": "The scariest part about healing is realizing..."
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "notes_app_confession",
       "emotion": "romantic",
       "cover": "Little signs they're actually your person"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "romantic",
+      "cover": "Real love doesn't feel like a rollercoaster..."
     }
   ],
   "hook_variations_used": [
-    "Wait for the second half.",
     "Wait until you read the P.S. at the end.",
     "Send this instead of staying silent.",
     "Distance means nothing when someone means everything.",
@@ -127,12 +126,12 @@
     "Read this if you're overthinking tonight.",
     "Send this to your forever person.",
     "Wait until the last message.",
-    "3 AM Notes app honesty."
+    "3 AM Notes app honesty.",
+    "Read this slowly."
   ],
   "last_emotion": "romantic",
-  "last_format": "notes_app_confession",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "spotify_lyric_card"
   ]
 }
