@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_warm_strings_72_2",
     "Em-C-G-D_rhodes_bell_66_2",
     "Dm-Bb-F-C_warm_strings_72_0",
     "Em-C-G-D_felt_piano_72_0",
@@ -50,15 +49,11 @@
     "Dm-Bb-F-C_felt_piano_84_2",
     "Dm-Bb-F-C_rhodes_bell_72_2",
     "Em-C-G-D_rhodes_bell_84_0",
-    "Fmaj-G-Em-Am_felt_piano_78_-2"
+    "Fmaj-G-Em-Am_felt_piano_78_-2",
+    "Fmaj-G-Em-Am_warm_strings_66_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "Dreams that feel too good\nto ever come true :)"
-    },
     {
       "format": "handwritten_note",
       "emotion": "healing",
@@ -113,10 +108,14 @@
       "format": "polaroid_velvet",
       "emotion": "loyalty",
       "cover": "To my safe place"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "romantic",
+      "cover": "Two hearts, one sky"
     }
   ],
   "hook_variations_used": [
-    "Save this for the right person.",
     "Send this when words feel too heavy.",
     "This is how love should actually feel.",
     "For every couple separated by distance.",
@@ -127,12 +126,12 @@
     "Read this slowly.",
     "Send this to your favorite person.",
     "Read this twice before you sleep.",
-    "Wait until you read the P.S. at the end."
+    "Wait until you read the P.S. at the end.",
+    "Send this to the person you're thinking of."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "romantic",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "collage_grid",
     "cinematic_split_pov",
     "spotify_lyric_card",
