@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_warm_strings_66_4",
     "Em-C-G-D_warm_strings_72_2",
     "Em-C-G-D_rhodes_bell_66_2",
     "Dm-Bb-F-C_warm_strings_72_0",
@@ -50,15 +49,11 @@
     "Em-C-G-D_felt_piano_78_0",
     "Dm-Bb-F-C_felt_piano_84_2",
     "Dm-Bb-F-C_rhodes_bell_72_2",
-    "Em-C-G-D_rhodes_bell_84_0"
+    "Em-C-G-D_rhodes_bell_84_0",
+    "Fmaj-G-Em-Am_felt_piano_78_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "romantic",
-      "cover": "Two hearts, one sky"
-    },
     {
       "format": "collage_grid",
       "emotion": "love",
@@ -113,10 +108,14 @@
       "format": "notes_app_confession",
       "emotion": "romantic",
       "cover": "Little signs they're actually your person"
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "loyalty",
+      "cover": "To my safe place"
     }
   ],
   "hook_variations_used": [
-    "Distance means nothing when someone means everything.",
     "Save this for the right person.",
     "Send this when words feel too heavy.",
     "This is how love should actually feel.",
@@ -127,12 +126,12 @@
     "3 AM Notes app honesty.",
     "Read this slowly.",
     "Send this to your favorite person.",
-    "Read this twice before you sleep."
+    "Read this twice before you sleep.",
+    "Wait until you read the P.S. at the end."
   ],
-  "last_emotion": "romantic",
-  "last_format": "notes_app_confession",
+  "last_emotion": "loyalty",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "storybook_duet",
     "collage_grid",
     "cinematic_split_pov",
