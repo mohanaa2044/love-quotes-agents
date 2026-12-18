@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_felt_piano_84_2",
     "Em-C-G-D_warm_strings_84_0",
     "Fmaj-G-Em-Am_felt_piano_84_-2",
     "Dm-Bb-F-C_rhodes_bell_84_2",
@@ -50,15 +49,11 @@
     "Am-F-C-G_felt_piano_78_-2",
     "Am-F-C-G_warm_strings_84_4",
     "Am-F-C-G_warm_strings_66_4",
-    "Fmaj-G-Em-Am_rhodes_bell_72_4"
+    "Fmaj-G-Em-Am_rhodes_bell_72_4",
+    "Am-F-C-G_rhodes_bell_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "loyalty",
-      "cover": "To my safe place"
-    },
     {
       "format": "imessage_confession",
       "emotion": "healing",
@@ -113,10 +108,14 @@
       "format": "handwritten_note",
       "emotion": "healing",
       "cover": "Hey you"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "missing",
+      "cover": "You \u2661"
     }
   ],
   "hook_variations_used": [
-    "Send this to your forever person.",
     "Wait until the last message.",
     "3 AM Notes app honesty.",
     "Read this slowly.",
@@ -127,11 +126,10 @@
     "Send this without saying a word.",
     "Send this to the person who came to mind.",
     "The song playing in my head when I think of you.",
-    "Send this when words feel too heavy."
+    "Send this when words feel too heavy.",
+    "The 2 AM text you never sent..."
   ],
-  "last_emotion": "healing",
-  "last_format": "handwritten_note",
-  "template_bag": [
-    "imessage_confession"
-  ]
+  "last_emotion": "missing",
+  "last_format": "imessage_confession",
+  "template_bag": []
 }
