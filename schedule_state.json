@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_78_0",
     "Em-C-G-D_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_2",
     "Em-C-G-D_felt_piano_66_2",
@@ -50,15 +49,11 @@
     "Am-F-C-G_rhodes_bell_66_2",
     "Am-F-C-G_rhodes_bell_78_4",
     "Em-C-G-D_felt_piano_78_-2",
-    "Am-F-C-G_felt_piano_66_-2"
+    "Am-F-C-G_felt_piano_66_-2",
+    "Fmaj-G-Em-Am_warm_strings_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "romantic",
-      "cover": "Still Choosing You"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "notes_app_confession",
       "emotion": "healing",
       "cover": "Things I finally stopped begging for"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "healing",
+      "cover": "The scariest part about healing is realizing..."
     }
   ],
   "hook_variations_used": [
-    "Send this to your favorite person.",
     "Read this twice before you sleep.",
     "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
@@ -127,12 +126,12 @@
     "The 2 AM text you never sent...",
     "Some goodnights deserve a second try.",
     "Play this when you miss me.",
-    "3 AM Notes app honesty."
+    "3 AM Notes app honesty.",
+    "Wait for the second half."
   ],
   "last_emotion": "healing",
-  "last_format": "notes_app_confession",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "polaroid_velvet",
     "storybook_duet",
     "imessage_confession",
