@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_felt_piano_78_2",
     "Em-C-G-D_felt_piano_66_2",
     "Em-C-G-D_warm_strings_66_4",
     "Fmaj-G-Em-Am_warm_strings_66_4",
@@ -50,15 +49,11 @@
     "Em-C-G-D_felt_piano_78_-2",
     "Am-F-C-G_felt_piano_66_-2",
     "Fmaj-G-Em-Am_warm_strings_66_-2",
-    "Em-C-G-D_warm_strings_72_0"
+    "Em-C-G-D_warm_strings_72_0",
+    "Am-F-C-G_rhodes_bell_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "loyalty",
-      "cover": "To my safe place"
-    },
     {
       "format": "storybook_duet",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "polaroid_velvet",
       "emotion": "romantic",
       "cover": "My forever love"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "missing",
+      "cover": "To my love far away"
     }
   ],
   "hook_variations_used": [
-    "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
     "Send this without saying a word.",
     "Send this to the person who came to mind.",
@@ -127,12 +126,12 @@
     "Play this when you miss me.",
     "3 AM Notes app honesty.",
     "Wait for the second half.",
-    "Send this to your forever person."
+    "Send this to your forever person.",
+    "Distance means nothing when someone means everything."
   ],
-  "last_emotion": "romantic",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "missing",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "imessage_confession",
     "collage_grid"
   ]
