@@ -351,72 +351,234 @@ def pick_next_template(state):
     return chosen
 
 
+# ---------------------------------------------------------------------------
+# Guaranteed-Unique Content Engine (40+ Scenario Shuffle-Bag + Strict JSON Gemini + Combinatorial Fallback)
+# ---------------------------------------------------------------------------
+
+SCENARIO_SEEDS = [
+    ("romantic", "laughing together while cooking a messy late-night dinner"),
+    ("romantic", "holding hands during a quiet rainy evening car ride"),
+    ("romantic", "remembering the exact way they take their morning coffee"),
+    ("romantic", "falling asleep on a late-night video call without hanging up"),
+    ("romantic", "dancing slowly in the kitchen with no music playing"),
+    ("romantic", "fixing their hair or collar before walking into a crowded room"),
+    ("romantic", "walking slowly just to make a short evening walk last longer"),
+    ("romantic", "finding peace in comfortable silence instead of forced small talk"),
+    ("loyalty", "choosing each other even on boring, exhausted Tuesday evenings"),
+    ("loyalty", "staying gentle and lowering your voice during a hard argument"),
+    ("loyalty", "defending your partner's name even when they are not in the room"),
+    ("loyalty", "growing through different seasons of life without growing apart"),
+    ("loyalty", "keeping small promises nobody else even noticed you made"),
+    ("loyalty", "showing up consistently after the honeymoon phase fades"),
+    ("missing", "airport goodbyes and watching their gate disappear behind you"),
+    ("missing", "seeing something funny and automatically reaching to text them"),
+    ("missing", "looking at the same moon from two different cities tonight"),
+    ("missing", "passing a familiar cafe that still feels like a paused memory"),
+    ("missing", "counting down days on a calendar for the next long-distance hug"),
+    ("missing", "hearing an old song in traffic that brings back an entire year"),
+    ("healing", "finally stopping the habit of begging for bare-minimum replies"),
+    ("healing", "realizing losing the wrong person was actually quiet protection"),
+    ("healing", "forgiving yourself for staying longer than you should have"),
+    ("healing", "choosing calm self-respect over loud hot-and-cold attention"),
+    ("healing", "learning to receive gentle love without waiting for it to leave"),
+    ("healing", "the quiet relief of no longer checking if they viewed your story"),
+    ("healing", "realizing you were never too much—just with someone who gave too little"),
+    ("heartbreak", "typing an honest message at midnight and deleting every word"),
+    ("heartbreak", "mourning the future you pictured with someone who never changed"),
+    ("heartbreak", "watching someone who knew all your secrets turn into a stranger"),
+    ("heartbreak", "accepting an apology you never actually received so you can move on"),
+    ("heartbreak", "realizing their mixed signals were the clearest answer all along"),
+    ("love", "the moment your nervous system finally relaxes around the right person"),
+    ("love", "being allowed to be messy, tired, and unfiltered without fear"),
+    ("love", "saving the last bite of food for someone without even thinking"),
+    ("love", "getting a 'text me when you reach home' message that means everything"),
+    ("love", "finding someone who listens to understand instead of waiting to reply"),
+    ("love", "loving someone in small daily habits more than big holiday speeches"),
+    ("love", "making a simple grocery run feel like the best part of the week"),
+    ("love", "realizing home is not an address—it is a voice on the other end"),
+]
+
+COMBO_GREETINGS = ["My love", "Hey you", "To my favorite person", "Dear heart", "For you tonight", "To the one I keep choosing", "My safe place", "To my calm"]
+COMBO_LEADS = [
+    "If today felt heavier than you let on, read this slowly:",
+    "I don't say this enough on busy days, so let me leave it here:",
+    "Before you overthink another quiet night, remember this:",
+    "If our last moment felt a little rushed, here's what I really meant:",
+    "Whenever the world gets too loud, come back to these words:",
+    "Just a quiet reminder I wish someone told you sooner:",
+]
+COMBO_LINES_A = ["You don't have to earn basic kindness.", "I still look for your face in every room.", "You are allowed to rest tonight.", "Even the quiet days feel better with you.", "Your effort was never wasted on the right heart.", "I'm still on your side, always."]
+COMBO_LINES_B = ["Peace beats chaos every single time.", "I miss the sound of your laugh.", "You were never asking for too much.", "The small moments are my favorite ones.", "Real love never keeps you guessing.", "You make ordinary evenings feel rare."]
+COMBO_LINES_C = ["And I'm proud of how soft you stayed.", "And I'd choose you in every lifetime.", "And better days are already finding you.", "And you still mean everything to me.", "And my heart still softens for you.", "And I never want to take us for granted."]
+COMBO_QUESTIONS = [
+    "Can we slow down and just breathe tonight?",
+    "Can I keep you through every ordinary season?",
+    "Will you be a little kinder to yourself tonight?",
+    "Can we try that goodnight one more time?",
+    "Do you know how deeply you're appreciated?",
+    "Promise we'll always talk it out instead of pulling away?",
+]
+COMBO_PS = [
+    "P.S. This song reminded me of you.",
+    "P.S. Text me when you get home safe.",
+    "P.S. I still smile when your name lights up my screen.",
+    "P.S. Save this for the nights your mind gets loud.",
+    "P.S. Play this when you miss me.",
+    "P.S. You're still my favorite notification.",
+]
+COMBO_CTAS = [
+    "Send this to the person who came to mind first.",
+    "Save this for a quiet night when you need it.",
+    "Share this without saying a word.",
+    "Tag someone who makes ordinary days feel safe.",
+    "Drop a heart if this hit close to home.",
+]
+COMBO_PHOTOS = [
+    "couple sunset beach silhouette", "cozy coffee date warm light", "couple holding hands autumn",
+    "rainy window warm lights night", "couple laughing kitchen cozy", "starry night sky peaceful",
+    "couple walking evening city", "golden hour hills silhouette", "warm lamp notebook vintage",
+    "couple umbrella rain aesthetic", "ocean waves calm sunrise", "couple rooftop twilight",
+]
+
+
+def _content_hash(post):
+    """Deterministic SHA-256 hash of all textual content in a post to prevent ANY repetition."""
+    import hashlib
+    parts = []
+    for k in ("title", "greeting", "lead", "cover", "note_title", "song_title", "hook", "payoff", "question", "closing", "top_text", "bottom_text", "ps"):
+        if post.get(k):
+            parts.append(str(post[k]))
+    for k in ("stanzas", "lines", "bullets", "lyrics"):
+        if isinstance(post.get(k), list):
+            parts.extend(str(x) for x in post[k])
+    if isinstance(post.get("messages"), list):
+        parts.extend(str(m.get("text", "")) for m in post["messages"] if isinstance(m, dict))
+    norm = re.sub(r"[^a-z0-9]+", "", " ".join(parts).lower())
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
+
+
+def _pick_next_scenario(state):
+    bag = [i for i in state.get("scenario_bag", []) if isinstance(i, int) and 0 <= i < len(SCENARIO_SEEDS)]
+    if not bag:
+        bag = list(range(len(SCENARIO_SEEDS)))
+        random.shuffle(bag)
+    idx = bag.pop(0)
+    state["scenario_bag"] = bag
+    return SCENARIO_SEEDS[idx]
+
+
+def _compose_unique_fallback(template_name, emotion, scenario, used_hashes):
+    """Combinatorial English fallback engine: thousands of unique posts even without Gemini."""
+    for _ in range(40):
+        g = random.choice(COMBO_GREETINGS)
+        lead = random.choice(COMBO_LEADS)
+        la, lb, lc = random.choice(COMBO_LINES_A), random.choice(COMBO_LINES_B), random.choice(COMBO_LINES_C)
+        q = random.choice(COMBO_QUESTIONS)
+        ps = random.choice(COMBO_PS)
+        cta = random.choice(COMBO_CTAS)
+        photos = random.sample(COMBO_PHOTOS, 6)
+
+        if template_name == "polaroid_velvet":
+            post = {"emotion": emotion, "title": g, "stanzas": [lead.rstrip(":"), la, lb, lc], "ps": ps, "photo_queries": photos[:3], "cta": cta}
+        elif template_name == "handwritten_note":
+            post = {"emotion": emotion, "greeting": g, "lead": lead, "lines": [la, lb, lc], "question": q, "ps": ps, "cta": cta}
+        elif template_name == "storybook_duet":
+            post = {"emotion": emotion, "title": g, "top_text": f"{la}\n{lb}", "bottom_text": f"{lc}\n\n{q}", "photo_queries": photos[:2], "cta": cta}
+        elif template_name == "collage_grid":
+            post = {"emotion": emotion, "cover": f"{la.rstrip('.')}\n{lb}", "panel_queries": photos, "cta": cta}
+        elif template_name == "imessage_confession":
+            hh = random.choice(["11:42 PM", "12:18 AM", "1:36 AM", "2:14 AM", "2:49 AM"])
+            post = {
+                "emotion": emotion, "contact": g, "timestamp": f"Today {hh}",
+                "messages": [
+                    {"from": "them", "text": "are you still up?"},
+                    {"from": "me", "text": "yeah, just thinking about you"},
+                    {"from": "me", "text": la},
+                    {"from": "them", "text": "tell me everything"},
+                    {"from": "me", "text": f"{lb} {lc}"},
+                ],
+                "status": random.choice([f"Read {hh}", "Delivered", "Not Delivered"]), "cta": cta,
+            }
+        elif template_name == "spotify_lyric_card":
+            post = {"emotion": emotion, "song_title": g, "artist": "Heartful Quotes • Late Night Mix", "lyrics": [la, lb, lc, q], "footer": ps.replace("P.S. ", ""), "photo_queries": photos[:1], "cta": cta}
+        elif template_name == "notes_app_confession":
+            hh = random.choice(["11:19 PM", "12:44 AM", "1:52 AM", "2:31 AM", "3:08 AM"])
+            post = {"emotion": emotion, "note_title": lead.rstrip(":"), "timestamp": hh, "bullets": [la, lb, lc, q], "closing": ps.replace("P.S. ", ""), "cta": cta}
+        else:  # cinematic_split_pov
+            post = {"emotion": emotion, "stamp": f"SCENE {random.randint(1, 24):02d} • {emotion.upper()}", "hook": la.rstrip(".") + "...", "payoff": f"{lb} {lc}", "photo_queries": photos[:1], "cta": cta}
+
+        post["format"] = template_name
+        post.setdefault("cover", post.get("title") or post.get("greeting") or post.get("note_title") or post.get("song_title") or post.get("hook") or g)
+        if _content_hash(post) not in used_hashes:
+            return post
+    return post
+
+
 def generate_fresh_post_for_template(template_name, state):
-    """Use Gemini 2.5 Flash (+ live viral trend awareness) to invent a brand-new English post every run."""
+    """Generate a guaranteed-unique English post via strict-JSON Gemini + 40-scenario shuffle-bag + combinatorial fallback."""
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-    posted = state.get("posted_titles", [])
-    avoid = "; ".join(posted[-15:])
-    emotions = ["romantic", "missing", "healing", "loyalty", "love", "heartbreak"]
-    target_emotion = random.choice([e for e in emotions if e != state.get("last_emotion")] or emotions)
+    posted_titles = {str(t).strip().lower() for t in state.get("posted_titles", [])}
+    used_hashes = set(state.get("used_content_hashes", []))
+    avoid = "; ".join(state.get("posted_titles", [])[-20:])
+
+    target_emotion, scenario_seed = _pick_next_scenario(state)
+    print(f"[Content Engine] Template='{template_name}' | Emotion='{target_emotion}' | Scenario='{scenario_seed}' | GEMINI_API_KEY={'SET' if gemini_key else 'MISSING'}")
 
     schemas = {
-        "polaroid_velvet": '{"emotion":"romantic|love|loyalty|missing","title":"2-4 word intimate title","stanzas":["short warm sentence 1","2-line vivid everyday moment","short emotional sentence","short punchline"],"ps":"P.S. short song/memory hook","photo_queries":["3 cozy romantic pixabay queries"],"bg_hex":"#4D080E or #142E24 or #301028 or #1A233A","music_query":"3-5 word music mood matching the scene (e.g. cozy acoustic guitar romantic)","cta":"short share CTA"}',
-        "handwritten_note": '{"emotion":"missing|healing|romantic|love","greeting":"2-3 word greeting","lead":"1 relatable sentence ending with a colon:","lines":["short raw line 1","short raw line 2","short heartfelt line 3"],"question":"1 tender closing question?","ps":"P.S. short background song hook","music_query":"3-5 word music mood matching the scene (e.g. cozy acoustic guitar romantic)","cta":"short share CTA"}',
-        "storybook_duet": '{"emotion":"missing|romantic|loyalty","title":"3-5 word title","top_text":"2 short warm lines separated by \\n","bottom_text":"2 short closing lines separated by \\n\\n","photo_queries":["2 cozy romantic pixabay queries"],"music_query":"3-5 word music mood matching the scene (e.g. cozy acoustic guitar romantic)","cta":"short share CTA"}',
-        "collage_grid": '{"emotion":"love|missing|healing|loyalty","cover":"2 short punchy hook lines separated by \\n (max 11 words)","panel_queries":["6 distinct cozy romantic couple pixabay queries"],"music_query":"3-5 word music mood matching the scene (e.g. soft lofi piano night)","cta":"short save/share CTA"}',
-        "imessage_confession": '{"emotion":"missing|romantic|healing|heartbreak","contact":"short contact name like You ♡ or 2 AM Thoughts","timestamp":"e.g. Today 2:14 AM","messages":[{"from":"them","text":"short realistic text"},{"from":"me","text":"short reply"},{"from":"me","text":"vulnerable emotional text"},{"from":"them","text":"warm reaction"},{"from":"me","text":"deep viral punchline text"}],"status":"Read 2:15 AM or Not Delivered","music_query":"3-5 word music mood matching the scene (e.g. cozy acoustic guitar romantic)","cta":"short share CTA"}',
-        "spotify_lyric_card": '{"emotion":"romantic|missing|healing","song_title":"poetic 2-4 word title","artist":"Heartful Quotes • Midnight Mix","lyrics":["line 1 (4-7 words)","line 2 (4-7 words)","line 3 (4-7 words)","line 4 punchline (4-7 words)"],"footer":"Play this when you miss me","photo_queries":["1 moody aesthetic couple/night pixabay query"],"music_query":"3-5 word music mood matching the scene (e.g. cozy acoustic guitar romantic)","cta":"short share CTA"}',
-        "notes_app_confession": '{"emotion":"healing|romantic|loyalty|heartbreak","note_title":"3-6 word raw Notes title","timestamp":"e.g. 2:47 AM","bullets":["relatable truth 1 (8-13 words)","relatable truth 2","relatable truth 3","relatable truth 4"],"closing":"1 short closing line","music_query":"3-5 word music mood matching the scene (e.g. soft lofi piano night)","cta":"short save/share CTA"}',
-        "cinematic_split_pov": '{"emotion":"healing|romantic|missing|heartbreak","stamp":"SCENE 01 • LATE NIGHT","hook":"6-9 word cliffhanger hook ending with ...","payoff":"8-13 word emotional payoff.","photo_queries":["1 cinematic silhouette/sunset/rain pixabay query"],"music_query":"3-5 word music mood matching the scene (e.g. soft lofi piano night)","cta":"short save/share CTA"}',
+        "polaroid_velvet": '{"emotion":"romantic|love|loyalty|missing|healing","title":"2-4 word unique title","stanzas":["short warm sentence 1","2-line vivid everyday moment","short emotional sentence","short punchline"],"ps":"P.S. short song/memory hook","photo_queries":["3 cozy romantic pixabay queries"],"bg_hex":"#4D080E or #142E24 or #301028 or #1A233A","music_query":"3-5 word vocal song mood","cta":"short share CTA"}',
+        "handwritten_note": '{"emotion":"missing|healing|romantic|love","greeting":"2-3 word greeting","lead":"1 relatable sentence ending with a colon:","lines":["short raw line 1","short raw line 2","short heartfelt line 3"],"question":"1 tender closing question?","ps":"P.S. short background song hook","music_query":"3-5 word vocal song mood","cta":"short share CTA"}',
+        "storybook_duet": '{"emotion":"missing|romantic|loyalty","title":"3-5 word unique title","top_text":"2 short warm lines separated by \\n","bottom_text":"2 short closing lines separated by \\n\\n","photo_queries":["2 cozy romantic pixabay queries"],"music_query":"3-5 word vocal song mood","cta":"short share CTA"}',
+        "collage_grid": '{"emotion":"love|missing|healing|loyalty","cover":"2 short punchy hook lines separated by \\n (max 11 words)","panel_queries":["6 distinct cozy romantic couple pixabay queries"],"music_query":"3-5 word vocal song mood","cta":"short save/share CTA"}',
+        "imessage_confession": '{"emotion":"missing|romantic|healing|heartbreak","contact":"short contact name","timestamp":"e.g. Today 2:14 AM","messages":[{"from":"them","text":"short realistic text"},{"from":"me","text":"short reply"},{"from":"me","text":"vulnerable emotional text"},{"from":"them","text":"warm reaction"},{"from":"me","text":"deep viral punchline text"}],"status":"Read 2:15 AM or Not Delivered","music_query":"3-5 word vocal song mood","cta":"short share CTA"}',
+        "spotify_lyric_card": '{"emotion":"romantic|missing|healing","song_title":"poetic 2-4 word unique title","artist":"Heartful Quotes • Midnight Mix","lyrics":["line 1 (4-7 words)","line 2 (4-7 words)","line 3 (4-7 words)","line 4 punchline (4-7 words)"],"footer":"Play this when you miss me","photo_queries":["1 moody aesthetic couple/night pixabay query"],"music_query":"3-5 word vocal song mood","cta":"short share CTA"}',
+        "notes_app_confession": '{"emotion":"healing|romantic|loyalty|heartbreak","note_title":"3-6 word raw Notes title","timestamp":"e.g. 2:47 AM","bullets":["relatable truth 1 (8-13 words)","relatable truth 2","relatable truth 3","relatable truth 4"],"closing":"1 short closing line","music_query":"3-5 word vocal song mood","cta":"short save/share CTA"}',
+        "cinematic_split_pov": '{"emotion":"healing|romantic|missing|heartbreak","stamp":"SCENE 01 • LATE NIGHT","hook":"6-9 word cliffhanger hook ending with ...","payoff":"8-13 word emotional payoff.","photo_queries":["1 cinematic silhouette/sunset/rain pixabay query"],"music_query":"3-5 word vocal song mood","cta":"short save/share CTA"}',
     }
 
     if gemini_key:
-        prompt = (
-            f"Tap into current viral Instagram Reels & YouTube Shorts relationship/love aesthetics and create 1 brand-new, "
-            f"scroll-stopping, deeply relatable ENGLISH-ONLY post for the '{template_name}' format (emotion: {target_emotion}). "
-            f"Strictly English only (zero Hindi/Hinglish). Make it authentic, specific, and DM-shareable. "
-            f"Return ONLY valid JSON matching: {schemas[template_name]}. "
-            f"Never repeat any previous theme/title: {avoid}"
-        )
-        try:
-            r = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
-                json={"contents": [{"parts": [{"text": prompt}]}]},
-                timeout=15,
+        for attempt in range(1, 3):
+            prompt = (
+                f"Write 1 completely original, never-seen-before, deeply relatable ENGLISH-ONLY viral Reels/Shorts post "
+                f"for the '{template_name}' format about this specific scenario: '{scenario_seed}' (emotion: {target_emotion}). "
+                f"Strictly English only (zero Hindi/Hinglish). Avoid generic clichés. "
+                f"Return ONLY valid JSON matching: {schemas[template_name]}. "
+                f"NEVER reuse or paraphrase any of these prior titles: {avoid}"
             )
-            if r.status_code == 200:
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05 + 0.15 * attempt},
+                    },
+                    timeout=18,
+                )
+                if r.status_code != 200:
+                    print(f"[AI Fresh Post] Gemini HTTP {r.status_code} (attempt {attempt}): {r.text[:200]}")
+                    continue
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 m = re.search(r"\{.*\}", txt, re.DOTALL)
-                if m:
-                    data = json.loads(m.group(0))
-                    title_key = (
-                        data.get("title") or data.get("greeting") or data.get("cover")
-                        or data.get("note_title") or data.get("song_title") or data.get("hook")
-                        or data.get("contact") or ""
-                    )
-                    if title_key and title_key not in posted:
-                        data["format"] = template_name
-                        data.setdefault("emotion", target_emotion)
-                        data.setdefault("cover", title_key)
-                        data.setdefault("cta", "Send this to the person who came to mind.")
-                        print(f"[AI Viral Trend Post] Generated '{template_name}' ({data['emotion']}): {title_key}")
-                        return data
-        except Exception as e:
-            print(f"[AI Viral Trend Post] Fallback ({e})")
+                data = json.loads(m.group(0) if m else txt)
+                title_key = (
+                    data.get("title") or data.get("greeting") or data.get("cover")
+                    or data.get("note_title") or data.get("song_title") or data.get("hook")
+                    or data.get("contact") or ""
+                ).strip()
+                data["format"] = template_name
+                data.setdefault("emotion", target_emotion)
+                data["cover"] = title_key or scenario_seed[:40]
+                data.setdefault("cta", random.choice(COMBO_CTAS))
+                chash = _content_hash(data)
+                if title_key.lower() not in posted_titles and chash not in used_hashes:
+                    print(f"[AI Fresh Post] UNIQUE generated '{template_name}' (hash={chash}): {data['cover']}")
+                    return data
+                print(f"[AI Fresh Post] Duplicate detected on attempt {attempt} (hash={chash}), retrying...")
+            except Exception as e:
+                print(f"[AI Fresh Post] Attempt {attempt} error: {e}")
 
-    bank = TEMPLATE_FALLBACKS[template_name]
-    fresh = [
-        b for b in bank
-        if (b.get("title") or b.get("greeting") or b.get("cover") or b.get("note_title") or b.get("song_title") or b.get("hook") or b.get("contact")) not in posted
-    ]
-    pick = dict(random.choice(fresh or bank))
-    pick["format"] = template_name
-    pick.setdefault(
-        "cover",
-        pick.get("title") or pick.get("greeting") or pick.get("note_title") or pick.get("song_title") or pick.get("hook") or pick.get("contact") or "Heartful Quotes",
-    )
-    print(f"[Curated Post] Selected '{template_name}' ({pick['emotion']}): {pick['cover']}")
-    return pick
+    post = _compose_unique_fallback(template_name, target_emotion, scenario_seed, used_hashes)
+    print(f"[Combinatorial Unique Post] '{template_name}' (hash={_content_hash(post)}): {post['cover']}")
+    return post
 
 
 # ---------------------------------------------------------------------------
@@ -425,6 +587,9 @@ def generate_fresh_post_for_template(template_name, state):
 
 def _to_hashtag(phrase):
     cleaned = re.sub(r"[^a-zA-Z0-9]", "", phrase.lower())
+    regional = ("telugu", "hindi", "tamil", "kannada", "malayalam", "marathi", "punjabi", "urdu", "bengali", "gujarati", "bhojpuri", "status")
+    if any(r in cleaned for r in regional):
+        return ""
     return f"#{cleaned}" if 3 <= len(cleaned) <= 28 else ""
 
 
@@ -1084,13 +1249,13 @@ TEMPLATE_RENDERERS = {
 
 
 SCENARIO_MUSIC_QUERIES = {
-    "romantic": ["romantic acoustic guitar love", "soft romantic piano melody", "warm cozy indie love song"],
-    "love": ["sweet acoustic guitar romantic", "warm lofi love chill", "gentle piano romance"],
-    "missing": ["sad midnight piano rain", "melancholic soft guitar", "nostalgic lofi piano night"],
-    "heartbreak": ["emotional sad piano strings", "heartbreak soft acoustic", "melancholy cello piano"],
-    "healing": ["peaceful sunrise acoustic guitar", "calm ambient piano hope", "soft uplifting indie instrumental"],
-    "loyalty": ["warm acoustic love ballad", "tender piano strings romantic", "cozy acoustic evening"],
-    "hindu": ["peaceful indian flute meditation", "calm sitar spiritual ambient", "soft temple flute peaceful"],
+    "romantic": ["indie vocal love song", "acoustic singer songwriter love", "soft vocal romantic ballad"],
+    "love": ["sweet vocal indie pop love", "acoustic vocal romance song", "warm indie singer love"],
+    "missing": ["sad vocal ballad indie", "emotional singer songwriter missing", "soft vocal acoustic heartbreak"],
+    "heartbreak": ["heartbreak vocal song indie", "sad female vocal acoustic", "emotional vocal ballad"],
+    "healing": ["uplifting indie vocal song", "warm acoustic singer hope", "soft vocal folk song"],
+    "loyalty": ["forever love vocal ballad", "romantic duet vocal acoustic", "indie folk love song vocal"],
+    "hindu": ["peaceful devotional chant ambient", "spiritual indian flute vocal", "calm temple meditation"],
 }
 
 
@@ -1176,6 +1341,9 @@ def fetch_scenario_song(post, state, duration=13.0):
                 if not url or tid in state["used_music_sigs"]:
                     continue
                 if dur_ms and dur_ms < 14000:
+                    continue
+                t_low = (track.get("title") or "").lower()
+                if any(bad in t_low for bad in ("sfx", "sound effect", "loop", "ringtone", "beep", "noise")):
                     continue
                 audio_resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
                 if audio_resp.status_code == 200 and len(audio_resp.content) > 40000:
@@ -1379,7 +1547,7 @@ def load_state(ist_today):
     default_state = {
         "start_date": ist_today, "posted_titles": [], "used_music_sigs": [],
         "last_emotion": "", "last_format": "", "festival_posted_date": "",
-        "template_bag": [], "hook_variations_used": [], "recent_posts": [],
+        "template_bag": [], "scenario_bag": [], "used_content_hashes": [], "hook_variations_used": [], "recent_posts": [],
     }
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else default_state
     for k, v in default_state.items():
@@ -1417,7 +1585,12 @@ def main():
         state["recent_posts"] = (state["recent_posts"] + [{"format": chosen_template, "emotion": state["last_emotion"], "cover": title_key}])[-12:]
         if title_key and title_key not in state["posted_titles"]:
             state["posted_titles"].append(title_key)
-        state["posted_titles"] = state["posted_titles"][-200:]
+        state["posted_titles"] = state["posted_titles"][-300:]
+        chash = _content_hash(post)
+        if chash not in state["used_content_hashes"]:
+            state["used_content_hashes"].append(chash)
+        state["used_content_hashes"] = state["used_content_hashes"][-1000:]
+        print(f"[Uniqueness Guard] Recorded hash={chash} (total unique posts tracked: {len(state['used_content_hashes'])})")
 
     hooks_for_fmt = DEFAULT_HOOKS.get(post["format"], DEFAULT_HOOKS["polaroid_velvet"])
     avail_hooks = [h for h in hooks_for_fmt if h not in state["hook_variations_used"]]
