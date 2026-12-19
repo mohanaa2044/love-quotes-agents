@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_84_2",
     "Am-F-C-G_felt_piano_78_0",
     "Em-C-G-D_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_2",
@@ -50,15 +49,11 @@
     "Fmaj-G-Em-Am_rhodes_bell_72_4",
     "Am-F-C-G_rhodes_bell_66_2",
     "Am-F-C-G_rhodes_bell_78_4",
-    "Em-C-G-D_felt_piano_78_-2"
+    "Em-C-G-D_felt_piano_78_-2",
+    "Am-F-C-G_felt_piano_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "romantic",
-      "cover": "Real love doesn't feel like a rollercoaster..."
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "spotify_lyric_card",
       "emotion": "romantic",
       "cover": "Still Choosing You"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "healing",
+      "cover": "Things I finally stopped begging for"
     }
   ],
   "hook_variations_used": [
-    "Read this slowly.",
     "Send this to your favorite person.",
     "Read this twice before you sleep.",
     "Wait until you read the P.S. at the end.",
@@ -127,12 +126,12 @@
     "Send this when words feel too heavy.",
     "The 2 AM text you never sent...",
     "Some goodnights deserve a second try.",
-    "Play this when you miss me."
+    "Play this when you miss me.",
+    "3 AM Notes app honesty."
   ],
-  "last_emotion": "romantic",
-  "last_format": "spotify_lyric_card",
+  "last_emotion": "healing",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "cinematic_split_pov",
     "polaroid_velvet",
     "storybook_duet",
