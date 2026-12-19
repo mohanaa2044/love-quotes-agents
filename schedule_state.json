@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_felt_piano_84_-2",
     "Dm-Bb-F-C_rhodes_bell_84_2",
     "Am-F-C-G_felt_piano_78_0",
     "Em-C-G-D_warm_strings_72_-2",
@@ -50,15 +49,11 @@
     "Am-F-C-G_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_72_4",
     "Am-F-C-G_rhodes_bell_66_2",
-    "Am-F-C-G_rhodes_bell_78_4"
+    "Am-F-C-G_rhodes_bell_78_4",
+    "Em-C-G-D_felt_piano_78_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "romantic",
-      "cover": "Little signs they're actually your person"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "romantic",
@@ -113,10 +108,14 @@
       "format": "handwritten_note",
       "emotion": "missing",
       "cover": "My love"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "romantic",
+      "cover": "Still Choosing You"
     }
   ],
   "hook_variations_used": [
-    "3 AM Notes app honesty.",
     "Read this slowly.",
     "Send this to your favorite person.",
     "Read this twice before you sleep.",
@@ -127,12 +126,12 @@
     "The song playing in my head when I think of you.",
     "Send this when words feel too heavy.",
     "The 2 AM text you never sent...",
-    "Some goodnights deserve a second try."
+    "Some goodnights deserve a second try.",
+    "Play this when you miss me."
   ],
-  "last_emotion": "missing",
-  "last_format": "handwritten_note",
+  "last_emotion": "romantic",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "notes_app_confession",
     "cinematic_split_pov",
     "polaroid_velvet",
