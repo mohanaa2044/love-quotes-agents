@@ -21,7 +21,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_2",
     "Em-C-G-D_felt_piano_66_2",
     "Em-C-G-D_warm_strings_66_4",
@@ -50,15 +49,11 @@
     "Am-F-C-G_rhodes_bell_78_4",
     "Em-C-G-D_felt_piano_78_-2",
     "Am-F-C-G_felt_piano_66_-2",
-    "Fmaj-G-Em-Am_warm_strings_66_-2"
+    "Fmaj-G-Em-Am_warm_strings_66_-2",
+    "Em-C-G-D_warm_strings_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "romantic",
-      "cover": "Little signs they're actually your person"
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "loyalty",
@@ -113,10 +108,14 @@
       "format": "cinematic_split_pov",
       "emotion": "healing",
       "cover": "The scariest part about healing is realizing..."
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "romantic",
+      "cover": "My forever love"
     }
   ],
   "hook_variations_used": [
-    "Read this twice before you sleep.",
     "Wait until you read the P.S. at the end.",
     "Send this to the person you're thinking of.",
     "Send this without saying a word.",
@@ -127,12 +126,12 @@
     "Some goodnights deserve a second try.",
     "Play this when you miss me.",
     "3 AM Notes app honesty.",
-    "Wait for the second half."
+    "Wait for the second half.",
+    "Send this to your forever person."
   ],
-  "last_emotion": "healing",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "romantic",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "storybook_duet",
     "imessage_confession",
     "collage_grid"
