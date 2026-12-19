@@ -18,11 +18,11 @@
     "2 AM Thoughts",
     "The scariest part about healing is realizing...",
     "You \u2661",
-    "My safe place"
+    "My safe place",
+    "Even the quiet days feel better with you\nPeace beats chaos every single time."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_warm_strings_66_4",
     "Fmaj-G-Em-Am_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_84_0",
     "Am-F-C-G_felt_piano_84_-2",
@@ -51,15 +51,11 @@
     "Fmaj-G-Em-Am_warm_strings_66_-2",
     "Em-C-G-D_warm_strings_72_0",
     "Am-F-C-G_rhodes_bell_84_0",
-    "Em-C-G-D_warm_strings_66_2"
+    "Em-C-G-D_warm_strings_66_2",
+    "Em-C-G-D_warm_strings_72_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "Dreams that feel too good\nto ever come true :)"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "healing",
@@ -114,10 +110,14 @@
       "format": "imessage_confession",
       "emotion": "loyalty",
       "cover": "My safe place"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "healing",
+      "cover": "Even the quiet days feel better with you\nPeace beats chaos every single time."
     }
   ],
   "hook_variations_used": [
-    "Send this without saying a word.",
     "Send this to the person who came to mind.",
     "The song playing in my head when I think of you.",
     "Send this when words feel too heavy.",
@@ -128,15 +128,13 @@
     "Wait for the second half.",
     "Send this to your forever person.",
     "Distance means nothing when someone means everything.",
-    "Wait until the last message."
+    "Wait until the last message.",
+    "This is how love should actually feel."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "imessage_confession",
-  "template_bag": [
-    "collage_grid"
-  ],
+  "last_emotion": "healing",
+  "last_format": "collage_grid",
+  "template_bag": [],
   "scenario_bag": [
-    22,
     30,
     28,
     27,
@@ -177,6 +175,7 @@
     17
   ],
   "used_content_hashes": [
-    "32621dd8bf346d4c"
+    "32621dd8bf346d4c",
+    "9cd09b82f27e88e0"
   ]
 }
