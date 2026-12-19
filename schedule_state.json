@@ -17,11 +17,11 @@
     "My love",
     "2 AM Thoughts",
     "The scariest part about healing is realizing...",
-    "You \u2661"
+    "You \u2661",
+    "My safe place"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_felt_piano_66_2",
     "Em-C-G-D_warm_strings_66_4",
     "Fmaj-G-Em-Am_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_84_0",
@@ -50,15 +50,11 @@
     "Am-F-C-G_felt_piano_66_-2",
     "Fmaj-G-Em-Am_warm_strings_66_-2",
     "Em-C-G-D_warm_strings_72_0",
-    "Am-F-C-G_rhodes_bell_84_0"
+    "Am-F-C-G_rhodes_bell_84_0",
+    "Em-C-G-D_warm_strings_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "romantic",
-      "cover": "Two hearts, one sky"
-    },
     {
       "format": "collage_grid",
       "emotion": "love",
@@ -113,10 +109,14 @@
       "format": "storybook_duet",
       "emotion": "missing",
       "cover": "To my love far away"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "loyalty",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Send this to the person you're thinking of.",
     "Send this without saying a word.",
     "Send this to the person who came to mind.",
     "The song playing in my head when I think of you.",
@@ -127,12 +127,56 @@
     "3 AM Notes app honesty.",
     "Wait for the second half.",
     "Send this to your forever person.",
-    "Distance means nothing when someone means everything."
+    "Distance means nothing when someone means everything.",
+    "Wait until the last message."
   ],
-  "last_emotion": "missing",
-  "last_format": "storybook_duet",
+  "last_emotion": "loyalty",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "collage_grid"
+  ],
+  "scenario_bag": [
+    22,
+    30,
+    28,
+    27,
+    29,
+    2,
+    18,
+    13,
+    8,
+    11,
+    10,
+    0,
+    21,
+    16,
+    39,
+    6,
+    24,
+    7,
+    15,
+    19,
+    20,
+    26,
+    31,
+    12,
+    25,
+    5,
+    37,
+    23,
+    32,
+    3,
+    14,
+    36,
+    33,
+    34,
+    1,
+    35,
+    4,
+    38,
+    17
+  ],
+  "used_content_hashes": [
+    "32621dd8bf346d4c"
   ]
 }
