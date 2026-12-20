@@ -19,12 +19,11 @@
     "The scariest part about healing is realizing...",
     "You \u2661",
     "My safe place",
-    "Even the quiet days feel better with you\nPeace beats chaos every single time."
+    "Even the quiet days feel better with you\nPeace beats chaos every single time.",
+    "Dear heart"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_warm_strings_66_4",
-    "Fmaj-G-Em-Am_rhodes_bell_84_0",
     "Am-F-C-G_felt_piano_84_-2",
     "Em-C-G-D_felt_piano_66_-2",
     "Dm-Bb-F-C_felt_piano_66_2",
@@ -53,15 +52,11 @@
     "Am-F-C-G_rhodes_bell_84_0",
     "Em-C-G-D_warm_strings_66_2",
     "Em-C-G-D_warm_strings_72_-2",
-    "ea7b3556-5cd7-4879-8eb7-bd4df2947121"
+    "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
+    "Em-C-G-D_felt_piano_84_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "romantic",
-      "cover": "Still Choosing You"
-    },
     {
       "format": "handwritten_note",
       "emotion": "healing",
@@ -116,10 +111,14 @@
       "format": "polaroid_velvet",
       "emotion": "heartbreak",
       "cover": "Hey you"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "heartbreak",
+      "cover": "Dear heart"
     }
   ],
   "hook_variations_used": [
-    "The song playing in my head when I think of you.",
     "Send this when words feel too heavy.",
     "The 2 AM text you never sent...",
     "Some goodnights deserve a second try.",
@@ -130,12 +129,12 @@
     "Distance means nothing when someone means everything.",
     "Wait until the last message.",
     "This is how love should actually feel.",
-    "Real love looks like this."
+    "Real love looks like this.",
+    "For every couple separated by distance."
   ],
   "last_emotion": "heartbreak",
-  "last_format": "polaroid_velvet",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "handwritten_note",
     "spotify_lyric_card",
     "cinematic_split_pov",
@@ -144,7 +143,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    28,
     27,
     29,
     2,
@@ -185,6 +183,7 @@
   "used_content_hashes": [
     "32621dd8bf346d4c",
     "9cd09b82f27e88e0",
-    "641377e102f6608d"
+    "641377e102f6608d",
+    "d264c4b8ad02bd22"
   ]
 }
