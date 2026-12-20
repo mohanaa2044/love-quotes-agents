@@ -21,13 +21,11 @@
     "My safe place",
     "Even the quiet days feel better with you\nPeace beats chaos every single time.",
     "Dear heart",
-    "For you tonight"
+    "For you tonight",
+    "Your effort was never wasted on the right heart..."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_84_-2",
-    "Em-C-G-D_felt_piano_66_-2",
-    "Dm-Bb-F-C_felt_piano_66_2",
     "Dm-Bb-F-C_felt_piano_66_-2",
     "Dm-Bb-F-C_felt_piano_72_4",
     "Am-F-C-G_rhodes_bell_72_2",
@@ -56,15 +54,11 @@
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "Em-C-G-D_felt_piano_84_2",
     "19bf488a-63d2-4cba-a97a-2e47230ba49f",
-    "44f9b661-2cb1-4dbb-979b-57e3aa9adee1"
+    "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
+    "Em-C-G-D_rhodes_bell_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "missing",
-      "cover": "My love"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "romantic",
@@ -119,10 +113,14 @@
       "format": "spotify_lyric_card",
       "emotion": "heartbreak",
       "cover": "For you tonight"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "romantic",
+      "cover": "Your effort was never wasted on the right heart..."
     }
   ],
   "hook_variations_used": [
-    "Some goodnights deserve a second try.",
     "Play this when you miss me.",
     "3 AM Notes app honesty.",
     "Wait for the second half.",
@@ -133,18 +131,17 @@
     "Real love looks like this.",
     "For every couple separated by distance.",
     "Read this if you're overthinking tonight.",
-    "Send this to your favorite person."
+    "Send this to your favorite person.",
+    "Send this to the person who came to mind."
   ],
-  "last_emotion": "heartbreak",
-  "last_format": "spotify_lyric_card",
+  "last_emotion": "romantic",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "notes_app_confession",
     "imessage_confession",
     "collage_grid"
   ],
   "scenario_bag": [
-    2,
     18,
     13,
     8,
@@ -185,6 +182,7 @@
     "641377e102f6608d",
     "d264c4b8ad02bd22",
     "60ffc6b8ede86479",
-    "45157e4e7c765b41"
+    "45157e4e7c765b41",
+    "b1ba948fcb5dc77f"
   ]
 }
