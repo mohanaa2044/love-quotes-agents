@@ -20,7 +20,8 @@
     "You \u2661",
     "My safe place",
     "Even the quiet days feel better with you\nPeace beats chaos every single time.",
-    "Dear heart"
+    "Dear heart",
+    "For you tonight"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
@@ -53,15 +54,11 @@
     "Em-C-G-D_warm_strings_66_2",
     "Em-C-G-D_warm_strings_72_-2",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
-    "Em-C-G-D_felt_piano_84_2"
+    "Em-C-G-D_felt_piano_84_2",
+    "19bf488a-63d2-4cba-a97a-2e47230ba49f"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "healing",
-      "cover": "Hey you"
-    },
     {
       "format": "imessage_confession",
       "emotion": "missing",
@@ -116,10 +113,14 @@
       "format": "storybook_duet",
       "emotion": "heartbreak",
       "cover": "Dear heart"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "heartbreak",
+      "cover": "For you tonight"
     }
   ],
   "hook_variations_used": [
-    "Send this when words feel too heavy.",
     "The 2 AM text you never sent...",
     "Some goodnights deserve a second try.",
     "Play this when you miss me.",
@@ -130,12 +131,12 @@
     "Wait until the last message.",
     "This is how love should actually feel.",
     "Real love looks like this.",
-    "For every couple separated by distance."
+    "For every couple separated by distance.",
+    "Read this if you're overthinking tonight."
   ],
   "last_emotion": "heartbreak",
-  "last_format": "storybook_duet",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "spotify_lyric_card",
     "cinematic_split_pov",
     "notes_app_confession",
@@ -143,7 +144,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    27,
     29,
     2,
     18,
@@ -184,6 +184,7 @@
     "32621dd8bf346d4c",
     "9cd09b82f27e88e0",
     "641377e102f6608d",
-    "d264c4b8ad02bd22"
+    "d264c4b8ad02bd22",
+    "60ffc6b8ede86479"
   ]
 }
