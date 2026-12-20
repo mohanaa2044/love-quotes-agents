@@ -55,15 +55,11 @@
     "Em-C-G-D_warm_strings_72_-2",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "Em-C-G-D_felt_piano_84_2",
-    "19bf488a-63d2-4cba-a97a-2e47230ba49f"
+    "19bf488a-63d2-4cba-a97a-2e47230ba49f",
+    "44f9b661-2cb1-4dbb-979b-57e3aa9adee1"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "missing",
-      "cover": "You \u2661"
-    },
     {
       "format": "handwritten_note",
       "emotion": "missing",
@@ -118,10 +114,14 @@
       "format": "handwritten_note",
       "emotion": "heartbreak",
       "cover": "For you tonight"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "heartbreak",
+      "cover": "For you tonight"
     }
   ],
   "hook_variations_used": [
-    "The 2 AM text you never sent...",
     "Some goodnights deserve a second try.",
     "Play this when you miss me.",
     "3 AM Notes app honesty.",
@@ -132,19 +132,18 @@
     "This is how love should actually feel.",
     "Real love looks like this.",
     "For every couple separated by distance.",
-    "Read this if you're overthinking tonight."
+    "Read this if you're overthinking tonight.",
+    "Send this to your favorite person."
   ],
   "last_emotion": "heartbreak",
-  "last_format": "handwritten_note",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "cinematic_split_pov",
     "notes_app_confession",
     "imessage_confession",
     "collage_grid"
   ],
   "scenario_bag": [
-    29,
     2,
     18,
     13,
@@ -185,6 +184,7 @@
     "9cd09b82f27e88e0",
     "641377e102f6608d",
     "d264c4b8ad02bd22",
-    "60ffc6b8ede86479"
+    "60ffc6b8ede86479",
+    "45157e4e7c765b41"
   ]
 }
