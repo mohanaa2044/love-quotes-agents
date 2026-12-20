@@ -52,15 +52,11 @@
     "Em-C-G-D_warm_strings_72_0",
     "Am-F-C-G_rhodes_bell_84_0",
     "Em-C-G-D_warm_strings_66_2",
-    "Em-C-G-D_warm_strings_72_-2"
+    "Em-C-G-D_warm_strings_72_-2",
+    "ea7b3556-5cd7-4879-8eb7-bd4df2947121"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "healing",
-      "cover": "The scariest part about healing is realizing..."
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "romantic",
@@ -115,10 +111,14 @@
       "format": "collage_grid",
       "emotion": "healing",
       "cover": "Even the quiet days feel better with you\nPeace beats chaos every single time."
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "heartbreak",
+      "cover": "Hey you"
     }
   ],
   "hook_variations_used": [
-    "Send this to the person who came to mind.",
     "The song playing in my head when I think of you.",
     "Send this when words feel too heavy.",
     "The 2 AM text you never sent...",
@@ -129,13 +129,21 @@
     "Send this to your forever person.",
     "Distance means nothing when someone means everything.",
     "Wait until the last message.",
-    "This is how love should actually feel."
+    "This is how love should actually feel.",
+    "Real love looks like this."
   ],
-  "last_emotion": "healing",
-  "last_format": "collage_grid",
-  "template_bag": [],
+  "last_emotion": "heartbreak",
+  "last_format": "polaroid_velvet",
+  "template_bag": [
+    "storybook_duet",
+    "handwritten_note",
+    "spotify_lyric_card",
+    "cinematic_split_pov",
+    "notes_app_confession",
+    "imessage_confession",
+    "collage_grid"
+  ],
   "scenario_bag": [
-    30,
     28,
     27,
     29,
@@ -176,6 +184,7 @@
   ],
   "used_content_hashes": [
     "32621dd8bf346d4c",
-    "9cd09b82f27e88e0"
+    "9cd09b82f27e88e0",
+    "641377e102f6608d"
   ]
 }
