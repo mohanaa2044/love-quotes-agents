@@ -29,7 +29,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_0",
     "Dm-Bb-F-C_felt_piano_84_2",
     "Dm-Bb-F-C_rhodes_bell_72_2",
@@ -58,15 +57,11 @@
     "Dm-Bb-F-C_warm_strings_78_0",
     "Dm-Bb-F-C_felt_piano_84_4",
     "Dm-Bb-F-C_rhodes_bell_72_4",
-    "Em-C-G-D_rhodes_bell_66_2"
+    "Em-C-G-D_rhodes_bell_66_2",
+    "Em-C-G-D_rhodes_bell_78_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "loyalty",
-      "cover": "My safe place"
-    },
     {
       "format": "collage_grid",
       "emotion": "healing",
@@ -121,10 +116,14 @@
       "format": "cinematic_split_pov",
       "emotion": "loyalty",
       "cover": "You don't have to earn basic kindness..."
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "romantic",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Wait until the last message.",
     "This is how love should actually feel.",
     "Real love looks like this.",
     "For every couple separated by distance.",
@@ -135,12 +134,12 @@
     "The 2 AM text you never sent...",
     "Save this for the right person.",
     "Send this instead of staying silent.",
-    "Wait for the second half."
+    "Wait for the second half.",
+    "Play this when you miss me."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "romantic",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "collage_grid",
     "polaroid_velvet",
     "notes_app_confession",
@@ -148,7 +147,6 @@
     "storybook_duet"
   ],
   "scenario_bag": [
-    0,
     21,
     16,
     39,
@@ -189,6 +187,7 @@
     "ed368abf5096dd13",
     "94c73d5c1096b8f5",
     "b7d714b2b03da9d8",
-    "d3a145c6387eb992"
+    "d3a145c6387eb992",
+    "13bd5f46204134aa"
   ]
 }
