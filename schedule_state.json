@@ -27,7 +27,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_72_4",
     "Am-F-C-G_rhodes_bell_72_2",
     "Fmaj-G-Em-Am_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_2",
@@ -56,15 +55,11 @@
     "19bf488a-63d2-4cba-a97a-2e47230ba49f",
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
     "Em-C-G-D_rhodes_bell_72_4",
-    "Dm-Bb-F-C_felt_piano_78_2"
+    "Dm-Bb-F-C_felt_piano_78_2",
+    "Dm-Bb-F-C_warm_strings_78_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "healing",
-      "cover": "Things I finally stopped begging for"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "healing",
@@ -119,10 +114,14 @@
       "format": "notes_app_confession",
       "emotion": "missing",
       "cover": "Whenever the world gets too loud, come back to these words"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "loyalty",
+      "cover": "For you tonight"
     }
   ],
   "hook_variations_used": [
-    "3 AM Notes app honesty.",
     "Wait for the second half.",
     "Send this to your forever person.",
     "Distance means nothing when someone means everything.",
@@ -133,16 +132,15 @@
     "Read this if you're overthinking tonight.",
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
-    "Save this for the nights your mind gets loud."
+    "Save this for the nights your mind gets loud.",
+    "The 2 AM text you never sent..."
   ],
-  "last_emotion": "missing",
-  "last_format": "notes_app_confession",
+  "last_emotion": "loyalty",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "collage_grid"
   ],
   "scenario_bag": [
-    13,
     8,
     11,
     10,
@@ -183,6 +181,7 @@
     "60ffc6b8ede86479",
     "45157e4e7c765b41",
     "b1ba948fcb5dc77f",
-    "1e764d78f912d889"
+    "1e764d78f912d889",
+    "ed368abf5096dd13"
   ]
 }
