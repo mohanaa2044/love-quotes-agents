@@ -28,7 +28,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_2",
     "Am-F-C-G_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_0",
@@ -57,15 +56,11 @@
     "Em-C-G-D_rhodes_bell_72_4",
     "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_warm_strings_78_0",
-    "Dm-Bb-F-C_felt_piano_84_4"
+    "Dm-Bb-F-C_felt_piano_84_4",
+    "Dm-Bb-F-C_rhodes_bell_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "romantic",
-      "cover": "My forever love"
-    },
     {
       "format": "storybook_duet",
       "emotion": "missing",
@@ -120,10 +115,14 @@
       "format": "collage_grid",
       "emotion": "loyalty",
       "cover": "Even the quiet days feel better with you\nYou make ordinary evenings feel rare."
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "loyalty",
+      "cover": "For you tonight"
     }
   ],
   "hook_variations_used": [
-    "Send this to your forever person.",
     "Distance means nothing when someone means everything.",
     "Wait until the last message.",
     "This is how love should actually feel.",
@@ -134,13 +133,21 @@
     "Send this to the person who came to mind.",
     "Save this for the nights your mind gets loud.",
     "The 2 AM text you never sent...",
-    "Save this for the right person."
+    "Save this for the right person.",
+    "Send this instead of staying silent."
   ],
   "last_emotion": "loyalty",
-  "last_format": "collage_grid",
-  "template_bag": [],
+  "last_format": "imessage_confession",
+  "template_bag": [
+    "cinematic_split_pov",
+    "spotify_lyric_card",
+    "collage_grid",
+    "polaroid_velvet",
+    "notes_app_confession",
+    "handwritten_note",
+    "storybook_duet"
+  ],
   "scenario_bag": [
-    11,
     10,
     0,
     21,
@@ -181,6 +188,7 @@
     "b1ba948fcb5dc77f",
     "1e764d78f912d889",
     "ed368abf5096dd13",
-    "94c73d5c1096b8f5"
+    "94c73d5c1096b8f5",
+    "b7d714b2b03da9d8"
   ]
 }
