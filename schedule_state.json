@@ -23,11 +23,11 @@
     "Dear heart",
     "For you tonight",
     "Your effort was never wasted on the right heart...",
-    "Whenever the world gets too loud, come back to these words"
+    "Whenever the world gets too loud, come back to these words",
+    "Even the quiet days feel better with you\nYou make ordinary evenings feel rare."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_72_2",
     "Fmaj-G-Em-Am_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_2",
     "Am-F-C-G_warm_strings_72_-2",
@@ -56,15 +56,11 @@
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
     "Em-C-G-D_rhodes_bell_72_4",
     "Dm-Bb-F-C_felt_piano_78_2",
-    "Dm-Bb-F-C_warm_strings_78_0"
+    "Dm-Bb-F-C_warm_strings_78_0",
+    "Dm-Bb-F-C_felt_piano_84_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "healing",
-      "cover": "The scariest part about healing is realizing..."
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "romantic",
@@ -119,10 +115,14 @@
       "format": "imessage_confession",
       "emotion": "loyalty",
       "cover": "For you tonight"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "loyalty",
+      "cover": "Even the quiet days feel better with you\nYou make ordinary evenings feel rare."
     }
   ],
   "hook_variations_used": [
-    "Wait for the second half.",
     "Send this to your forever person.",
     "Distance means nothing when someone means everything.",
     "Wait until the last message.",
@@ -133,15 +133,13 @@
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
     "Save this for the nights your mind gets loud.",
-    "The 2 AM text you never sent..."
+    "The 2 AM text you never sent...",
+    "Save this for the right person."
   ],
   "last_emotion": "loyalty",
-  "last_format": "imessage_confession",
-  "template_bag": [
-    "collage_grid"
-  ],
+  "last_format": "collage_grid",
+  "template_bag": [],
   "scenario_bag": [
-    8,
     11,
     10,
     0,
@@ -182,6 +180,7 @@
     "45157e4e7c765b41",
     "b1ba948fcb5dc77f",
     "1e764d78f912d889",
-    "ed368abf5096dd13"
+    "ed368abf5096dd13",
+    "94c73d5c1096b8f5"
   ]
 }
