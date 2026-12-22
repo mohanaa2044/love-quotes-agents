@@ -28,11 +28,11 @@
     "You don't have to earn basic kindness...",
     "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare.",
     "If our last moment felt a little rushed, here's what I really meant",
-    "To my favorite person"
+    "To my favorite person",
+    "To my calm"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_78_-2",
     "Am-F-C-G_warm_strings_84_4",
     "Am-F-C-G_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_72_4",
@@ -61,15 +61,11 @@
     "Fmaj-G-Em-Am_felt_piano_66_0",
     "Dm-Bb-F-C_felt_piano_84_-2",
     "Am-F-C-G_warm_strings_84_0",
-    "Am-F-C-G_felt_piano_72_2"
+    "Am-F-C-G_felt_piano_72_2",
+    "Fmaj-G-Em-Am_warm_strings_78_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "missing",
-      "cover": "Whenever the world gets too loud, come back to these words"
-    },
     {
       "format": "imessage_confession",
       "emotion": "loyalty",
@@ -124,10 +120,14 @@
       "format": "imessage_confession",
       "emotion": "romantic",
       "cover": "My safe place"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "missing",
+      "cover": "To my calm"
     }
   ],
   "hook_variations_used": [
-    "Save this for the nights your mind gets loud.",
     "The 2 AM text you never sent...",
     "Save this for the right person.",
     "Send this instead of staying silent.",
@@ -138,12 +138,12 @@
     "3 AM Notes app honesty.",
     "Some goodnights deserve a second try.",
     "For every couple separated by distance.",
-    "Wait until the last message."
+    "Wait until the last message.",
+    "Distance means nothing when someone means everything."
   ],
-  "last_emotion": "romantic",
-  "last_format": "imessage_confession",
+  "last_emotion": "missing",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "cinematic_split_pov",
     "handwritten_note",
     "notes_app_confession",
@@ -152,7 +152,6 @@
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    15,
     19,
     20,
     26,
@@ -193,6 +192,7 @@
     "5deb2db612e28c39",
     "b0bf93f9a80884e8",
     "f003f11acb755e90",
-    "215103c68e2ab5ba"
+    "215103c68e2ab5ba",
+    "d0277a3f123f9d63"
   ]
 }
