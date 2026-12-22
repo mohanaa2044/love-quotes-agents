@@ -27,11 +27,11 @@
     "Even the quiet days feel better with you\nYou make ordinary evenings feel rare.",
     "You don't have to earn basic kindness...",
     "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare.",
-    "If our last moment felt a little rushed, here's what I really meant"
+    "If our last moment felt a little rushed, here's what I really meant",
+    "To my favorite person"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_rhodes_bell_84_0",
     "Fmaj-G-Em-Am_felt_piano_78_-2",
     "Fmaj-G-Em-Am_warm_strings_66_0",
     "Am-F-C-G_felt_piano_78_-2",
@@ -60,15 +60,11 @@
     "Em-C-G-D_rhodes_bell_78_2",
     "Am-F-C-G_warm_strings_66_0",
     "Dm-Bb-F-C_warm_strings_72_4",
-    "Fmaj-G-Em-Am_felt_piano_66_0"
+    "Fmaj-G-Em-Am_felt_piano_66_0",
+    "Dm-Bb-F-C_felt_piano_84_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "heartbreak",
-      "cover": "For you tonight"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "heartbreak",
@@ -123,10 +119,14 @@
       "format": "notes_app_confession",
       "emotion": "love",
       "cover": "If our last moment felt a little rushed, here's what I really meant"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "romantic",
+      "cover": "To my favorite person"
     }
   ],
   "hook_variations_used": [
-    "Read this if you're overthinking tonight.",
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
     "Save this for the nights your mind gets loud.",
@@ -137,16 +137,15 @@
     "Play this when you miss me.",
     "Send this without saying a word.",
     "Wait until you read the P.S. at the end.",
-    "3 AM Notes app honesty."
+    "3 AM Notes app honesty.",
+    "Some goodnights deserve a second try."
   ],
-  "last_emotion": "love",
-  "last_format": "notes_app_confession",
+  "last_emotion": "romantic",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "storybook_duet"
   ],
   "scenario_bag": [
-    6,
     24,
     7,
     15,
@@ -187,6 +186,7 @@
     "13bd5f46204134aa",
     "e4c40cdfccf4ba8a",
     "c599ce49b51b9eb4",
-    "5deb2db612e28c39"
+    "5deb2db612e28c39",
+    "b0bf93f9a80884e8"
   ]
 }
