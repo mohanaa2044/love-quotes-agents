@@ -30,7 +30,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_84_2",
     "Dm-Bb-F-C_rhodes_bell_72_2",
     "Em-C-G-D_rhodes_bell_84_0",
     "Fmaj-G-Em-Am_felt_piano_78_-2",
@@ -59,15 +58,11 @@
     "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_2",
     "Em-C-G-D_rhodes_bell_78_2",
-    "Am-F-C-G_warm_strings_66_0"
+    "Am-F-C-G_warm_strings_66_0",
+    "Dm-Bb-F-C_warm_strings_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "heartbreak",
-      "cover": "Hey you"
-    },
     {
       "format": "storybook_duet",
       "emotion": "heartbreak",
@@ -122,10 +117,14 @@
       "format": "collage_grid",
       "emotion": "healing",
       "cover": "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare."
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "missing",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Real love looks like this.",
     "For every couple separated by distance.",
     "Read this if you're overthinking tonight.",
     "Send this to your favorite person.",
@@ -136,18 +135,17 @@
     "Send this instead of staying silent.",
     "Wait for the second half.",
     "Play this when you miss me.",
-    "Send this without saying a word."
+    "Send this without saying a word.",
+    "Wait until you read the P.S. at the end."
   ],
-  "last_emotion": "healing",
-  "last_format": "collage_grid",
+  "last_emotion": "missing",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "notes_app_confession",
     "handwritten_note",
     "storybook_duet"
   ],
   "scenario_bag": [
-    16,
     39,
     6,
     24,
@@ -188,6 +186,7 @@
     "b7d714b2b03da9d8",
     "d3a145c6387eb992",
     "13bd5f46204134aa",
-    "e4c40cdfccf4ba8a"
+    "e4c40cdfccf4ba8a",
+    "c599ce49b51b9eb4"
   ]
 }
