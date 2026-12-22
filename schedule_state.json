@@ -26,11 +26,11 @@
     "Whenever the world gets too loud, come back to these words",
     "Even the quiet days feel better with you\nYou make ordinary evenings feel rare.",
     "You don't have to earn basic kindness...",
-    "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare."
+    "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare.",
+    "If our last moment felt a little rushed, here's what I really meant"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_72_2",
     "Em-C-G-D_rhodes_bell_84_0",
     "Fmaj-G-Em-Am_felt_piano_78_-2",
     "Fmaj-G-Em-Am_warm_strings_66_0",
@@ -59,15 +59,11 @@
     "Em-C-G-D_rhodes_bell_66_2",
     "Em-C-G-D_rhodes_bell_78_2",
     "Am-F-C-G_warm_strings_66_0",
-    "Dm-Bb-F-C_warm_strings_72_4"
+    "Dm-Bb-F-C_warm_strings_72_4",
+    "Fmaj-G-Em-Am_felt_piano_66_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "heartbreak",
-      "cover": "Dear heart"
-    },
     {
       "format": "handwritten_note",
       "emotion": "heartbreak",
@@ -122,10 +118,14 @@
       "format": "polaroid_velvet",
       "emotion": "missing",
       "cover": "My safe place"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "love",
+      "cover": "If our last moment felt a little rushed, here's what I really meant"
     }
   ],
   "hook_variations_used": [
-    "For every couple separated by distance.",
     "Read this if you're overthinking tonight.",
     "Send this to your favorite person.",
     "Send this to the person who came to mind.",
@@ -136,17 +136,16 @@
     "Wait for the second half.",
     "Play this when you miss me.",
     "Send this without saying a word.",
-    "Wait until you read the P.S. at the end."
+    "Wait until you read the P.S. at the end.",
+    "3 AM Notes app honesty."
   ],
-  "last_emotion": "missing",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "love",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "handwritten_note",
     "storybook_duet"
   ],
   "scenario_bag": [
-    39,
     6,
     24,
     7,
@@ -187,6 +186,7 @@
     "d3a145c6387eb992",
     "13bd5f46204134aa",
     "e4c40cdfccf4ba8a",
-    "c599ce49b51b9eb4"
+    "c599ce49b51b9eb4",
+    "5deb2db612e28c39"
   ]
 }
