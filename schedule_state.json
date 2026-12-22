@@ -32,7 +32,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_warm_strings_66_0",
     "Am-F-C-G_felt_piano_78_-2",
     "Am-F-C-G_warm_strings_84_4",
     "Am-F-C-G_warm_strings_66_4",
@@ -61,15 +60,11 @@
     "Dm-Bb-F-C_warm_strings_72_4",
     "Fmaj-G-Em-Am_felt_piano_66_0",
     "Dm-Bb-F-C_felt_piano_84_-2",
-    "Am-F-C-G_warm_strings_84_0"
+    "Am-F-C-G_warm_strings_84_0",
+    "Am-F-C-G_felt_piano_72_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "romantic",
-      "cover": "Your effort was never wasted on the right heart..."
-    },
     {
       "format": "notes_app_confession",
       "emotion": "missing",
@@ -124,10 +119,14 @@
       "format": "storybook_duet",
       "emotion": "healing",
       "cover": "My love"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "romantic",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Send this to the person who came to mind.",
     "Save this for the nights your mind gets loud.",
     "The 2 AM text you never sent...",
     "Save this for the right person.",
@@ -138,13 +137,21 @@
     "Wait until you read the P.S. at the end.",
     "3 AM Notes app honesty.",
     "Some goodnights deserve a second try.",
-    "For every couple separated by distance."
+    "For every couple separated by distance.",
+    "Wait until the last message."
   ],
-  "last_emotion": "healing",
-  "last_format": "storybook_duet",
-  "template_bag": [],
+  "last_emotion": "romantic",
+  "last_format": "imessage_confession",
+  "template_bag": [
+    "storybook_duet",
+    "cinematic_split_pov",
+    "handwritten_note",
+    "notes_app_confession",
+    "collage_grid",
+    "spotify_lyric_card",
+    "polaroid_velvet"
+  ],
   "scenario_bag": [
-    7,
     15,
     19,
     20,
@@ -185,6 +192,7 @@
     "c599ce49b51b9eb4",
     "5deb2db612e28c39",
     "b0bf93f9a80884e8",
-    "f003f11acb755e90"
+    "f003f11acb755e90",
+    "215103c68e2ab5ba"
   ]
 }
