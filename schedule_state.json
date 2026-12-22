@@ -32,7 +32,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_felt_piano_78_-2",
     "Fmaj-G-Em-Am_warm_strings_66_0",
     "Am-F-C-G_felt_piano_78_-2",
     "Am-F-C-G_warm_strings_84_4",
@@ -61,15 +60,11 @@
     "Am-F-C-G_warm_strings_66_0",
     "Dm-Bb-F-C_warm_strings_72_4",
     "Fmaj-G-Em-Am_felt_piano_66_0",
-    "Dm-Bb-F-C_felt_piano_84_-2"
+    "Dm-Bb-F-C_felt_piano_84_-2",
+    "Am-F-C-G_warm_strings_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "heartbreak",
-      "cover": "For you tonight"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "romantic",
@@ -124,10 +119,14 @@
       "format": "handwritten_note",
       "emotion": "romantic",
       "cover": "To my favorite person"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "healing",
+      "cover": "My love"
     }
   ],
   "hook_variations_used": [
-    "Send this to your favorite person.",
     "Send this to the person who came to mind.",
     "Save this for the nights your mind gets loud.",
     "The 2 AM text you never sent...",
@@ -138,15 +137,13 @@
     "Send this without saying a word.",
     "Wait until you read the P.S. at the end.",
     "3 AM Notes app honesty.",
-    "Some goodnights deserve a second try."
+    "Some goodnights deserve a second try.",
+    "For every couple separated by distance."
   ],
-  "last_emotion": "romantic",
-  "last_format": "handwritten_note",
-  "template_bag": [
-    "storybook_duet"
-  ],
+  "last_emotion": "healing",
+  "last_format": "storybook_duet",
+  "template_bag": [],
   "scenario_bag": [
-    24,
     7,
     15,
     19,
@@ -187,6 +184,7 @@
     "e4c40cdfccf4ba8a",
     "c599ce49b51b9eb4",
     "5deb2db612e28c39",
-    "b0bf93f9a80884e8"
+    "b0bf93f9a80884e8",
+    "f003f11acb755e90"
   ]
 }
