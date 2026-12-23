@@ -33,7 +33,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_warm_strings_84_4",
     "Am-F-C-G_warm_strings_66_4",
     "Fmaj-G-Em-Am_rhodes_bell_72_4",
     "Am-F-C-G_rhodes_bell_66_2",
@@ -62,15 +61,11 @@
     "Dm-Bb-F-C_felt_piano_84_-2",
     "Am-F-C-G_warm_strings_84_0",
     "Am-F-C-G_felt_piano_72_2",
-    "Fmaj-G-Em-Am_warm_strings_78_0"
+    "Fmaj-G-Em-Am_warm_strings_78_0",
+    "Am-F-C-G_felt_piano_78_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "loyalty",
-      "cover": "For you tonight"
-    },
     {
       "format": "collage_grid",
       "emotion": "loyalty",
@@ -125,10 +120,14 @@
       "format": "storybook_duet",
       "emotion": "missing",
       "cover": "To my calm"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "missing",
+      "cover": "Your effort was never wasted on the right heart..."
     }
   ],
   "hook_variations_used": [
-    "The 2 AM text you never sent...",
     "Save this for the right person.",
     "Send this instead of staying silent.",
     "Wait for the second half.",
@@ -139,12 +138,12 @@
     "Some goodnights deserve a second try.",
     "For every couple separated by distance.",
     "Wait until the last message.",
-    "Distance means nothing when someone means everything."
+    "Distance means nothing when someone means everything.",
+    "Send this to the person who came to mind."
   ],
   "last_emotion": "missing",
-  "last_format": "storybook_duet",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "handwritten_note",
     "notes_app_confession",
     "collage_grid",
@@ -152,7 +151,6 @@
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    19,
     20,
     26,
     31,
@@ -193,6 +191,7 @@
     "b0bf93f9a80884e8",
     "f003f11acb755e90",
     "215103c68e2ab5ba",
-    "d0277a3f123f9d63"
+    "d0277a3f123f9d63",
+    "2ca5a719eb33f90f"
   ]
 }
