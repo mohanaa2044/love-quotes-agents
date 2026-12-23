@@ -34,7 +34,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_felt_piano_78_-2",
     "Am-F-C-G_felt_piano_66_-2",
     "Fmaj-G-Em-Am_warm_strings_66_-2",
     "Em-C-G-D_warm_strings_72_0",
@@ -63,15 +62,11 @@
     "Em-C-G-D_felt_piano_66_2",
     "Dm-Bb-F-C_warm_strings_66_2",
     "Em-C-G-D_rhodes_bell_72_2",
-    "Fmaj-G-Em-Am_rhodes_bell_84_-2"
+    "Fmaj-G-Em-Am_rhodes_bell_84_-2",
+    "Dm-Bb-F-C_felt_piano_72_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "healing",
-      "cover": "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare."
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "missing",
@@ -126,10 +121,14 @@
       "format": "spotify_lyric_card",
       "emotion": "loyalty",
       "cover": "To my favorite person"
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "healing",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Send this without saying a word.",
     "Wait until you read the P.S. at the end.",
     "3 AM Notes app honesty.",
     "Some goodnights deserve a second try.",
@@ -140,15 +139,13 @@
     "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
     "Save this for the right person.",
-    "Send this to your favorite person."
+    "Send this to your favorite person.",
+    "Send this to your forever person."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "spotify_lyric_card",
-  "template_bag": [
-    "polaroid_velvet"
-  ],
+  "last_emotion": "healing",
+  "last_format": "polaroid_velvet",
+  "template_bag": [],
   "scenario_bag": [
-    25,
     5,
     37,
     23,
@@ -189,6 +186,7 @@
     "83a63d0407b6e88f",
     "3abccd43f86828d9",
     "8553661d7d3c146b",
-    "19420972bb50ca17"
+    "19420972bb50ca17",
+    "e007cc99642b528d"
   ]
 }
