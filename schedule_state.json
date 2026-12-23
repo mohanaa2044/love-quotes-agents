@@ -29,11 +29,11 @@
     "Your effort was never wasted on the right heart\nYou make ordinary evenings feel rare.",
     "If our last moment felt a little rushed, here's what I really meant",
     "To my favorite person",
-    "To my calm"
+    "To my calm",
+    "I'm still on your side, always\nYou were never asking for too much."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_66_2",
     "Am-F-C-G_rhodes_bell_78_4",
     "Em-C-G-D_felt_piano_78_-2",
     "Am-F-C-G_felt_piano_66_-2",
@@ -62,15 +62,11 @@
     "Fmaj-G-Em-Am_warm_strings_78_0",
     "Am-F-C-G_felt_piano_78_4",
     "Em-C-G-D_felt_piano_66_2",
-    "Dm-Bb-F-C_warm_strings_66_2"
+    "Dm-Bb-F-C_warm_strings_66_2",
+    "Em-C-G-D_rhodes_bell_72_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "loyalty",
-      "cover": "You don't have to earn basic kindness..."
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "romantic",
@@ -125,10 +121,14 @@
       "format": "notes_app_confession",
       "emotion": "healing",
       "cover": "If our last moment felt a little rushed, here's what I really meant"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "heartbreak",
+      "cover": "I'm still on your side, always\nYou were never asking for too much."
     }
   ],
   "hook_variations_used": [
-    "Wait for the second half.",
     "Play this when you miss me.",
     "Send this without saying a word.",
     "Wait until you read the P.S. at the end.",
@@ -139,17 +139,16 @@
     "Distance means nothing when someone means everything.",
     "Send this to the person who came to mind.",
     "Send this when words feel too heavy.",
-    "Save this for the nights your mind gets loud."
+    "Save this for the nights your mind gets loud.",
+    "Save this for the right person."
   ],
-  "last_emotion": "healing",
-  "last_format": "notes_app_confession",
+  "last_emotion": "heartbreak",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "spotify_lyric_card",
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    31,
     12,
     25,
     5,
@@ -190,6 +189,7 @@
     "d0277a3f123f9d63",
     "2ca5a719eb33f90f",
     "83a63d0407b6e88f",
-    "3abccd43f86828d9"
+    "3abccd43f86828d9",
+    "8553661d7d3c146b"
   ]
 }
