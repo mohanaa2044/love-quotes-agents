@@ -33,7 +33,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_rhodes_bell_72_4",
     "Am-F-C-G_rhodes_bell_66_2",
     "Am-F-C-G_rhodes_bell_78_4",
     "Em-C-G-D_felt_piano_78_-2",
@@ -62,15 +61,11 @@
     "Am-F-C-G_felt_piano_72_2",
     "Fmaj-G-Em-Am_warm_strings_78_0",
     "Am-F-C-G_felt_piano_78_4",
-    "Em-C-G-D_felt_piano_66_2"
+    "Em-C-G-D_felt_piano_66_2",
+    "Dm-Bb-F-C_warm_strings_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "loyalty",
-      "cover": "For you tonight"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "loyalty",
@@ -125,10 +120,14 @@
       "format": "handwritten_note",
       "emotion": "healing",
       "cover": "To my calm"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "healing",
+      "cover": "If our last moment felt a little rushed, here's what I really meant"
     }
   ],
   "hook_variations_used": [
-    "Send this instead of staying silent.",
     "Wait for the second half.",
     "Play this when you miss me.",
     "Send this without saying a word.",
@@ -139,18 +138,17 @@
     "Wait until the last message.",
     "Distance means nothing when someone means everything.",
     "Send this to the person who came to mind.",
-    "Send this when words feel too heavy."
+    "Send this when words feel too heavy.",
+    "Save this for the nights your mind gets loud."
   ],
   "last_emotion": "healing",
-  "last_format": "handwritten_note",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "collage_grid",
     "spotify_lyric_card",
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    26,
     31,
     12,
     25,
@@ -191,6 +189,7 @@
     "215103c68e2ab5ba",
     "d0277a3f123f9d63",
     "2ca5a719eb33f90f",
-    "83a63d0407b6e88f"
+    "83a63d0407b6e88f",
+    "3abccd43f86828d9"
   ]
 }
