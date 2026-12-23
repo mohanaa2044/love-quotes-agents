@@ -34,7 +34,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_78_4",
     "Em-C-G-D_felt_piano_78_-2",
     "Am-F-C-G_felt_piano_66_-2",
     "Fmaj-G-Em-Am_warm_strings_66_-2",
@@ -63,15 +62,11 @@
     "Am-F-C-G_felt_piano_78_4",
     "Em-C-G-D_felt_piano_66_2",
     "Dm-Bb-F-C_warm_strings_66_2",
-    "Em-C-G-D_rhodes_bell_72_2"
+    "Em-C-G-D_rhodes_bell_72_2",
+    "Fmaj-G-Em-Am_rhodes_bell_84_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "romantic",
-      "cover": "My safe place"
-    },
     {
       "format": "collage_grid",
       "emotion": "healing",
@@ -126,10 +121,14 @@
       "format": "collage_grid",
       "emotion": "heartbreak",
       "cover": "I'm still on your side, always\nYou were never asking for too much."
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "loyalty",
+      "cover": "To my favorite person"
     }
   ],
   "hook_variations_used": [
-    "Play this when you miss me.",
     "Send this without saying a word.",
     "Wait until you read the P.S. at the end.",
     "3 AM Notes app honesty.",
@@ -140,16 +139,15 @@
     "Send this to the person who came to mind.",
     "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
-    "Save this for the right person."
+    "Save this for the right person.",
+    "Send this to your favorite person."
   ],
-  "last_emotion": "heartbreak",
-  "last_format": "collage_grid",
+  "last_emotion": "loyalty",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    12,
     25,
     5,
     37,
@@ -190,6 +188,7 @@
     "2ca5a719eb33f90f",
     "83a63d0407b6e88f",
     "3abccd43f86828d9",
-    "8553661d7d3c146b"
+    "8553661d7d3c146b",
+    "19420972bb50ca17"
   ]
 }
