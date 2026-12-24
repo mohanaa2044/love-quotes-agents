@@ -37,7 +37,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_warm_strings_72_-2",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "Em-C-G-D_felt_piano_84_2",
     "19bf488a-63d2-4cba-a97a-2e47230ba49f",
@@ -66,15 +65,11 @@
     "Em-C-G-D_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_72_2",
     "Dm-Bb-F-C_felt_piano_78_4",
-    "Em-C-G-D_warm_strings_84_4"
+    "Em-C-G-D_warm_strings_84_4",
+    "Dm-Bb-F-C_rhodes_bell_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "missing",
-      "cover": "To my calm"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "missing",
@@ -129,10 +124,14 @@
       "format": "storybook_duet",
       "emotion": "romantic",
       "cover": "For you tonight"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "missing",
+      "cover": "To my calm"
     }
   ],
   "hook_variations_used": [
-    "Distance means nothing when someone means everything.",
     "Send this to the person who came to mind.",
     "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
@@ -143,17 +142,16 @@
     "This is how love should actually feel.",
     "Wait until you read the P.S. at the end.",
     "Read this twice before you sleep.",
-    "Send this to the person you're thinking of."
+    "Send this to the person you're thinking of.",
+    "Send this instead of staying silent."
   ],
-  "last_emotion": "romantic",
-  "last_format": "storybook_duet",
+  "last_emotion": "missing",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "spotify_lyric_card",
     "cinematic_split_pov"
   ],
   "scenario_bag": [
-    14,
     36,
     33,
     34,
@@ -194,6 +192,7 @@
     "b43605130f3ac8a0",
     "5a867ae4e21183fa",
     "a2a86b0165253963",
-    "8dde80aff67ee332"
+    "8dde80aff67ee332",
+    "c853640d3a7d6276"
   ]
 }
