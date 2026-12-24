@@ -30,11 +30,11 @@
     "If our last moment felt a little rushed, here's what I really meant",
     "To my favorite person",
     "To my calm",
-    "I'm still on your side, always\nYou were never asking for too much."
+    "I'm still on your side, always\nYou were never asking for too much.",
+    "I'm still on your side, always\nReal love never keeps you guessing."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_warm_strings_66_-2",
     "Em-C-G-D_warm_strings_72_0",
     "Am-F-C-G_rhodes_bell_84_0",
     "Em-C-G-D_warm_strings_66_2",
@@ -63,15 +63,11 @@
     "Em-C-G-D_rhodes_bell_72_2",
     "Fmaj-G-Em-Am_rhodes_bell_84_-2",
     "Dm-Bb-F-C_felt_piano_72_2",
-    "Em-C-G-D_warm_strings_78_4"
+    "Em-C-G-D_warm_strings_78_4",
+    "Em-C-G-D_rhodes_bell_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "love",
-      "cover": "If our last moment felt a little rushed, here's what I really meant"
-    },
     {
       "format": "handwritten_note",
       "emotion": "romantic",
@@ -126,10 +122,14 @@
       "format": "handwritten_note",
       "emotion": "romantic",
       "cover": "My safe place"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "I'm still on your side, always\nReal love never keeps you guessing."
     }
   ],
   "hook_variations_used": [
-    "3 AM Notes app honesty.",
     "Some goodnights deserve a second try.",
     "For every couple separated by distance.",
     "Wait until the last message.",
@@ -140,12 +140,12 @@
     "Save this for the right person.",
     "Send this to your favorite person.",
     "Send this to your forever person.",
-    "Read this if you're overthinking tonight."
+    "Read this if you're overthinking tonight.",
+    "This is how love should actually feel."
   ],
-  "last_emotion": "romantic",
-  "last_format": "handwritten_note",
+  "last_emotion": "love",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "polaroid_velvet",
     "notes_app_confession",
     "storybook_duet",
@@ -154,7 +154,6 @@
     "cinematic_split_pov"
   ],
   "scenario_bag": [
-    37,
     23,
     32,
     3,
@@ -195,6 +194,7 @@
     "8553661d7d3c146b",
     "19420972bb50ca17",
     "e007cc99642b528d",
-    "e5e762e9b553bf9d"
+    "e5e762e9b553bf9d",
+    "b43605130f3ac8a0"
   ]
 }
