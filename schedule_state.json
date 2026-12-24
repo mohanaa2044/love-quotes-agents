@@ -32,11 +32,11 @@
     "To my calm",
     "I'm still on your side, always\nYou were never asking for too much.",
     "I'm still on your side, always\nReal love never keeps you guessing.",
-    "To the one I keep choosing"
+    "To the one I keep choosing",
+    "Just a quiet reminder I wish someone told you sooner"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_84_0",
     "Em-C-G-D_warm_strings_66_2",
     "Em-C-G-D_warm_strings_72_-2",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
@@ -65,15 +65,11 @@
     "Dm-Bb-F-C_felt_piano_72_2",
     "Em-C-G-D_warm_strings_78_4",
     "Em-C-G-D_rhodes_bell_84_0",
-    "Am-F-C-G_rhodes_bell_72_2"
+    "Am-F-C-G_rhodes_bell_72_2",
+    "Dm-Bb-F-C_felt_piano_78_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "healing",
-      "cover": "My love"
-    },
     {
       "format": "imessage_confession",
       "emotion": "romantic",
@@ -128,10 +124,14 @@
       "format": "polaroid_velvet",
       "emotion": "healing",
       "cover": "To the one I keep choosing"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "love",
+      "cover": "Just a quiet reminder I wish someone told you sooner"
     }
   ],
   "hook_variations_used": [
-    "For every couple separated by distance.",
     "Wait until the last message.",
     "Distance means nothing when someone means everything.",
     "Send this to the person who came to mind.",
@@ -142,19 +142,18 @@
     "Send this to your forever person.",
     "Read this if you're overthinking tonight.",
     "This is how love should actually feel.",
-    "Wait until you read the P.S. at the end."
+    "Wait until you read the P.S. at the end.",
+    "Read this twice before you sleep."
   ],
-  "last_emotion": "healing",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "love",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "storybook_duet",
     "imessage_confession",
     "spotify_lyric_card",
     "cinematic_split_pov"
   ],
   "scenario_bag": [
-    32,
     3,
     14,
     36,
@@ -195,6 +194,7 @@
     "e007cc99642b528d",
     "e5e762e9b553bf9d",
     "b43605130f3ac8a0",
-    "5a867ae4e21183fa"
+    "5a867ae4e21183fa",
+    "a2a86b0165253963"
   ]
 }
