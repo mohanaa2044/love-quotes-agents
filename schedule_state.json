@@ -1,6 +1,6 @@
 {
   "start_date": "2027-03-06",
-  "festival_posted_date": "",
+  "festival_posted_date": "2026-12-25",
   "posted_titles": [
     "Dreams that feel too good\nto ever come true :)",
     "The little things only\nthe right person notices",
@@ -37,7 +37,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "Em-C-G-D_felt_piano_84_2",
     "19bf488a-63d2-4cba-a97a-2e47230ba49f",
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
@@ -66,7 +65,8 @@
     "Am-F-C-G_rhodes_bell_72_2",
     "Dm-Bb-F-C_felt_piano_78_4",
     "Em-C-G-D_warm_strings_84_4",
-    "Dm-Bb-F-C_rhodes_bell_66_2"
+    "Dm-Bb-F-C_rhodes_bell_66_2",
+    "Am-F-C-G_felt_piano_66_0"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -132,7 +132,6 @@
     }
   ],
   "hook_variations_used": [
-    "Send this to the person who came to mind.",
     "Send this when words feel too heavy.",
     "Save this for the nights your mind gets loud.",
     "Save this for the right person.",
@@ -143,7 +142,8 @@
     "Wait until you read the P.S. at the end.",
     "Read this twice before you sleep.",
     "Send this to the person you're thinking of.",
-    "Send this instead of staying silent."
+    "Send this instead of staying silent.",
+    "Real love looks like this."
   ],
   "last_emotion": "missing",
   "last_format": "imessage_confession",
