@@ -39,7 +39,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_warm_strings_78_0",
     "Dm-Bb-F-C_felt_piano_84_4",
     "Dm-Bb-F-C_rhodes_bell_72_4",
@@ -68,15 +67,11 @@
     "Am-F-C-G_rhodes_bell_78_4",
     "Dm-Bb-F-C_felt_piano_66_4",
     "Em-C-G-D_felt_piano_84_0",
-    "Am-F-C-G_felt_piano_66_-2"
+    "Am-F-C-G_felt_piano_66_-2",
+    "Dm-Bb-F-C_felt_piano_72_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "loyalty",
-      "cover": "To my favorite person"
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "healing",
@@ -131,10 +126,14 @@
       "format": "cinematic_split_pov",
       "emotion": "romantic",
       "cover": "You are allowed to rest tonight..."
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "love",
+      "cover": "To my favorite person"
     }
   ],
   "hook_variations_used": [
-    "Send this to your forever person.",
     "Read this if you're overthinking tonight.",
     "This is how love should actually feel.",
     "Wait until you read the P.S. at the end.",
@@ -145,12 +144,12 @@
     "The song playing in my head when I think of you.",
     "Send this to the person who came to mind.",
     "Wait until the last message.",
-    "Read this slowly."
+    "Read this slowly.",
+    "Wait until you read the P.S. at the end."
   ],
-  "last_emotion": "romantic",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "love",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "storybook_duet",
     "handwritten_note",
     "notes_app_confession",
@@ -158,7 +157,6 @@
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    35,
     4,
     38,
     17
@@ -199,6 +197,7 @@
     "93cae33a6f7ead49",
     "5f5d81bc91830f87",
     "98eaac274a14687b",
-    "2dbb2e19dd12e399"
+    "2dbb2e19dd12e399",
+    "8353d2beaaecbd3d"
   ]
 }
