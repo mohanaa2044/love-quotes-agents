@@ -33,11 +33,11 @@
     "I'm still on your side, always\nYou were never asking for too much.",
     "I'm still on your side, always\nReal love never keeps you guessing.",
     "To the one I keep choosing",
-    "Just a quiet reminder I wish someone told you sooner"
+    "Just a quiet reminder I wish someone told you sooner",
+    "Even the quiet days feel better with you..."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "19bf488a-63d2-4cba-a97a-2e47230ba49f",
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
     "Em-C-G-D_rhodes_bell_72_4",
     "Dm-Bb-F-C_felt_piano_78_2",
@@ -66,15 +66,11 @@
     "Em-C-G-D_warm_strings_84_4",
     "Dm-Bb-F-C_rhodes_bell_66_2",
     "Am-F-C-G_felt_piano_66_0",
-    "Am-F-C-G_rhodes_bell_78_4"
+    "Am-F-C-G_rhodes_bell_78_4",
+    "Dm-Bb-F-C_felt_piano_66_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "healing",
-      "cover": "To my calm"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "healing",
@@ -129,10 +125,14 @@
       "format": "spotify_lyric_card",
       "emotion": "love",
       "cover": "Dear heart"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "love",
+      "cover": "Even the quiet days feel better with you..."
     }
   ],
   "hook_variations_used": [
-    "Save this for the nights your mind gets loud.",
     "Save this for the right person.",
     "Send this to your favorite person.",
     "Send this to your forever person.",
@@ -143,15 +143,13 @@
     "Send this to the person you're thinking of.",
     "Send this instead of staying silent.",
     "Real love looks like this.",
-    "The song playing in my head when I think of you."
+    "The song playing in my head when I think of you.",
+    "Send this to the person who came to mind."
   ],
   "last_emotion": "love",
-  "last_format": "spotify_lyric_card",
-  "template_bag": [
-    "cinematic_split_pov"
-  ],
+  "last_format": "cinematic_split_pov",
+  "template_bag": [],
   "scenario_bag": [
-    33,
     34,
     1,
     35,
@@ -192,6 +190,7 @@
     "a2a86b0165253963",
     "8dde80aff67ee332",
     "c853640d3a7d6276",
-    "93cae33a6f7ead49"
+    "93cae33a6f7ead49",
+    "5f5d81bc91830f87"
   ]
 }
