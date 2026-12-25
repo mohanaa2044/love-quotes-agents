@@ -38,7 +38,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
     "Em-C-G-D_rhodes_bell_72_4",
     "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_warm_strings_78_0",
@@ -67,15 +66,11 @@
     "Dm-Bb-F-C_rhodes_bell_66_2",
     "Am-F-C-G_felt_piano_66_0",
     "Am-F-C-G_rhodes_bell_78_4",
-    "Dm-Bb-F-C_felt_piano_66_4"
+    "Dm-Bb-F-C_felt_piano_66_4",
+    "Em-C-G-D_felt_piano_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "healing",
-      "cover": "If our last moment felt a little rushed, here's what I really meant"
-    },
     {
       "format": "collage_grid",
       "emotion": "heartbreak",
@@ -130,10 +125,14 @@
       "format": "cinematic_split_pov",
       "emotion": "love",
       "cover": "Even the quiet days feel better with you..."
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "love",
+      "cover": "My love"
     }
   ],
   "hook_variations_used": [
-    "Save this for the right person.",
     "Send this to your favorite person.",
     "Send this to your forever person.",
     "Read this if you're overthinking tonight.",
@@ -144,13 +143,21 @@
     "Send this instead of staying silent.",
     "Real love looks like this.",
     "The song playing in my head when I think of you.",
-    "Send this to the person who came to mind."
+    "Send this to the person who came to mind.",
+    "Wait until the last message."
   ],
   "last_emotion": "love",
-  "last_format": "cinematic_split_pov",
-  "template_bag": [],
+  "last_format": "imessage_confession",
+  "template_bag": [
+    "cinematic_split_pov",
+    "polaroid_velvet",
+    "storybook_duet",
+    "handwritten_note",
+    "notes_app_confession",
+    "collage_grid",
+    "spotify_lyric_card"
+  ],
   "scenario_bag": [
-    34,
     1,
     35,
     4,
@@ -191,6 +198,7 @@
     "8dde80aff67ee332",
     "c853640d3a7d6276",
     "93cae33a6f7ead49",
-    "5f5d81bc91830f87"
+    "5f5d81bc91830f87",
+    "98eaac274a14687b"
   ]
 }
