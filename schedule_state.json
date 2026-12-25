@@ -34,11 +34,11 @@
     "I'm still on your side, always\nReal love never keeps you guessing.",
     "To the one I keep choosing",
     "Just a quiet reminder I wish someone told you sooner",
-    "Even the quiet days feel better with you..."
+    "Even the quiet days feel better with you...",
+    "You are allowed to rest tonight..."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_rhodes_bell_72_4",
     "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_warm_strings_78_0",
     "Dm-Bb-F-C_felt_piano_84_4",
@@ -67,15 +67,11 @@
     "Am-F-C-G_felt_piano_66_0",
     "Am-F-C-G_rhodes_bell_78_4",
     "Dm-Bb-F-C_felt_piano_66_4",
-    "Em-C-G-D_felt_piano_84_0"
+    "Em-C-G-D_felt_piano_84_0",
+    "Am-F-C-G_felt_piano_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "heartbreak",
-      "cover": "I'm still on your side, always\nYou were never asking for too much."
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "loyalty",
@@ -130,10 +126,14 @@
       "format": "imessage_confession",
       "emotion": "love",
       "cover": "My love"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "romantic",
+      "cover": "You are allowed to rest tonight..."
     }
   ],
   "hook_variations_used": [
-    "Send this to your favorite person.",
     "Send this to your forever person.",
     "Read this if you're overthinking tonight.",
     "This is how love should actually feel.",
@@ -144,12 +144,12 @@
     "Real love looks like this.",
     "The song playing in my head when I think of you.",
     "Send this to the person who came to mind.",
-    "Wait until the last message."
+    "Wait until the last message.",
+    "Read this slowly."
   ],
-  "last_emotion": "love",
-  "last_format": "imessage_confession",
+  "last_emotion": "romantic",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "polaroid_velvet",
     "storybook_duet",
     "handwritten_note",
@@ -158,7 +158,6 @@
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    1,
     35,
     4,
     38,
@@ -199,6 +198,7 @@
     "c853640d3a7d6276",
     "93cae33a6f7ead49",
     "5f5d81bc91830f87",
-    "98eaac274a14687b"
+    "98eaac274a14687b",
+    "2dbb2e19dd12e399"
   ]
 }
