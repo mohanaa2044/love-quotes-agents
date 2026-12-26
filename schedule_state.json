@@ -35,11 +35,11 @@
     "To the one I keep choosing",
     "Just a quiet reminder I wish someone told you sooner",
     "Even the quiet days feel better with you...",
-    "You are allowed to rest tonight..."
+    "You are allowed to rest tonight...",
+    "If today felt heavier than you let on, read this slowly"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_2",
     "Em-C-G-D_rhodes_bell_78_2",
     "Am-F-C-G_warm_strings_66_0",
@@ -68,15 +68,11 @@
     "Am-F-C-G_felt_piano_66_-2",
     "Dm-Bb-F-C_felt_piano_72_-2",
     "Fmaj-G-Em-Am_felt_piano_84_4",
-    "Dm-Bb-F-C_rhodes_bell_78_-2"
+    "Dm-Bb-F-C_rhodes_bell_78_-2",
+    "Am-F-C-G_warm_strings_66_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "I'm still on your side, always\nReal love never keeps you guessing."
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "healing",
@@ -131,10 +127,14 @@
       "format": "handwritten_note",
       "emotion": "love",
       "cover": "My love"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "missing",
+      "cover": "If today felt heavier than you let on, read this slowly"
     }
   ],
   "hook_variations_used": [
-    "Wait until you read the P.S. at the end.",
     "Read this twice before you sleep.",
     "Send this to the person you're thinking of.",
     "Send this instead of staying silent.",
@@ -145,18 +145,16 @@
     "Read this slowly.",
     "Wait until you read the P.S. at the end.",
     "Distance means nothing when someone means everything.",
-    "Some goodnights deserve a second try."
+    "Some goodnights deserve a second try.",
+    "Save this for the nights your mind gets loud."
   ],
-  "last_emotion": "love",
-  "last_format": "handwritten_note",
+  "last_emotion": "missing",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "collage_grid",
     "spotify_lyric_card"
   ],
-  "scenario_bag": [
-    17
-  ],
+  "scenario_bag": [],
   "used_content_hashes": [
     "32621dd8bf346d4c",
     "9cd09b82f27e88e0",
@@ -196,6 +194,7 @@
     "2dbb2e19dd12e399",
     "8353d2beaaecbd3d",
     "740fb8c243bc633f",
-    "6919ce31fb2b2c08"
+    "6919ce31fb2b2c08",
+    "0ae8b675a6e0e74b"
   ]
 }
