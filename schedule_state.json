@@ -41,7 +41,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_rhodes_bell_78_2",
     "Am-F-C-G_warm_strings_66_0",
     "Dm-Bb-F-C_warm_strings_72_4",
     "Fmaj-G-Em-Am_felt_piano_66_0",
@@ -70,15 +69,11 @@
     "Fmaj-G-Em-Am_felt_piano_84_4",
     "Dm-Bb-F-C_rhodes_bell_78_-2",
     "Am-F-C-G_warm_strings_66_-2",
-    "Dm-Bb-F-C_warm_strings_72_-2"
+    "Dm-Bb-F-C_warm_strings_72_-2",
+    "Am-F-C-G_rhodes_bell_78_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "love",
-      "cover": "Just a quiet reminder I wish someone told you sooner"
-    },
     {
       "format": "storybook_duet",
       "emotion": "romantic",
@@ -133,10 +128,14 @@
       "format": "collage_grid",
       "emotion": "healing",
       "cover": "You don't have to earn basic kindness\nThe small moments are my favorite ones."
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "loyalty",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Send this to the person you're thinking of.",
     "Send this instead of staying silent.",
     "Real love looks like this.",
     "The song playing in my head when I think of you.",
@@ -147,15 +146,13 @@
     "Distance means nothing when someone means everything.",
     "Some goodnights deserve a second try.",
     "Save this for the nights your mind gets loud.",
-    "This is how love should actually feel."
+    "This is how love should actually feel.",
+    "Send this to your favorite person."
   ],
-  "last_emotion": "healing",
-  "last_format": "collage_grid",
-  "template_bag": [
-    "spotify_lyric_card"
-  ],
+  "last_emotion": "loyalty",
+  "last_format": "spotify_lyric_card",
+  "template_bag": [],
   "scenario_bag": [
-    10,
     29,
     30,
     22,
@@ -236,6 +233,7 @@
     "740fb8c243bc633f",
     "6919ce31fb2b2c08",
     "0ae8b675a6e0e74b",
-    "4716c88c241baf25"
+    "4716c88c241baf25",
+    "21fc1e2673ff1a4b"
   ]
 }
