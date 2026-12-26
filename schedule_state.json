@@ -39,7 +39,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_warm_strings_78_0",
     "Dm-Bb-F-C_felt_piano_84_4",
     "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_2",
@@ -68,15 +67,11 @@
     "Dm-Bb-F-C_felt_piano_66_4",
     "Em-C-G-D_felt_piano_84_0",
     "Am-F-C-G_felt_piano_66_-2",
-    "Dm-Bb-F-C_felt_piano_72_-2"
+    "Dm-Bb-F-C_felt_piano_72_-2",
+    "Fmaj-G-Em-Am_felt_piano_84_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "healing",
-      "cover": "My safe place"
-    },
     {
       "format": "handwritten_note",
       "emotion": "romantic",
@@ -131,10 +126,14 @@
       "format": "polaroid_velvet",
       "emotion": "love",
       "cover": "To my favorite person"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "romantic",
+      "cover": "To my calm"
     }
   ],
   "hook_variations_used": [
-    "Read this if you're overthinking tonight.",
     "This is how love should actually feel.",
     "Wait until you read the P.S. at the end.",
     "Read this twice before you sleep.",
@@ -145,19 +144,18 @@
     "Send this to the person who came to mind.",
     "Wait until the last message.",
     "Read this slowly.",
-    "Wait until you read the P.S. at the end."
+    "Wait until you read the P.S. at the end.",
+    "Distance means nothing when someone means everything."
   ],
-  "last_emotion": "love",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "romantic",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "handwritten_note",
     "notes_app_confession",
     "collage_grid",
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    4,
     38,
     17
   ],
@@ -198,6 +196,7 @@
     "5f5d81bc91830f87",
     "98eaac274a14687b",
     "2dbb2e19dd12e399",
-    "8353d2beaaecbd3d"
+    "8353d2beaaecbd3d",
+    "740fb8c243bc633f"
   ]
 }
