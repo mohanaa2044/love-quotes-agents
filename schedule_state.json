@@ -36,11 +36,11 @@
     "Just a quiet reminder I wish someone told you sooner",
     "Even the quiet days feel better with you...",
     "You are allowed to rest tonight...",
-    "If today felt heavier than you let on, read this slowly"
+    "If today felt heavier than you let on, read this slowly",
+    "You don't have to earn basic kindness\nThe small moments are my favorite ones."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_rhodes_bell_66_2",
     "Em-C-G-D_rhodes_bell_78_2",
     "Am-F-C-G_warm_strings_66_0",
     "Dm-Bb-F-C_warm_strings_72_4",
@@ -69,15 +69,11 @@
     "Dm-Bb-F-C_felt_piano_72_-2",
     "Fmaj-G-Em-Am_felt_piano_84_4",
     "Dm-Bb-F-C_rhodes_bell_78_-2",
-    "Am-F-C-G_warm_strings_66_-2"
+    "Am-F-C-G_warm_strings_66_-2",
+    "Dm-Bb-F-C_warm_strings_72_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "healing",
-      "cover": "To the one I keep choosing"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "love",
@@ -132,10 +128,14 @@
       "format": "notes_app_confession",
       "emotion": "missing",
       "cover": "If today felt heavier than you let on, read this slowly"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "healing",
+      "cover": "You don't have to earn basic kindness\nThe small moments are my favorite ones."
     }
   ],
   "hook_variations_used": [
-    "Read this twice before you sleep.",
     "Send this to the person you're thinking of.",
     "Send this instead of staying silent.",
     "Real love looks like this.",
@@ -146,15 +146,55 @@
     "Wait until you read the P.S. at the end.",
     "Distance means nothing when someone means everything.",
     "Some goodnights deserve a second try.",
-    "Save this for the nights your mind gets loud."
+    "Save this for the nights your mind gets loud.",
+    "This is how love should actually feel."
   ],
-  "last_emotion": "missing",
-  "last_format": "notes_app_confession",
+  "last_emotion": "healing",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "spotify_lyric_card"
   ],
-  "scenario_bag": [],
+  "scenario_bag": [
+    10,
+    29,
+    30,
+    22,
+    9,
+    4,
+    39,
+    23,
+    26,
+    28,
+    31,
+    1,
+    37,
+    0,
+    18,
+    17,
+    21,
+    7,
+    36,
+    35,
+    16,
+    20,
+    33,
+    8,
+    15,
+    27,
+    32,
+    12,
+    24,
+    6,
+    13,
+    14,
+    2,
+    38,
+    5,
+    19,
+    3,
+    11,
+    34
+  ],
   "used_content_hashes": [
     "32621dd8bf346d4c",
     "9cd09b82f27e88e0",
@@ -195,6 +235,7 @@
     "8353d2beaaecbd3d",
     "740fb8c243bc633f",
     "6919ce31fb2b2c08",
-    "0ae8b675a6e0e74b"
+    "0ae8b675a6e0e74b",
+    "4716c88c241baf25"
   ]
 }
