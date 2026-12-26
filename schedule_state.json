@@ -70,15 +70,11 @@
     "Dm-Bb-F-C_rhodes_bell_78_-2",
     "Am-F-C-G_warm_strings_66_-2",
     "Dm-Bb-F-C_warm_strings_72_-2",
-    "Am-F-C-G_rhodes_bell_78_2"
+    "Am-F-C-G_rhodes_bell_78_2",
+    "b52fd633-d1ba-4ac9-81a7-3530d351b980"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "romantic",
-      "cover": "For you tonight"
-    },
     {
       "format": "imessage_confession",
       "emotion": "missing",
@@ -133,10 +129,14 @@
       "format": "spotify_lyric_card",
       "emotion": "loyalty",
       "cover": "My safe place"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "heartbreak",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Send this instead of staying silent.",
     "Real love looks like this.",
     "The song playing in my head when I think of you.",
     "Send this to the person who came to mind.",
@@ -147,13 +147,21 @@
     "Some goodnights deserve a second try.",
     "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
-    "Send this to your favorite person."
+    "Send this to your favorite person.",
+    "The 2 AM text you never sent..."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "spotify_lyric_card",
-  "template_bag": [],
+  "last_emotion": "heartbreak",
+  "last_format": "imessage_confession",
+  "template_bag": [
+    "handwritten_note",
+    "notes_app_confession",
+    "collage_grid",
+    "polaroid_velvet",
+    "cinematic_split_pov",
+    "storybook_duet",
+    "spotify_lyric_card"
+  ],
   "scenario_bag": [
-    29,
     30,
     22,
     9,
@@ -234,6 +242,7 @@
     "6919ce31fb2b2c08",
     "0ae8b675a6e0e74b",
     "4716c88c241baf25",
-    "21fc1e2673ff1a4b"
+    "21fc1e2673ff1a4b",
+    "4dcb1df6cd1da83c"
   ]
 }
