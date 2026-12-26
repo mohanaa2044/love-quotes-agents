@@ -39,7 +39,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_84_4",
     "Dm-Bb-F-C_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_66_2",
     "Em-C-G-D_rhodes_bell_78_2",
@@ -68,15 +67,11 @@
     "Em-C-G-D_felt_piano_84_0",
     "Am-F-C-G_felt_piano_66_-2",
     "Dm-Bb-F-C_felt_piano_72_-2",
-    "Fmaj-G-Em-Am_felt_piano_84_4"
+    "Fmaj-G-Em-Am_felt_piano_84_4",
+    "Dm-Bb-F-C_rhodes_bell_78_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "romantic",
-      "cover": "My safe place"
-    },
     {
       "format": "collage_grid",
       "emotion": "love",
@@ -131,10 +126,14 @@
       "format": "storybook_duet",
       "emotion": "romantic",
       "cover": "To my calm"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "love",
+      "cover": "My love"
     }
   ],
   "hook_variations_used": [
-    "This is how love should actually feel.",
     "Wait until you read the P.S. at the end.",
     "Read this twice before you sleep.",
     "Send this to the person you're thinking of.",
@@ -145,18 +144,17 @@
     "Wait until the last message.",
     "Read this slowly.",
     "Wait until you read the P.S. at the end.",
-    "Distance means nothing when someone means everything."
+    "Distance means nothing when someone means everything.",
+    "Some goodnights deserve a second try."
   ],
-  "last_emotion": "romantic",
-  "last_format": "storybook_duet",
+  "last_emotion": "love",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "notes_app_confession",
     "collage_grid",
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    38,
     17
   ],
   "used_content_hashes": [
@@ -197,6 +195,7 @@
     "98eaac274a14687b",
     "2dbb2e19dd12e399",
     "8353d2beaaecbd3d",
-    "740fb8c243bc633f"
+    "740fb8c243bc633f",
+    "6919ce31fb2b2c08"
   ]
 }
