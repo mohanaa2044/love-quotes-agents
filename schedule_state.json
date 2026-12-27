@@ -71,15 +71,11 @@
     "Am-F-C-G_warm_strings_66_-2",
     "Dm-Bb-F-C_warm_strings_72_-2",
     "Am-F-C-G_rhodes_bell_78_2",
-    "b52fd633-d1ba-4ac9-81a7-3530d351b980"
+    "b52fd633-d1ba-4ac9-81a7-3530d351b980",
+    "44f9b661-2cb1-4dbb-979b-57e3aa9adee1"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "missing",
-      "cover": "To my calm"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "love",
@@ -134,10 +130,14 @@
       "format": "imessage_confession",
       "emotion": "heartbreak",
       "cover": "My safe place"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "heartbreak",
+      "cover": "To my calm"
     }
   ],
   "hook_variations_used": [
-    "Real love looks like this.",
     "The song playing in my head when I think of you.",
     "Send this to the person who came to mind.",
     "Wait until the last message.",
@@ -148,12 +148,12 @@
     "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
     "Send this to your favorite person.",
-    "The 2 AM text you never sent..."
+    "The 2 AM text you never sent...",
+    "Send this when words feel too heavy."
   ],
   "last_emotion": "heartbreak",
-  "last_format": "imessage_confession",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "notes_app_confession",
     "collage_grid",
     "polaroid_velvet",
@@ -162,7 +162,6 @@
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    30,
     22,
     9,
     4,
@@ -243,6 +242,7 @@
     "0ae8b675a6e0e74b",
     "4716c88c241baf25",
     "21fc1e2673ff1a4b",
-    "4dcb1df6cd1da83c"
+    "4dcb1df6cd1da83c",
+    "cb871699181c01f8"
   ]
 }
