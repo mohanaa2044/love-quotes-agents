@@ -37,11 +37,11 @@
     "Even the quiet days feel better with you...",
     "You are allowed to rest tonight...",
     "If today felt heavier than you let on, read this slowly",
-    "You don't have to earn basic kindness\nThe small moments are my favorite ones."
+    "You don't have to earn basic kindness\nThe small moments are my favorite ones.",
+    "I still look for your face in every room\nI miss the sound of your laugh."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_84_-2",
     "Am-F-C-G_warm_strings_84_0",
     "Am-F-C-G_felt_piano_72_2",
     "Fmaj-G-Em-Am_warm_strings_78_0",
@@ -70,15 +70,11 @@
     "Am-F-C-G_rhodes_bell_78_2",
     "b52fd633-d1ba-4ac9-81a7-3530d351b980",
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
-    "Fmaj-G-Em-Am_warm_strings_78_-2"
+    "Fmaj-G-Em-Am_warm_strings_78_-2",
+    "Em-C-G-D_warm_strings_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "love",
-      "cover": "Even the quiet days feel better with you..."
-    },
     {
       "format": "imessage_confession",
       "emotion": "love",
@@ -133,10 +129,14 @@
       "format": "notes_app_confession",
       "emotion": "healing",
       "cover": "If today felt heavier than you let on, read this slowly"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "loyalty",
+      "cover": "I still look for your face in every room\nI miss the sound of your laugh."
     }
   ],
   "hook_variations_used": [
-    "Send this to the person who came to mind.",
     "Wait until the last message.",
     "Read this slowly.",
     "Wait until you read the P.S. at the end.",
@@ -147,19 +147,18 @@
     "Send this to your favorite person.",
     "The 2 AM text you never sent...",
     "Send this when words feel too heavy.",
-    "3 AM Notes app honesty."
+    "3 AM Notes app honesty.",
+    "Send this without saying a word."
   ],
-  "last_emotion": "healing",
-  "last_format": "notes_app_confession",
+  "last_emotion": "loyalty",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "polaroid_velvet",
     "cinematic_split_pov",
     "storybook_duet",
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    9,
     4,
     39,
     23,
@@ -240,6 +239,7 @@
     "21fc1e2673ff1a4b",
     "4dcb1df6cd1da83c",
     "cb871699181c01f8",
-    "ed94c4eb8e89814a"
+    "ed94c4eb8e89814a",
+    "bcadd4d699696ad6"
   ]
 }
