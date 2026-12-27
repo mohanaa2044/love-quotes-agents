@@ -42,7 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_72_2",
     "Fmaj-G-Em-Am_warm_strings_78_0",
     "Am-F-C-G_felt_piano_78_4",
     "Em-C-G-D_felt_piano_66_2",
@@ -71,15 +70,11 @@
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
     "Fmaj-G-Em-Am_warm_strings_78_-2",
     "Em-C-G-D_warm_strings_84_0",
-    "Em-C-G-D_rhodes_bell_84_2"
+    "Em-C-G-D_rhodes_bell_84_2",
+    "Fmaj-G-Em-Am_rhodes_bell_66_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "cinematic_split_pov",
-      "emotion": "romantic",
-      "cover": "You are allowed to rest tonight..."
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "love",
@@ -134,10 +129,14 @@
       "format": "polaroid_velvet",
       "emotion": "romantic",
       "cover": "To the one I keep choosing"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "love",
+      "cover": "You don't have to earn basic kindness..."
     }
   ],
   "hook_variations_used": [
-    "Read this slowly.",
     "Wait until you read the P.S. at the end.",
     "Distance means nothing when someone means everything.",
     "Some goodnights deserve a second try.",
@@ -148,17 +147,16 @@
     "Send this when words feel too heavy.",
     "3 AM Notes app honesty.",
     "Send this without saying a word.",
-    "Send this to your forever person."
+    "Send this to your forever person.",
+    "Send this to the person who came to mind."
   ],
-  "last_emotion": "romantic",
-  "last_format": "polaroid_velvet",
+  "last_emotion": "love",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "storybook_duet",
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    39,
     23,
     26,
     28,
@@ -239,6 +237,7 @@
     "cb871699181c01f8",
     "ed94c4eb8e89814a",
     "bcadd4d699696ad6",
-    "dc4618839141c92d"
+    "dc4618839141c92d",
+    "9f21cc681d632675"
   ]
 }
