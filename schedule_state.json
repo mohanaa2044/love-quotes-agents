@@ -42,7 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_warm_strings_84_0",
     "Am-F-C-G_felt_piano_72_2",
     "Fmaj-G-Em-Am_warm_strings_78_0",
     "Am-F-C-G_felt_piano_78_4",
@@ -71,15 +70,11 @@
     "b52fd633-d1ba-4ac9-81a7-3530d351b980",
     "44f9b661-2cb1-4dbb-979b-57e3aa9adee1",
     "Fmaj-G-Em-Am_warm_strings_78_-2",
-    "Em-C-G-D_warm_strings_84_0"
+    "Em-C-G-D_warm_strings_84_0",
+    "Em-C-G-D_rhodes_bell_84_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "love",
-      "cover": "My love"
-    },
     {
       "format": "cinematic_split_pov",
       "emotion": "romantic",
@@ -134,10 +129,14 @@
       "format": "collage_grid",
       "emotion": "loyalty",
       "cover": "I still look for your face in every room\nI miss the sound of your laugh."
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "romantic",
+      "cover": "To the one I keep choosing"
     }
   ],
   "hook_variations_used": [
-    "Wait until the last message.",
     "Read this slowly.",
     "Wait until you read the P.S. at the end.",
     "Distance means nothing when someone means everything.",
@@ -148,18 +147,17 @@
     "The 2 AM text you never sent...",
     "Send this when words feel too heavy.",
     "3 AM Notes app honesty.",
-    "Send this without saying a word."
+    "Send this without saying a word.",
+    "Send this to your forever person."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "collage_grid",
+  "last_emotion": "romantic",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "cinematic_split_pov",
     "storybook_duet",
     "spotify_lyric_card"
   ],
   "scenario_bag": [
-    4,
     39,
     23,
     26,
@@ -240,6 +238,7 @@
     "4dcb1df6cd1da83c",
     "cb871699181c01f8",
     "ed94c4eb8e89814a",
-    "bcadd4d699696ad6"
+    "bcadd4d699696ad6",
+    "dc4618839141c92d"
   ]
 }
