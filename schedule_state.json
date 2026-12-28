@@ -72,15 +72,11 @@
     "Fmaj-G-Em-Am_rhodes_bell_66_2",
     "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_0",
-    "ea7b3556-5cd7-4879-8eb7-bd4df2947121"
+    "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
+    "2ced1217-741d-4695-96fe-fd2a6c916453"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "missing",
-      "cover": "If today felt heavier than you let on, read this slowly"
-    },
     {
       "format": "collage_grid",
       "emotion": "healing",
@@ -135,10 +131,14 @@
       "format": "handwritten_note",
       "emotion": "heartbreak",
       "cover": "Dear heart"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "heartbreak",
+      "cover": "To my favorite person"
     }
   ],
   "hook_variations_used": [
-    "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
     "Send this to your favorite person.",
     "The 2 AM text you never sent...",
@@ -149,12 +149,12 @@
     "Send this to the person who came to mind.",
     "For every couple separated by distance.",
     "The song playing in my head when I think of you.",
-    "Read this if you're overthinking tonight."
+    "Read this if you're overthinking tonight.",
+    "Play this when you miss me."
   ],
   "last_emotion": "heartbreak",
-  "last_format": "handwritten_note",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "imessage_confession",
     "cinematic_split_pov",
     "storybook_duet",
@@ -163,7 +163,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    31,
     1,
     37,
     0,
@@ -244,6 +243,7 @@
     "9f21cc681d632675",
     "c67c1a7f5c2cb9c7",
     "ba36d4e9c171e759",
-    "77bc5566f717df6c"
+    "77bc5566f717df6c",
+    "902a2991f21f44c8"
   ]
 }
