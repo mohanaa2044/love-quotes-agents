@@ -71,15 +71,11 @@
     "Em-C-G-D_rhodes_bell_84_2",
     "Fmaj-G-Em-Am_rhodes_bell_66_2",
     "Dm-Bb-F-C_felt_piano_78_2",
-    "Dm-Bb-F-C_felt_piano_72_0"
+    "Dm-Bb-F-C_felt_piano_72_0",
+    "ea7b3556-5cd7-4879-8eb7-bd4df2947121"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "love",
-      "cover": "My love"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "missing",
@@ -134,10 +130,14 @@
       "format": "spotify_lyric_card",
       "emotion": "healing",
       "cover": "My safe place"
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "heartbreak",
+      "cover": "Dear heart"
     }
   ],
   "hook_variations_used": [
-    "Some goodnights deserve a second try.",
     "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
     "Send this to your favorite person.",
@@ -148,13 +148,21 @@
     "Send this to your forever person.",
     "Send this to the person who came to mind.",
     "For every couple separated by distance.",
-    "The song playing in my head when I think of you."
+    "The song playing in my head when I think of you.",
+    "Read this if you're overthinking tonight."
   ],
-  "last_emotion": "healing",
-  "last_format": "spotify_lyric_card",
-  "template_bag": [],
+  "last_emotion": "heartbreak",
+  "last_format": "handwritten_note",
+  "template_bag": [
+    "spotify_lyric_card",
+    "imessage_confession",
+    "cinematic_split_pov",
+    "storybook_duet",
+    "polaroid_velvet",
+    "notes_app_confession",
+    "collage_grid"
+  ],
   "scenario_bag": [
-    28,
     31,
     1,
     37,
@@ -235,6 +243,7 @@
     "dc4618839141c92d",
     "9f21cc681d632675",
     "c67c1a7f5c2cb9c7",
-    "ba36d4e9c171e759"
+    "ba36d4e9c171e759",
+    "77bc5566f717df6c"
   ]
 }
