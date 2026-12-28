@@ -42,7 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_72_2",
     "Em-C-G-D_warm_strings_78_4",
     "Em-C-G-D_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_72_2",
@@ -71,15 +70,11 @@
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "2ced1217-741d-4695-96fe-fd2a6c916453",
     "Fmaj-G-Em-Am_warm_strings_72_-2",
-    "Fmaj-G-Em-Am_felt_piano_84_0"
+    "Fmaj-G-Em-Am_felt_piano_84_0",
+    "Dm-Bb-F-C_felt_piano_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "heartbreak",
-      "cover": "My safe place"
-    },
     {
       "format": "handwritten_note",
       "emotion": "heartbreak",
@@ -134,10 +129,14 @@
       "format": "cinematic_split_pov",
       "emotion": "love",
       "cover": "Even the quiet days feel better with you..."
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "romantic",
+      "cover": "My love"
     }
   ],
   "hook_variations_used": [
-    "The 2 AM text you never sent...",
     "Send this when words feel too heavy.",
     "3 AM Notes app honesty.",
     "Send this without saying a word.",
@@ -148,18 +147,17 @@
     "Read this if you're overthinking tonight.",
     "Play this when you miss me.",
     "Send this instead of staying silent.",
-    "Wait for the second half."
+    "Wait for the second half.",
+    "Distance means nothing when someone means everything."
   ],
-  "last_emotion": "love",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "romantic",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "polaroid_velvet",
     "notes_app_confession",
     "collage_grid"
   ],
   "scenario_bag": [
-    0,
     18,
     17,
     21,
@@ -240,6 +238,7 @@
     "77bc5566f717df6c",
     "902a2991f21f44c8",
     "0b47157e8e0de197",
-    "bc333b4a04914a74"
+    "bc333b4a04914a74",
+    "04dec8cb63ab1e3c"
   ]
 }
