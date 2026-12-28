@@ -42,7 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_78_4",
     "Em-C-G-D_felt_piano_66_2",
     "Dm-Bb-F-C_warm_strings_66_2",
     "Em-C-G-D_rhodes_bell_72_2",
@@ -71,15 +70,11 @@
     "Em-C-G-D_warm_strings_84_0",
     "Em-C-G-D_rhodes_bell_84_2",
     "Fmaj-G-Em-Am_rhodes_bell_66_2",
-    "Dm-Bb-F-C_felt_piano_78_2"
+    "Dm-Bb-F-C_felt_piano_78_2",
+    "Dm-Bb-F-C_felt_piano_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "romantic",
-      "cover": "To my calm"
-    },
     {
       "format": "handwritten_note",
       "emotion": "love",
@@ -134,10 +129,14 @@
       "format": "storybook_duet",
       "emotion": "healing",
       "cover": "To my favorite person"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "healing",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Distance means nothing when someone means everything.",
     "Some goodnights deserve a second try.",
     "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
@@ -148,15 +147,13 @@
     "Send this without saying a word.",
     "Send this to your forever person.",
     "Send this to the person who came to mind.",
-    "For every couple separated by distance."
+    "For every couple separated by distance.",
+    "The song playing in my head when I think of you."
   ],
   "last_emotion": "healing",
-  "last_format": "storybook_duet",
-  "template_bag": [
-    "spotify_lyric_card"
-  ],
+  "last_format": "spotify_lyric_card",
+  "template_bag": [],
   "scenario_bag": [
-    26,
     28,
     31,
     1,
@@ -237,6 +234,7 @@
     "bcadd4d699696ad6",
     "dc4618839141c92d",
     "9f21cc681d632675",
-    "c67c1a7f5c2cb9c7"
+    "c67c1a7f5c2cb9c7",
+    "ba36d4e9c171e759"
   ]
 }
