@@ -42,7 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_rhodes_bell_84_-2",
     "Dm-Bb-F-C_felt_piano_72_2",
     "Em-C-G-D_warm_strings_78_4",
     "Em-C-G-D_rhodes_bell_84_0",
@@ -71,15 +70,11 @@
     "Dm-Bb-F-C_felt_piano_72_0",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "2ced1217-741d-4695-96fe-fd2a6c916453",
-    "Fmaj-G-Em-Am_warm_strings_72_-2"
+    "Fmaj-G-Em-Am_warm_strings_72_-2",
+    "Fmaj-G-Em-Am_felt_piano_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "loyalty",
-      "cover": "My safe place"
-    },
     {
       "format": "imessage_confession",
       "emotion": "heartbreak",
@@ -134,10 +129,14 @@
       "format": "imessage_confession",
       "emotion": "romantic",
       "cover": "Dear heart"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "love",
+      "cover": "Even the quiet days feel better with you..."
     }
   ],
   "hook_variations_used": [
-    "Send this to your favorite person.",
     "The 2 AM text you never sent...",
     "Send this when words feel too heavy.",
     "3 AM Notes app honesty.",
@@ -148,19 +147,18 @@
     "The song playing in my head when I think of you.",
     "Read this if you're overthinking tonight.",
     "Play this when you miss me.",
-    "Send this instead of staying silent."
+    "Send this instead of staying silent.",
+    "Wait for the second half."
   ],
-  "last_emotion": "romantic",
-  "last_format": "imessage_confession",
+  "last_emotion": "love",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "storybook_duet",
     "polaroid_velvet",
     "notes_app_confession",
     "collage_grid"
   ],
   "scenario_bag": [
-    37,
     0,
     18,
     17,
@@ -241,6 +239,7 @@
     "ba36d4e9c171e759",
     "77bc5566f717df6c",
     "902a2991f21f44c8",
-    "0b47157e8e0de197"
+    "0b47157e8e0de197",
+    "bc333b4a04914a74"
   ]
 }
