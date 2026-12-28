@@ -42,9 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_felt_piano_66_2",
-    "Dm-Bb-F-C_warm_strings_66_2",
-    "Em-C-G-D_rhodes_bell_72_2",
     "Fmaj-G-Em-Am_rhodes_bell_84_-2",
     "Dm-Bb-F-C_felt_piano_72_2",
     "Em-C-G-D_warm_strings_78_4",
@@ -73,15 +70,11 @@
     "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_0",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
-    "2ced1217-741d-4695-96fe-fd2a6c916453"
+    "2ced1217-741d-4695-96fe-fd2a6c916453",
+    "Fmaj-G-Em-Am_warm_strings_72_-2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "healing",
-      "cover": "You don't have to earn basic kindness\nThe small moments are my favorite ones."
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "loyalty",
@@ -136,10 +129,14 @@
       "format": "spotify_lyric_card",
       "emotion": "heartbreak",
       "cover": "To my favorite person"
+    },
+    {
+      "format": "imessage_confession",
+      "emotion": "romantic",
+      "cover": "Dear heart"
     }
   ],
   "hook_variations_used": [
-    "This is how love should actually feel.",
     "Send this to your favorite person.",
     "The 2 AM text you never sent...",
     "Send this when words feel too heavy.",
@@ -150,12 +147,12 @@
     "For every couple separated by distance.",
     "The song playing in my head when I think of you.",
     "Read this if you're overthinking tonight.",
-    "Play this when you miss me."
+    "Play this when you miss me.",
+    "Send this instead of staying silent."
   ],
-  "last_emotion": "heartbreak",
-  "last_format": "spotify_lyric_card",
+  "last_emotion": "romantic",
+  "last_format": "imessage_confession",
   "template_bag": [
-    "imessage_confession",
     "cinematic_split_pov",
     "storybook_duet",
     "polaroid_velvet",
@@ -163,7 +160,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    1,
     37,
     0,
     18,
@@ -244,6 +240,7 @@
     "c67c1a7f5c2cb9c7",
     "ba36d4e9c171e759",
     "77bc5566f717df6c",
-    "902a2991f21f44c8"
+    "902a2991f21f44c8",
+    "0b47157e8e0de197"
   ]
 }
