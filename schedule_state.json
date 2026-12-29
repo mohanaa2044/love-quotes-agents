@@ -38,11 +38,11 @@
     "You are allowed to rest tonight...",
     "If today felt heavier than you let on, read this slowly",
     "You don't have to earn basic kindness\nThe small moments are my favorite ones.",
-    "I still look for your face in every room\nI miss the sound of your laugh."
+    "I still look for your face in every room\nI miss the sound of your laugh.",
+    "You are allowed to rest tonight\nPeace beats chaos every single time."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_72_2",
     "Dm-Bb-F-C_felt_piano_78_4",
     "Em-C-G-D_warm_strings_84_4",
     "Dm-Bb-F-C_rhodes_bell_66_2",
@@ -71,15 +71,11 @@
     "Fmaj-G-Em-Am_felt_piano_84_0",
     "Dm-Bb-F-C_felt_piano_84_0",
     "Fmaj-G-Em-Am_rhodes_bell_84_0",
-    "Am-F-C-G_felt_piano_66_4"
+    "Am-F-C-G_felt_piano_66_4",
+    "Am-F-C-G_rhodes_bell_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "loyalty",
-      "cover": "I still look for your face in every room\nI miss the sound of your laugh."
-    },
     {
       "format": "polaroid_velvet",
       "emotion": "romantic",
@@ -134,10 +130,14 @@
       "format": "notes_app_confession",
       "emotion": "missing",
       "cover": "Just a quiet reminder I wish someone told you sooner"
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "healing",
+      "cover": "You are allowed to rest tonight\nPeace beats chaos every single time."
     }
   ],
   "hook_variations_used": [
-    "Send this without saying a word.",
     "Send this to your forever person.",
     "Send this to the person who came to mind.",
     "For every couple separated by distance.",
@@ -148,15 +148,13 @@
     "Wait for the second half.",
     "Distance means nothing when someone means everything.",
     "Wait until you read the P.S. at the end.",
-    "Save this for the nights your mind gets loud."
+    "Save this for the nights your mind gets loud.",
+    "This is how love should actually feel."
   ],
-  "last_emotion": "missing",
-  "last_format": "notes_app_confession",
-  "template_bag": [
-    "collage_grid"
-  ],
+  "last_emotion": "healing",
+  "last_format": "collage_grid",
+  "template_bag": [],
   "scenario_bag": [
-    21,
     7,
     36,
     35,
@@ -237,6 +235,7 @@
     "bc333b4a04914a74",
     "04dec8cb63ab1e3c",
     "4276bbc1b31d34f2",
-    "2507ff784e3bdff2"
+    "2507ff784e3bdff2",
+    "02907efac4deabad"
   ]
 }
