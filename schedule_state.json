@@ -39,11 +39,11 @@
     "If today felt heavier than you let on, read this slowly",
     "You don't have to earn basic kindness\nThe small moments are my favorite ones.",
     "I still look for your face in every room\nI miss the sound of your laugh.",
-    "You are allowed to rest tonight\nPeace beats chaos every single time."
+    "You are allowed to rest tonight\nPeace beats chaos every single time.",
+    "Your effort was never wasted on the right heart\nReal love never keeps you guessing."
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_rhodes_bell_66_2",
     "Am-F-C-G_felt_piano_66_0",
     "Am-F-C-G_rhodes_bell_78_4",
     "Dm-Bb-F-C_felt_piano_66_4",
@@ -72,15 +72,11 @@
     "Am-F-C-G_felt_piano_66_4",
     "Am-F-C-G_rhodes_bell_72_0",
     "Em-C-G-D_warm_strings_72_-2",
-    "Em-C-G-D_felt_piano_78_2"
+    "Em-C-G-D_felt_piano_78_2",
+    "Fmaj-G-Em-Am_rhodes_bell_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "healing",
-      "cover": "To my favorite person"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "healing",
@@ -135,10 +131,14 @@
       "format": "cinematic_split_pov",
       "emotion": "love",
       "cover": "You don't have to earn basic kindness..."
+    },
+    {
+      "format": "collage_grid",
+      "emotion": "love",
+      "cover": "Your effort was never wasted on the right heart\nReal love never keeps you guessing."
     }
   ],
   "hook_variations_used": [
-    "For every couple separated by distance.",
     "The song playing in my head when I think of you.",
     "Read this if you're overthinking tonight.",
     "Play this when you miss me.",
@@ -149,12 +149,12 @@
     "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
     "Wait until the last message.",
-    "Read this slowly."
+    "Read this slowly.",
+    "Send this without saying a word."
   ],
   "last_emotion": "love",
-  "last_format": "cinematic_split_pov",
+  "last_format": "collage_grid",
   "template_bag": [
-    "collage_grid",
     "handwritten_note",
     "storybook_duet",
     "spotify_lyric_card",
@@ -162,7 +162,6 @@
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    35,
     16,
     20,
     33,
@@ -243,6 +242,7 @@
     "2507ff784e3bdff2",
     "02907efac4deabad",
     "c5f864dc8d8552f8",
-    "653d6c7e50208c8b"
+    "653d6c7e50208c8b",
+    "3a74abf1aaedc035"
   ]
 }
