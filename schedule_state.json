@@ -42,7 +42,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Em-C-G-D_warm_strings_78_4",
     "Em-C-G-D_rhodes_bell_84_0",
     "Am-F-C-G_rhodes_bell_72_2",
     "Dm-Bb-F-C_felt_piano_78_4",
@@ -71,15 +70,11 @@
     "2ced1217-741d-4695-96fe-fd2a6c916453",
     "Fmaj-G-Em-Am_warm_strings_72_-2",
     "Fmaj-G-Em-Am_felt_piano_84_0",
-    "Dm-Bb-F-C_felt_piano_84_0"
+    "Dm-Bb-F-C_felt_piano_84_0",
+    "Fmaj-G-Em-Am_rhodes_bell_84_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "heartbreak",
-      "cover": "To my calm"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "healing",
@@ -134,10 +129,14 @@
       "format": "storybook_duet",
       "emotion": "romantic",
       "cover": "My love"
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "missing",
+      "cover": "Dear heart"
     }
   ],
   "hook_variations_used": [
-    "Send this when words feel too heavy.",
     "3 AM Notes app honesty.",
     "Send this without saying a word.",
     "Send this to your forever person.",
@@ -148,17 +147,16 @@
     "Play this when you miss me.",
     "Send this instead of staying silent.",
     "Wait for the second half.",
-    "Distance means nothing when someone means everything."
+    "Distance means nothing when someone means everything.",
+    "Wait until you read the P.S. at the end."
   ],
-  "last_emotion": "romantic",
-  "last_format": "storybook_duet",
+  "last_emotion": "missing",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "notes_app_confession",
     "collage_grid"
   ],
   "scenario_bag": [
-    18,
     17,
     21,
     7,
@@ -239,6 +237,7 @@
     "902a2991f21f44c8",
     "0b47157e8e0de197",
     "bc333b4a04914a74",
-    "04dec8cb63ab1e3c"
+    "04dec8cb63ab1e3c",
+    "4276bbc1b31d34f2"
   ]
 }
