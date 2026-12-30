@@ -1,6 +1,6 @@
 {
   "start_date": "2027-03-06",
-  "festival_posted_date": "2026-12-25",
+  "festival_posted_date": "2026-12-30",
   "posted_titles": [
     "Dreams that feel too good\nto ever come true :)",
     "The little things only\nthe right person notices",
@@ -44,7 +44,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_felt_piano_66_0",
     "Am-F-C-G_rhodes_bell_78_4",
     "Dm-Bb-F-C_felt_piano_66_4",
     "Em-C-G-D_felt_piano_84_0",
@@ -73,7 +72,8 @@
     "Am-F-C-G_rhodes_bell_72_0",
     "Em-C-G-D_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_2",
-    "Fmaj-G-Em-Am_rhodes_bell_72_4"
+    "Fmaj-G-Em-Am_rhodes_bell_72_4",
+    "Em-C-G-D_felt_piano_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
@@ -139,7 +139,6 @@
     }
   ],
   "hook_variations_used": [
-    "The song playing in my head when I think of you.",
     "Read this if you're overthinking tonight.",
     "Play this when you miss me.",
     "Send this instead of staying silent.",
@@ -150,7 +149,8 @@
     "This is how love should actually feel.",
     "Wait until the last message.",
     "Read this slowly.",
-    "Send this without saying a word."
+    "Send this without saying a word.",
+    "Send this to your forever person."
   ],
   "last_emotion": "love",
   "last_format": "collage_grid",
