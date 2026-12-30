@@ -44,7 +44,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_66_4",
     "Em-C-G-D_felt_piano_84_0",
     "Am-F-C-G_felt_piano_66_-2",
     "Dm-Bb-F-C_felt_piano_72_-2",
@@ -73,15 +72,11 @@
     "Em-C-G-D_felt_piano_78_2",
     "Fmaj-G-Em-Am_rhodes_bell_72_4",
     "Em-C-G-D_felt_piano_72_0",
-    "Dm-Bb-F-C_warm_strings_72_0"
+    "Dm-Bb-F-C_warm_strings_72_0",
+    "Dm-Bb-F-C_rhodes_bell_78_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "handwritten_note",
-      "emotion": "heartbreak",
-      "cover": "Dear heart"
-    },
     {
       "format": "spotify_lyric_card",
       "emotion": "heartbreak",
@@ -136,10 +131,14 @@
       "format": "handwritten_note",
       "emotion": "missing",
       "cover": "My safe place"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "healing",
+      "cover": "For you tonight"
     }
   ],
   "hook_variations_used": [
-    "Play this when you miss me.",
     "Send this instead of staying silent.",
     "Wait for the second half.",
     "Distance means nothing when someone means everything.",
@@ -150,18 +149,17 @@
     "Read this slowly.",
     "Send this without saying a word.",
     "Send this to your forever person.",
-    "Some goodnights deserve a second try."
+    "Some goodnights deserve a second try.",
+    "For every couple separated by distance."
   ],
-  "last_emotion": "missing",
-  "last_format": "handwritten_note",
+  "last_emotion": "healing",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "spotify_lyric_card",
     "notes_app_confession",
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    20,
     33,
     8,
     15,
@@ -242,6 +240,7 @@
     "c5f864dc8d8552f8",
     "653d6c7e50208c8b",
     "3a74abf1aaedc035",
-    "07f43ace25d75174"
+    "07f43ace25d75174",
+    "fa2006a11d06359d"
   ]
 }
