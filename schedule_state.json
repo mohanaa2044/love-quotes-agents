@@ -44,7 +44,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_rhodes_bell_78_4",
     "Dm-Bb-F-C_felt_piano_66_4",
     "Em-C-G-D_felt_piano_84_0",
     "Am-F-C-G_felt_piano_66_-2",
@@ -73,15 +72,11 @@
     "Em-C-G-D_warm_strings_72_-2",
     "Em-C-G-D_felt_piano_78_2",
     "Fmaj-G-Em-Am_rhodes_bell_72_4",
-    "Em-C-G-D_felt_piano_72_0"
+    "Em-C-G-D_felt_piano_72_0",
+    "Dm-Bb-F-C_warm_strings_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "healing",
-      "cover": "My safe place"
-    },
     {
       "format": "handwritten_note",
       "emotion": "heartbreak",
@@ -136,10 +131,14 @@
       "format": "collage_grid",
       "emotion": "love",
       "cover": "Your effort was never wasted on the right heart\nReal love never keeps you guessing."
+    },
+    {
+      "format": "handwritten_note",
+      "emotion": "missing",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Read this if you're overthinking tonight.",
     "Play this when you miss me.",
     "Send this instead of staying silent.",
     "Wait for the second half.",
@@ -150,19 +149,18 @@
     "Wait until the last message.",
     "Read this slowly.",
     "Send this without saying a word.",
-    "Send this to your forever person."
+    "Send this to your forever person.",
+    "Some goodnights deserve a second try."
   ],
-  "last_emotion": "love",
-  "last_format": "collage_grid",
+  "last_emotion": "missing",
+  "last_format": "handwritten_note",
   "template_bag": [
-    "handwritten_note",
     "storybook_duet",
     "spotify_lyric_card",
     "notes_app_confession",
     "polaroid_velvet"
   ],
   "scenario_bag": [
-    16,
     20,
     33,
     8,
@@ -243,6 +241,7 @@
     "02907efac4deabad",
     "c5f864dc8d8552f8",
     "653d6c7e50208c8b",
-    "3a74abf1aaedc035"
+    "3a74abf1aaedc035",
+    "07f43ace25d75174"
   ]
 }
