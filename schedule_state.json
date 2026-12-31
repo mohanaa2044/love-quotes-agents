@@ -40,11 +40,11 @@
     "You don't have to earn basic kindness\nThe small moments are my favorite ones.",
     "I still look for your face in every room\nI miss the sound of your laugh.",
     "You are allowed to rest tonight\nPeace beats chaos every single time.",
-    "Your effort was never wasted on the right heart\nReal love never keeps you guessing."
+    "Your effort was never wasted on the right heart\nReal love never keeps you guessing.",
+    "Before you overthink another quiet night, remember this"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Am-F-C-G_warm_strings_66_-2",
     "Dm-Bb-F-C_warm_strings_72_-2",
     "Am-F-C-G_rhodes_bell_78_2",
     "b52fd633-d1ba-4ac9-81a7-3530d351b980",
@@ -73,15 +73,11 @@
     "Am-F-C-G_warm_strings_84_2",
     "Dm-Bb-F-C_felt_piano_78_-2",
     "23ff2234-0842-4012-9a58-b698ed7fc22e",
-    "Fmaj-G-Em-Am_felt_piano_84_2"
+    "Fmaj-G-Em-Am_felt_piano_84_2",
+    "Em-C-G-D_rhodes_bell_72_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "notes_app_confession",
-      "emotion": "missing",
-      "cover": "Just a quiet reminder I wish someone told you sooner"
-    },
     {
       "format": "collage_grid",
       "emotion": "healing",
@@ -136,10 +132,14 @@
       "format": "storybook_duet",
       "emotion": "love",
       "cover": "For you tonight"
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "loyalty",
+      "cover": "Before you overthink another quiet night, remember this"
     }
   ],
   "hook_variations_used": [
-    "This is how love should actually feel.",
     "Wait until the last message.",
     "Read this slowly.",
     "Send this without saying a word.",
@@ -150,12 +150,12 @@
     "Read this twice before you sleep.",
     "Real love looks like this.",
     "Send this instead of staying silent.",
-    "Send this to the person you're thinking of."
+    "Send this to the person you're thinking of.",
+    "Save this for the nights your mind gets loud."
   ],
-  "last_emotion": "love",
-  "last_format": "storybook_duet",
+  "last_emotion": "loyalty",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "polaroid_velvet",
     "handwritten_note",
     "cinematic_split_pov",
@@ -163,7 +163,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    12,
     24,
     6,
     13,
@@ -244,6 +243,7 @@
     "7759b1bb065d0022",
     "d1b6db60640da103",
     "afe2a9fcfac07e9f",
-    "47320bc2650e0ec9"
+    "47320bc2650e0ec9",
+    "f84dd2fb02e943cf"
   ]
 }
