@@ -44,8 +44,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_felt_piano_84_4",
-    "Dm-Bb-F-C_rhodes_bell_78_-2",
     "Am-F-C-G_warm_strings_66_-2",
     "Dm-Bb-F-C_warm_strings_72_-2",
     "Am-F-C-G_rhodes_bell_78_2",
@@ -74,15 +72,11 @@
     "Dm-Bb-F-C_rhodes_bell_66_4",
     "Am-F-C-G_warm_strings_84_2",
     "Dm-Bb-F-C_felt_piano_78_-2",
-    "23ff2234-0842-4012-9a58-b698ed7fc22e"
+    "23ff2234-0842-4012-9a58-b698ed7fc22e",
+    "Fmaj-G-Em-Am_felt_piano_84_2"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "missing",
-      "cover": "Dear heart"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "missing",
@@ -137,10 +131,14 @@
       "format": "imessage_confession",
       "emotion": "heartbreak",
       "cover": "To my calm"
+    },
+    {
+      "format": "storybook_duet",
+      "emotion": "love",
+      "cover": "For you tonight"
     }
   ],
   "hook_variations_used": [
-    "Save this for the nights your mind gets loud.",
     "This is how love should actually feel.",
     "Wait until the last message.",
     "Read this slowly.",
@@ -151,12 +149,12 @@
     "Send this to your favorite person.",
     "Read this twice before you sleep.",
     "Real love looks like this.",
-    "Send this instead of staying silent."
+    "Send this instead of staying silent.",
+    "Send this to the person you're thinking of."
   ],
-  "last_emotion": "heartbreak",
-  "last_format": "imessage_confession",
+  "last_emotion": "love",
+  "last_format": "storybook_duet",
   "template_bag": [
-    "storybook_duet",
     "notes_app_confession",
     "polaroid_velvet",
     "handwritten_note",
@@ -165,7 +163,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    32,
     12,
     24,
     6,
@@ -246,6 +243,7 @@
     "b710a38d4433a16d",
     "7759b1bb065d0022",
     "d1b6db60640da103",
-    "afe2a9fcfac07e9f"
+    "afe2a9fcfac07e9f",
+    "47320bc2650e0ec9"
   ]
 }
