@@ -46,7 +46,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_rhodes_bell_66_2",
     "Dm-Bb-F-C_felt_piano_78_2",
     "Dm-Bb-F-C_felt_piano_72_0",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
@@ -75,15 +74,11 @@
     "Fmaj-G-Em-Am_warm_strings_66_0",
     "Am-F-C-G_rhodes_bell_72_4",
     "Em-C-G-D_rhodes_bell_78_0",
-    "Am-F-C-G_warm_strings_72_4"
+    "Am-F-C-G_warm_strings_72_4",
+    "Fmaj-G-Em-Am_warm_strings_78_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "spotify_lyric_card",
-      "emotion": "love",
-      "cover": "Dear heart"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "loyalty",
@@ -138,10 +133,14 @@
       "format": "imessage_confession",
       "emotion": "love",
       "cover": "To my favorite person"
+    },
+    {
+      "format": "polaroid_velvet",
+      "emotion": "romantic",
+      "cover": "To my favorite person"
     }
   ],
   "hook_variations_used": [
-    "Read this twice before you sleep.",
     "Real love looks like this.",
     "Send this instead of staying silent.",
     "Send this to the person you're thinking of.",
@@ -152,12 +151,12 @@
     "Wait until you read the P.S. at the end.",
     "Play this when you miss me.",
     "Save this for the right person.",
-    "The 2 AM text you never sent..."
+    "The 2 AM text you never sent...",
+    "Send this to your forever person."
   ],
-  "last_emotion": "love",
-  "last_format": "imessage_confession",
+  "last_emotion": "romantic",
+  "last_format": "polaroid_velvet",
   "template_bag": [
-    "polaroid_velvet",
     "handwritten_note",
     "spotify_lyric_card",
     "cinematic_split_pov",
@@ -166,7 +165,6 @@
     "collage_grid"
   ],
   "scenario_bag": [
-    5,
     19,
     3,
     11,
@@ -247,6 +245,7 @@
     "b8be260269f1cce7",
     "ea65576de722f01b",
     "d476ee2af9d409b8",
-    "552442ae2ca72f35"
+    "552442ae2ca72f35",
+    "e06f592ede6ef512"
   ]
 }
