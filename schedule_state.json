@@ -45,7 +45,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Fmaj-G-Em-Am_warm_strings_78_-2",
     "Em-C-G-D_warm_strings_84_0",
     "Em-C-G-D_rhodes_bell_84_2",
     "Fmaj-G-Em-Am_rhodes_bell_66_2",
@@ -74,15 +73,11 @@
     "Fmaj-G-Em-Am_warm_strings_84_4",
     "Am-F-C-G_rhodes_bell_66_-2",
     "Am-F-C-G_felt_piano_78_-2",
-    "Fmaj-G-Em-Am_warm_strings_66_0"
+    "Fmaj-G-Em-Am_warm_strings_66_0",
+    "Am-F-C-G_rhodes_bell_72_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "collage_grid",
-      "emotion": "love",
-      "cover": "Your effort was never wasted on the right heart\nReal love never keeps you guessing."
-    },
     {
       "format": "handwritten_note",
       "emotion": "missing",
@@ -137,10 +132,14 @@
       "format": "cinematic_split_pov",
       "emotion": "loyalty",
       "cover": "You don't have to earn basic kindness..."
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "missing",
+      "cover": "To my favorite person"
     }
   ],
   "hook_variations_used": [
-    "Some goodnights deserve a second try.",
     "For every couple separated by distance.",
     "Send this to your favorite person.",
     "Read this twice before you sleep.",
@@ -151,16 +150,15 @@
     "Wait until you read the P.S. at the end.",
     "Send this when words feel too heavy.",
     "Wait for the second half.",
-    "Wait until you read the P.S. at the end."
+    "Wait until you read the P.S. at the end.",
+    "Play this when you miss me."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "missing",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "collage_grid"
   ],
   "scenario_bag": [
-    14,
     2,
     38,
     5,
@@ -241,6 +239,7 @@
     "f84dd2fb02e943cf",
     "e7db85ea1d5ec89b",
     "a7bdb0a02cc1230d",
-    "b8be260269f1cce7"
+    "b8be260269f1cce7",
+    "ea65576de722f01b"
   ]
 }
