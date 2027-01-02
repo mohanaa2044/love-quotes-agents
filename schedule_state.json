@@ -46,7 +46,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "Dm-Bb-F-C_felt_piano_72_0",
     "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "2ced1217-741d-4695-96fe-fd2a6c916453",
     "Fmaj-G-Em-Am_warm_strings_72_-2",
@@ -75,15 +74,11 @@
     "Em-C-G-D_rhodes_bell_78_0",
     "Am-F-C-G_warm_strings_72_4",
     "Fmaj-G-Em-Am_warm_strings_78_0",
-    "Fmaj-G-Em-Am_rhodes_bell_66_-2"
+    "Fmaj-G-Em-Am_rhodes_bell_66_-2",
+    "Em-C-G-D_warm_strings_78_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "polaroid_velvet",
-      "emotion": "missing",
-      "cover": "To the one I keep choosing"
-    },
     {
       "format": "imessage_confession",
       "emotion": "heartbreak",
@@ -138,10 +133,14 @@
       "format": "handwritten_note",
       "emotion": "missing",
       "cover": "My safe place"
+    },
+    {
+      "format": "spotify_lyric_card",
+      "emotion": "romantic",
+      "cover": "My safe place"
     }
   ],
   "hook_variations_used": [
-    "Send this instead of staying silent.",
     "Send this to the person you're thinking of.",
     "Save this for the nights your mind gets loud.",
     "Wait until you read the P.S. at the end.",
@@ -152,19 +151,18 @@
     "Save this for the right person.",
     "The 2 AM text you never sent...",
     "Send this to your forever person.",
-    "Read this if you're overthinking tonight."
+    "Read this if you're overthinking tonight.",
+    "The song playing in my head when I think of you."
   ],
-  "last_emotion": "missing",
-  "last_format": "handwritten_note",
+  "last_emotion": "romantic",
+  "last_format": "spotify_lyric_card",
   "template_bag": [
-    "spotify_lyric_card",
     "cinematic_split_pov",
     "notes_app_confession",
     "storybook_duet",
     "collage_grid"
   ],
   "scenario_bag": [
-    3,
     11,
     34
   ],
@@ -245,6 +243,7 @@
     "d476ee2af9d409b8",
     "552442ae2ca72f35",
     "e06f592ede6ef512",
-    "cb46b620be60e472"
+    "cb46b620be60e472",
+    "8fc7454dd83d6835"
   ]
 }
