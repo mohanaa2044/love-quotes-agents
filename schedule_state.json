@@ -46,7 +46,6 @@
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "ea7b3556-5cd7-4879-8eb7-bd4df2947121",
     "2ced1217-741d-4695-96fe-fd2a6c916453",
     "Fmaj-G-Em-Am_warm_strings_72_-2",
     "Fmaj-G-Em-Am_felt_piano_84_0",
@@ -75,15 +74,11 @@
     "Am-F-C-G_warm_strings_72_4",
     "Fmaj-G-Em-Am_warm_strings_78_0",
     "Fmaj-G-Em-Am_rhodes_bell_66_-2",
-    "Em-C-G-D_warm_strings_78_4"
+    "Em-C-G-D_warm_strings_78_4",
+    "Fmaj-G-Em-Am_felt_piano_72_0"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "imessage_confession",
-      "emotion": "heartbreak",
-      "cover": "To my calm"
-    },
     {
       "format": "storybook_duet",
       "emotion": "love",
@@ -138,10 +133,14 @@
       "format": "spotify_lyric_card",
       "emotion": "romantic",
       "cover": "My safe place"
+    },
+    {
+      "format": "cinematic_split_pov",
+      "emotion": "loyalty",
+      "cover": "Even the quiet days feel better with you..."
     }
   ],
   "hook_variations_used": [
-    "Send this to the person you're thinking of.",
     "Save this for the nights your mind gets loud.",
     "Wait until you read the P.S. at the end.",
     "Send this when words feel too heavy.",
@@ -152,18 +151,17 @@
     "The 2 AM text you never sent...",
     "Send this to your forever person.",
     "Read this if you're overthinking tonight.",
-    "The song playing in my head when I think of you."
+    "The song playing in my head when I think of you.",
+    "Send this to the person who came to mind."
   ],
-  "last_emotion": "romantic",
-  "last_format": "spotify_lyric_card",
+  "last_emotion": "loyalty",
+  "last_format": "cinematic_split_pov",
   "template_bag": [
-    "cinematic_split_pov",
     "notes_app_confession",
     "storybook_duet",
     "collage_grid"
   ],
   "scenario_bag": [
-    11,
     34
   ],
   "used_content_hashes": [
@@ -244,6 +242,7 @@
     "552442ae2ca72f35",
     "e06f592ede6ef512",
     "cb46b620be60e472",
-    "8fc7454dd83d6835"
+    "8fc7454dd83d6835",
+    "ecd34766cdcbdd70"
   ]
 }
