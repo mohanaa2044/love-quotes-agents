@@ -42,11 +42,11 @@
     "You are allowed to rest tonight\nPeace beats chaos every single time.",
     "Your effort was never wasted on the right heart\nReal love never keeps you guessing.",
     "Before you overthink another quiet night, remember this",
-    "You don't have to earn basic kindness\nI miss the sound of your laugh."
+    "You don't have to earn basic kindness\nI miss the sound of your laugh.",
+    "I don't say this enough on busy days, so let me leave it here"
   ],
   "used_bg_ids": [],
   "used_music_sigs": [
-    "2ced1217-741d-4695-96fe-fd2a6c916453",
     "Fmaj-G-Em-Am_warm_strings_72_-2",
     "Fmaj-G-Em-Am_felt_piano_84_0",
     "Dm-Bb-F-C_felt_piano_84_0",
@@ -75,15 +75,11 @@
     "Fmaj-G-Em-Am_warm_strings_78_0",
     "Fmaj-G-Em-Am_rhodes_bell_66_-2",
     "Em-C-G-D_warm_strings_78_4",
-    "Fmaj-G-Em-Am_felt_piano_72_0"
+    "Fmaj-G-Em-Am_felt_piano_72_0",
+    "Dm-Bb-F-C_warm_strings_84_4"
   ],
   "emotion_history": [],
   "recent_posts": [
-    {
-      "format": "storybook_duet",
-      "emotion": "love",
-      "cover": "For you tonight"
-    },
     {
       "format": "notes_app_confession",
       "emotion": "loyalty",
@@ -138,10 +134,14 @@
       "format": "cinematic_split_pov",
       "emotion": "loyalty",
       "cover": "Even the quiet days feel better with you..."
+    },
+    {
+      "format": "notes_app_confession",
+      "emotion": "love",
+      "cover": "I don't say this enough on busy days, so let me leave it here"
     }
   ],
   "hook_variations_used": [
-    "Save this for the nights your mind gets loud.",
     "Wait until you read the P.S. at the end.",
     "Send this when words feel too heavy.",
     "Wait for the second half.",
@@ -152,18 +152,16 @@
     "Send this to your forever person.",
     "Read this if you're overthinking tonight.",
     "The song playing in my head when I think of you.",
-    "Send this to the person who came to mind."
+    "Send this to the person who came to mind.",
+    "Read this twice before you sleep."
   ],
-  "last_emotion": "loyalty",
-  "last_format": "cinematic_split_pov",
+  "last_emotion": "love",
+  "last_format": "notes_app_confession",
   "template_bag": [
-    "notes_app_confession",
     "storybook_duet",
     "collage_grid"
   ],
-  "scenario_bag": [
-    34
-  ],
+  "scenario_bag": [],
   "used_content_hashes": [
     "32621dd8bf346d4c",
     "9cd09b82f27e88e0",
@@ -243,6 +241,7 @@
     "e06f592ede6ef512",
     "cb46b620be60e472",
     "8fc7454dd83d6835",
-    "ecd34766cdcbdd70"
+    "ecd34766cdcbdd70",
+    "c7d53e37d632cfc0"
   ]
 }
